@@ -1,0 +1,31 @@
+export default defineAppConfig({
+  pages: [
+  'pages/index/index', "pages/my/my"],
+
+  window: {
+    backgroundTextStyle: 'light',
+    navigationBarBackgroundColor: '#fff',
+    navigationBarTitleText: 'WeChat',
+    navigationBarTextStyle: 'black'
+  },
+  tabBar: {
+    color: '#666',
+    selectedColor: '#333',
+    backgroundColor: '#fff',
+    borderStyle: 'black',
+    list: [
+    {
+      pagePath: 'pages/index/index',
+      text: '首页',
+      iconPath: 'assets/tabber/home.png',
+      selectedIconPath: 'assets/tabber/home_active.png'
+    },
+    {
+      pagePath: 'pages/my/my',
+      text: '我的',
+      iconPath: 'assets/tabber/user.png',
+      selectedIconPath: 'assets/tabber/user_active.png'
+    }]
+
+  }
+});
