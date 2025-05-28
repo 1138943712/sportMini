@@ -1,0 +1,25 @@
+.nut-list-container {
+  height: 100%;
+  overflow-y: auto;
+
+  .refresh-loading,
+  .loading-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #666;
+  }
+
+  .no-more-data {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+  }
+
+  .list-item {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    background: white;
+  }
+}
