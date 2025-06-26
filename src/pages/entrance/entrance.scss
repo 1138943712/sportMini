@@ -1,0 +1,116 @@
+// src/pages/entrance/index.scss
+.entrance-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f8f9fc, #eef2f8);
+  padding: 40rpx 30rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+  padding-top: 40rpx;
+
+  .title {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  .subtitle {
+    font-size: 32rpx;
+    color: #666;
+    margin-top: 16rpx;
+    margin-left: 16rpx;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 30rpx;
+    font-size: 28rpx;
+    color: #888;
+  }
+}
+
+.endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40rpx;
+  width: 100%;
+  max-width: 700rpx;
+  margin: 0 auto;
+}
+
+.endpoint-card {
+  height: 320rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 20rpx;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8rpx;
+    background: rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  &:active {
+    transform: scale(0.96);
+
+    &::after {
+      height: 16rpx;
+    }
+  }
+
+  &.selected {
+    transform: scale(0.95);
+    box-shadow: 0 5rpx 15rpx rgba(0, 0, 0, 0.2);
+
+    &::after {
+      height: 12rpx;
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+.endpoint-name {
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  margin-top: 20rpx;
+}
+
+.endpoint-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 24rpx;
+  text-align: center;
+  margin-top: 12rpx;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.2);
+  line-height: 1.4;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 60rpx;
+
+  .footer-text {
+    color: #999;
+    font-size: 26rpx;
+  }
+}
