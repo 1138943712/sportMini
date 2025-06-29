@@ -27,35 +27,40 @@ const Entrance = () => {
       name: '会员端',
       color: '#29B6F6',
       icon: 'user',
-      description: '管理会员信息、预约服务'
+      description: '管理会员信息、预约服务',
+      route: '/pages/member/member'
     },
     {
       id: 2,
       name: '家长端',
       color: '#FFB74D',
       icon: 'home',
-      description: '查看孩子课程、消费记录'
+      description: '查看孩子课程、消费记录',
+      route: '/pages/parent/parent'
     },
     {
       id: 3,
       name: '团体端',
       color: '#FF8A65',
       icon: 'group',
-      description: '团队预约、团体活动管理'
+      description: '团队预约、团体活动管理',
+      route: '/pages/group/group'
     },
     {
       id: 4,
       name: '员工端',
       color: '#2196F3',
       icon: 'user-add',
-      description: '员工管理、服务记录'
+      description: '员工管理、服务记录',
+      route: '/pages/staff/staff'
     },
     {
       id: 5,
       name: '教练端',
       color: '#3F51B5',
       icon: 'star',
-      description: '课程安排、学员管理'
+      description: '课程安排、学员管理',
+      route: '/pages/coach/coach'
     },
   ]
 
@@ -83,7 +88,7 @@ const Entrance = () => {
     }
 
     Taro.vibrateShort({ type: 'light' });
-
+    Taro.reLaunch({ url: selected.route })
     Taro.showToast({
       title: `已选择：${selected.name}`,
       icon: 'success',
@@ -96,8 +101,12 @@ const Entrance = () => {
 
   // 初始化加载
   useEffect(() => {
-    // 读取上次选择记录
-    const last = Taro.getStorageSync('lastEndpoint')
+    let last = ''
+    try {
+      last = Taro.getStorageSync('lastEndpoint')
+    } catch (e) {
+      last = ''
+    }
     if (last) setLastSelected(last)
 
     // 如果已有全局选择，设置导航栏颜色

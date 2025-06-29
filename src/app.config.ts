@@ -1,7 +1,7 @@
 export default defineAppConfig({
   pages: [
-    "pages/entrance/entrance",
-    'pages/index/index', "pages/my/my",],
+  "pages/entrance/entrance",
+  'pages/index/index', "pages/my/my", "pages/member/member", "pages/parent/parent", "pages/group/group", "pages/staff/staff", "pages/coach/coach"],
 
   window: {
     backgroundTextStyle: 'light',
@@ -15,18 +15,18 @@ export default defineAppConfig({
     backgroundColor: '#fff',
     borderStyle: 'black',
     list: [
-      {
-        pagePath: 'pages/index/index',
-        text: '首页',
-        iconPath: 'assets/tabber/home.png',
-        selectedIconPath: 'assets/tabber/home_active.png'
-      },
-      {
-        pagePath: 'pages/my/my',
-        text: '我的',
-        iconPath: 'assets/tabber/user.png',
-        selectedIconPath: 'assets/tabber/user_active.png'
-      }]
+    {
+      pagePath: 'pages/index/index',
+      text: '首页',
+      iconPath: 'assets/tabber/home.png',
+      selectedIconPath: 'assets/tabber/home_active.png'
+    },
+    {
+      pagePath: 'pages/my/my',
+      text: '我的',
+      iconPath: 'assets/tabber/user.png',
+      selectedIconPath: 'assets/tabber/user_active.png'
+    }]
 
   }
 });
