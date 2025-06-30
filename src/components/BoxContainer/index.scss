@@ -1,0 +1,98 @@
+/* BoxContainer.scss */
+.box-container {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  margin: 20rpx 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 头部样式 */
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+}
+
+.title-decorator {
+  width: 8rpx;
+  height: 36rpx;
+  background: #4a6cf7;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.box-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 更多按钮样式 */
+.more-button {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  transition: all 0.2s ease;
+}
+
+.more-button--hover {
+  background: rgba(74, 108, 247, 0.1);
+}
+
+.more-text {
+  font-size: 26rpx;
+  color: #4a6cf7;
+}
+
+.more-icon {
+  margin-left: 6rpx;
+  font-size: 36rpx;
+  color: #4a6cf7;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.more-button--hover .more-icon {
+  transform: translateX(8rpx);
+}
+
+/* 分割线样式 */
+.box-divider {
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+  margin: 0 24rpx;
+}
+
+/* 内容区域样式 */
+.box-content {
+  padding: 32rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .box-header {
+    padding: 20rpx 24rpx;
+  }
+
+  .box-title {
+    font-size: 30rpx;
+  }
+
+  .box-content {
+    padding: 24rpx;
+  }
+
+  .title-decorator {
+    height: 30rpx;
+  }
+}
