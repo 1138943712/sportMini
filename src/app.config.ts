@@ -1,7 +1,7 @@
 export default defineAppConfig({
   pages: [
   "pages/entrance/entrance",
-  'pages/index/index', "pages/my/my", "pages/member/member", "pages/parent/parent", "pages/group/group", "pages/staff/staff", "pages/coach/coach"],
+  'pages/index/index', "pages/my/my", "pages/member/member", "pages/parent/parent", "pages/group/group", "pages/staff/staff", "pages/coach/coach", "pages/notice/notice", "pages/notice/noticeDetail/noticeDetail"],
 
   window: {
     backgroundTextStyle: 'light',
