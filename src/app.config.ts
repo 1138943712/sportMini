@@ -1,7 +1,20 @@
 export default defineAppConfig({
   pages: [
   "pages/entrance/entrance",
-  'pages/index/index', "pages/my/my", "pages/member/member", "pages/parent/parent", "pages/group/group", "pages/staff/staff", "pages/coach/coach", "pages/notice/notice", "pages/notice/noticeDetail/noticeDetail"],
+  "pages/login/login",
+  'pages/index/index', 
+  "pages/my/my", 
+  "pages/member/member", 
+  "pages/parent/parent", 
+  "pages/group/group", 
+  "pages/staff/staff", 
+  "pages/coach/coach", 
+  "pages/notice/notice", 
+  "pages/notice/noticeDetail/noticeDetail", 
+  "pages/consumption/consumption",
+  "pages/coach-detail/coach-detail",
+  "pages/venue-detail/venue-detail"
+],
 
   window: {
     backgroundTextStyle: 'light',

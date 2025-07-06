@@ -1,4 +1,6 @@
 import React from 'react'
+import Taro from '@tarojs/taro'
+import { View, Button } from '@tarojs/components'
 import CustomForm from '@/components/cusForm'
 
 function Index() {
@@ -37,11 +39,29 @@ function Index() {
     console.log('表单提交:', values)
   }
 
+  const handleGoToVenueDetail = () => {
+    Taro.navigateTo({
+      url: '/pages/venue-detail/venue-detail?id=1'
+    })
+  }
+
   return (
-    <CustomForm
-      fields={formFields}
-      onSubmit={handleSubmit}
-    />
+    <View>
+      <View style={{ padding: '20rpx' }}>
+        <Button 
+          type='primary' 
+          onClick={handleGoToVenueDetail}
+          style={{ marginBottom: '20rpx' }}
+        >
+          查看场馆详情
+        </Button>
+      </View>
+      
+      <CustomForm
+        fields={formFields}
+        onSubmit={handleSubmit}
+      />
+    </View>
   )
 }
 

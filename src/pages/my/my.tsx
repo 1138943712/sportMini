@@ -1,13 +1,22 @@
 import React from "react";
 import NutList from "@/components/cusList";
-import { View } from "@tarojs/components";
+import { View, Text } from "@tarojs/components";
+import { Cell, CellGroup, Button } from '@nutui/nutui-react-taro'
+import { Clock, User, Wallet, Star } from '@nutui/icons-react-taro'
+import Taro from '@tarojs/taro'
+
+interface ListItem {
+  id: number;
+  name: string;
+  description: string;
+}
 
 function MyPage() {
-  const fetchData = async (page: number) => {
+  const fetchData = async (page: number): Promise<ListItem[]> => {
     // 模拟数据获取
     return new Promise((resolve) => {
       setTimeout(() => {
-        const data = Array.from({ length: 20 }, (_, index) => ({
+        const data: ListItem[] = Array.from({ length: 20 }, (_, index) => ({
           id: (page - 1) * 10 + index + 1,
           name: `项目 ${(page - 1) * 10 + index + 1}`,
           description: `这是项目 ${(page - 1) * 10 + index + 1} 的描述`,
@@ -16,16 +25,82 @@ function MyPage() {
       }, 1000);
     });
   };
+
+  // 导航到消费记录页面
+  const navigateToConsumption = () => {
+    Taro.navigateTo({
+      url: '/pages/consumption/consumption'
+    })
+  }
+
   return (
-    <View>
-      <NutList fetchData={fetchData} renderItem={item => {
-        return (
-          <View>
-            <View>{item.name}</View>
-            <View>{item.description}</View>
+    <View style={{ padding: '16px', background: '#f5f5f5', minHeight: '100vh' }}>
+      {/* 用户信息区域 */}
+      <View style={{ 
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+        borderRadius: '16px', 
+        padding: '20px', 
+        marginBottom: '16px',
+        color: 'white'
+      }}>
+        <View style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <View style={{ 
+            width: '60px', 
+            height: '60px', 
+            borderRadius: '50%', 
+            background: 'rgba(255,255,255,0.2)', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center' 
+          }}>
+            <User color="white" />
           </View>
-        );
-      }}/>
+          <View>
+            <Text style={{ fontSize: '18px', fontWeight: '600', display: 'block' }}>用户名</Text>
+            <Text style={{ fontSize: '14px', opacity: 0.8, display: 'block' }}>会员等级：黄金会员</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* 功能菜单 */}
+      <CellGroup style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '16px' }}>
+        <Cell 
+          title="消费记录" 
+          onClick={navigateToConsumption}
+          style={{ cursor: 'pointer' }}
+        >
+          <Clock />
+        </Cell>
+        <Cell 
+          title="我的钱包" 
+          style={{ cursor: 'pointer' }}
+        >
+          <Wallet />
+        </Cell>
+        <Cell 
+          title="我的收藏" 
+          style={{ cursor: 'pointer' }}
+        >
+          <Star />
+        </Cell>
+      </CellGroup>
+
+      {/* 原有列表内容 */}
+      <View style={{ background: 'white', borderRadius: '12px', padding: '16px' }}>
+        <Text style={{ fontSize: '16px', fontWeight: '600', marginBottom: '12px', display: 'block' }}>我的项目</Text>
+        <NutList fetchData={fetchData} renderItem={(item: ListItem) => {
+          return (
+            <View style={{ 
+              padding: '12px', 
+              borderBottom: '1px solid #f0f0f0',
+              marginBottom: '8px'
+            }}>
+              <View style={{ fontSize: '16px', fontWeight: '500', marginBottom: '4px' }}>{item.name}</View>
+              <View style={{ fontSize: '14px', color: '#666' }}>{item.description}</View>
+            </View>
+          );
+        }}/>
+      </View>
     </View>
   );
 };

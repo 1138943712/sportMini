@@ -1,0 +1,531 @@
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 0;
+    padding: 40px 20px 30px;
+    position: relative;
+    z-index: 10;
+
+    .welcome-text {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeInDown 0.6s ease-out;
+    }
+
+    .subtitle {
+      display: block;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+      animation: fadeInDown 0.6s ease-out 0.1s both;
+    }
+
+    .hint {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInDown 0.6s ease-out 0.2s both;
+      transition: all 0.3s ease;
+
+      &:active {
+        background: rgba(255, 255, 255, 0.15);
+        transform: scale(0.98);
+      }
+    }
+  }
+
+  .login-content {
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 32px 20px 40px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    .login-type-switch {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      justify-content: center;
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 4px;
+      border: 1px solid #e9ecef;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+      }
+
+      .nut-button {
+        flex: 1;
+        max-width: 140px;
+        border-radius: 12px;
+        height: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: all 0.3s ease;
+        }
+
+        &--default {
+          background: transparent;
+          color: #666;
+        }
+
+        &--primary {
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        &:active {
+          transform: scale(0.96);
+
+          &::before {
+            width: 100px;
+            height: 100px;
+          }
+        }
+      }
+    }
+
+    .login-actions {
+      margin-top: 32px;
+      padding: 0 4px;
+
+      .nut-button {
+        height: 52px;
+        border-radius: 26px;
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: all 0.6s ease;
+        }
+
+        &:active {
+          transform: translateY(1px);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+          &::before {
+            width: 300px;
+            height: 300px;
+          }
+        }
+      }
+    }
+
+    .wechat-login {
+      margin-top: 32px;
+      padding: 0 4px;
+
+      .nut-divider {
+        margin: 24px 0;
+        color: #999;
+        font-size: 14px;
+        position: relative;
+
+        &::before,
+        &::after {
+          background: #e0e0e0;
+          height: 1px;
+        }
+      }
+
+      .nut-button {
+        height: 48px;
+        border-radius: 24px;
+        font-size: 15px;
+        font-weight: 500;
+        border: 1px solid #e0e0e0;
+        background: white;
+        color: #333;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: rgba(0, 0, 0, 0.05);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: all 0.3s ease;
+        }
+
+        &:active {
+          background: #f5f5f5;
+          transform: translateY(1px);
+
+          &::before {
+            width: 200px;
+            height: 200px;
+          }
+        }
+      }
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 32px;
+      padding: 20px 4px;
+      border-top: 1px solid #f0f0f0;
+
+      .link-text {
+        color: #3768FA;
+        margin-left: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: currentColor;
+          opacity: 0.6;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.3s ease;
+        }
+
+        &:active {
+          opacity: 0.8;
+          transform: scale(0.98);
+
+          &::after {
+            transform: scaleX(1);
+          }
+        }
+      }
+    }
+  }
+}
+
+// NutUI组件样式优化
+.nut-cell-group {
+  margin-bottom: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0f0f0;
+  background: white;
+  transition: all 0.3s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.nut-cell {
+  padding: 16px 0;
+  border-bottom: 1px solid #f8f8f8;
+  position: relative;
+  transition: all 0.3s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: #f5f5f5;
+    transition: all 0.3s ease;
+  }
+
+  &:active {
+    background: #f8f9fa;
+    transform: scale(0.98);
+  }
+}
+
+.nut-input {
+  .nut-input__input {
+    font-size: 15px;
+    color: #333;
+    padding: 12px 0;
+    transition: all 0.3s ease;
+  }
+
+  .nut-input__placeholder {
+    color: #999;
+    transition: all 0.3s ease;
+  }
+
+  &:focus-within {
+    .nut-input__placeholder {
+      color: #667eea;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.nut-button {
+  border-radius: 20px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &--small {
+    height: 36px;
+    font-size: 13px;
+    border-radius: 18px;
+  }
+
+  &--primary {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+// 响应式设计
+@media (max-width: 375px) {
+  .login-container {
+    .login-header {
+      padding: 32px 16px 24px;
+
+      .welcome-text {
+        font-size: 24px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+    }
+
+    .login-content {
+      padding: 24px 16px 32px;
+    }
+  }
+}
+
+// 动画效果
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-content {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.login-type-switch {
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+.nut-cell-group {
+  animation: fadeIn 0.6s ease-out 0.4s both;
+}
+
+.login-actions {
+  animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+.wechat-login {
+  animation: fadeIn 0.6s ease-out 0.6s both;
+}
+
+.register-link {
+  animation: fadeIn 0.6s ease-out 0.7s both;
+}
+
+// 加载状态优化
+.nut-button--loading {
+  position: relative;
+  color: transparent !important;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+// 输入框焦点状态
+.nut-input--focus {
+  .nut-input__input {
+    color: #667eea;
+  }
+}
+
+// 错误状态样式
+.nut-input--error {
+  .nut-input__input {
+    color: #ff4d4f;
+  }
+}
+
+// 成功状态样式
+.nut-input--success {
+  .nut-input__input {
+    color: #52c41a;
+  }
+}
+
+// 禁用状态
+.nut-button--disabled {
+  opacity: 0.6;
+  transform: none !important;
+}
+
+// 小程序页面滚动优化
+.login-container {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+// 防止页面抖动
+.login-content {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+// 小程序特有的触摸反馈
+.nut-cell:active {
+  background: #f8f9fa;
+  transform: scale(0.98);
+}
+
+.nut-button:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease;
+}
+
+// 输入框聚焦时的视觉反馈
+.nut-input:focus-within {
+  .nut-input__input {
+    color: #667eea;
+  }
+}
+
+// 按钮悬停效果（在支持hover的设备上）
+@media (hover: hover) {
+  .nut-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+} 

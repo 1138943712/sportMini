@@ -1,0 +1,885 @@
+.coach-detail-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+
+  .header-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20rpx);
+
+    .nav-back {
+      width: 60rpx;
+      height: 60rpx;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 30rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s ease;
+
+      &:active {
+        transform: scale(0.9);
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      svg {
+        width: 32rpx;
+        height: 32rpx;
+      }
+    }
+
+    .nav-actions {
+      .action-btn {
+        width: 60rpx;
+        height: 60rpx;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 30rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: all 0.2s ease;
+
+        &:active {
+          transform: scale(0.9);
+          background: rgba(255, 255, 255, 0.3);
+        }
+
+        svg {
+          width: 32rpx;
+          height: 32rpx;
+        }
+      }
+    }
+  }
+
+  .coach-scroll {
+    height: calc(100vh - 120rpx);
+    padding-top: 100rpx;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 20rpx;
+
+    .loading-text {
+      font-size: 28rpx;
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  .coach-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20rpx);
+    border-radius: 30rpx;
+    margin: 30rpx;
+    padding: 40rpx;
+    box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.1);
+    animation: slideInDown 0.6s ease-out;
+
+    .coach-header {
+      display: flex;
+      align-items: center;
+      gap: 30rpx;
+      margin-bottom: 40rpx;
+
+      .coach-avatar {
+        flex-shrink: 0;
+      }
+
+      .coach-info {
+        flex: 1;
+
+        .coach-name {
+          font-size: 48rpx;
+          font-weight: 700;
+          color: #333;
+          margin-bottom: 16rpx;
+          display: block;
+        }
+
+        .coach-rating {
+          display: flex;
+          align-items: center;
+          gap: 12rpx;
+          margin-bottom: 20rpx;
+
+          .rating-text {
+            font-size: 32rpx;
+            font-weight: 600;
+            color: #ff6b6b;
+          }
+
+          .review-count {
+            font-size: 24rpx;
+            color: #666;
+          }
+        }
+
+        .coach-tags {
+          display: flex;
+          gap: 12rpx;
+          flex-wrap: wrap;
+        }
+      }
+    }
+
+    .coach-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 20rpx;
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 16rpx;
+        padding: 20rpx;
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 16rpx;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: all 0.2s ease;
+
+        &:active {
+          transform: scale(0.98);
+          background: rgba(102, 126, 234, 0.1);
+        }
+
+        svg {
+          width: 32rpx;
+          height: 32rpx;
+          color: #667eea;
+        }
+
+        .contact-text {
+          font-size: 28rpx;
+          color: #333;
+        }
+      }
+    }
+  }
+
+  .photo-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20rpx);
+    border-radius: 30rpx;
+    margin: 0 30rpx 30rpx;
+    padding: 40rpx;
+    box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.1);
+    animation: slideInUp 0.6s ease-out 0.1s both;
+
+    .section-title {
+      margin-bottom: 30rpx;
+
+      .title-text {
+        font-size: 36rpx;
+        font-weight: 600;
+        color: #333;
+      }
+    }
+
+    .photo-scroll {
+      .photo-list {
+        display: flex;
+        gap: 20rpx;
+        padding: 0 10rpx;
+
+        .photo-item {
+          flex-shrink: 0;
+          width: 240rpx;
+          height: 180rpx;
+          border-radius: 16rpx;
+          overflow: hidden;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+          transition: all 0.2s ease;
+
+          &:active {
+            transform: scale(0.95);
+          }
+
+          .photo-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 16rpx;
+          }
+        }
+      }
+    }
+  }
+
+  .content-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20rpx);
+    border-radius: 30rpx 30rpx 0 0;
+    margin: 0 30rpx;
+    box-shadow: 0 -8rpx 40rpx rgba(0, 0, 0, 0.1);
+    animation: slideInUp 0.6s ease-out 0.2s both;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+
+    .nut-tabs {
+      .nut-tabs__titles {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        .nut-tabs__titles-item {
+          color: #666;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          -webkit-tap-highlight-color: transparent;
+
+          &.nut-tabs__titles-item--active {
+            color: #667eea;
+            font-weight: 600;
+          }
+
+          &:active {
+            transform: scale(0.95);
+          }
+        }
+
+        .nut-tabs__titles-item__line {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          height: 6rpx;
+          border-radius: 4rpx;
+        }
+      }
+
+      .nut-tabs__content {
+        padding: 0;
+      }
+    }
+
+    .info-content {
+      padding: 40rpx;
+
+      .info-item {
+        margin-bottom: 50rpx;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .info-title {
+          display: flex;
+          align-items: center;
+          gap: 16rpx;
+          margin-bottom: 20rpx;
+
+          svg {
+            width: 32rpx;
+            height: 32rpx;
+            color: #667eea;
+          }
+
+          .title-text {
+            font-size: 32rpx;
+            font-weight: 600;
+            color: #333;
+          }
+        }
+
+        .info-text {
+          font-size: 28rpx;
+          line-height: 1.6;
+          color: #666;
+          text-align: justify;
+        }
+
+        .specialties-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 16rpx;
+        }
+
+        .achievements-list {
+          .achievement-item {
+            margin-bottom: 12rpx;
+
+            .achievement-text {
+              font-size: 28rpx;
+              line-height: 1.5;
+              color: #666;
+            }
+          }
+        }
+      }
+    }
+
+    .projects-content {
+      padding: 40rpx;
+
+      .project-item {
+        background: white;
+        border-radius: 20rpx;
+        padding: 30rpx;
+        margin-bottom: 30rpx;
+        box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+
+        &:hover {
+          transform: translateY(-4rpx);
+          box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.12);
+        }
+
+        &:active {
+          transform: translateY(0) scale(0.98);
+        }
+
+        .project-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 20rpx;
+
+          .project-info {
+            flex: 1;
+
+            .project-name {
+              font-size: 32rpx;
+              font-weight: 600;
+              color: #333;
+              margin-bottom: 8rpx;
+              display: block;
+            }
+
+            .project-description {
+              font-size: 26rpx;
+              color: #666;
+              line-height: 1.4;
+            }
+          }
+
+          .project-price {
+            text-align: right;
+            flex-shrink: 0;
+
+            .price-text {
+              font-size: 36rpx;
+              font-weight: 700;
+              color: #ff6b6b;
+              margin-bottom: 8rpx;
+              display: block;
+            }
+          }
+        }
+
+        .project-details {
+          display: flex;
+          gap: 30rpx;
+          margin-bottom: 20rpx;
+
+          .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8rpx;
+
+            svg {
+              width: 24rpx;
+              height: 24rpx;
+              color: #999;
+            }
+
+            .detail-text {
+              font-size: 26rpx;
+              color: #666;
+            }
+          }
+        }
+
+        .project-schedule {
+          margin-bottom: 30rpx;
+
+          .schedule-title {
+            font-size: 26rpx;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 12rpx;
+            display: block;
+          }
+
+          .schedule-time {
+            font-size: 24rpx;
+            color: #666;
+            display: block;
+            margin-bottom: 8rpx;
+            padding: 8rpx 16rpx;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 8rpx;
+            margin-right: 16rpx;
+            margin-bottom: 12rpx;
+            display: inline-block;
+          }
+        }
+      }
+    }
+
+    .reviews-content {
+      padding: 40rpx;
+
+      .review-item {
+        background: white;
+        border-radius: 20rpx;
+        padding: 30rpx;
+        margin-bottom: 30rpx;
+        box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+
+        .review-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 20rpx;
+
+          .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 16rpx;
+
+            .reviewer-details {
+              .reviewer-name {
+                font-size: 28rpx;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 4rpx;
+                display: block;
+              }
+
+              .review-project {
+                font-size: 24rpx;
+                color: #666;
+              }
+            }
+          }
+
+          .review-rating {
+            text-align: right;
+
+            .review-date {
+              font-size: 24rpx;
+              color: #999;
+              margin-top: 8rpx;
+              display: block;
+            }
+          }
+        }
+
+        .review-content {
+          font-size: 28rpx;
+          line-height: 1.6;
+          color: #333;
+          margin-bottom: 20rpx;
+        }
+
+        .review-images {
+          display: flex;
+          gap: 16rpx;
+          flex-wrap: wrap;
+
+          .review-image {
+            width: 120rpx;
+            height: 120rpx;
+            border-radius: 12rpx;
+          }
+        }
+      }
+    }
+  }
+
+  .bottom-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20rpx);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 20rpx 30rpx;
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    z-index: 1000;
+
+    .action-left {
+      display: flex;
+      gap: 20rpx;
+      flex: 1;
+
+      .action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8rpx;
+        padding: 16rpx;
+        border-radius: 16rpx;
+        background: rgba(102, 126, 234, 0.05);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: all 0.2s ease;
+
+        &:active {
+          transform: scale(0.95);
+          background: rgba(102, 126, 234, 0.1);
+        }
+
+        svg {
+          width: 32rpx;
+          height: 32rpx;
+          color: #667eea;
+        }
+
+        .btn-text {
+          font-size: 20rpx;
+          color: #667eea;
+        }
+      }
+    }
+
+    .nut-button {
+      flex: 1;
+      height: 80rpx;
+      border-radius: 40rpx;
+      font-size: 32rpx;
+      font-weight: 600;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+
+      &:active {
+        transform: scale(0.98);
+        box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.4);
+      }
+    }
+  }
+}
+
+// 动画定义 - 优化性能
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60rpx) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+// 微信小程序特有优化
+.coach-detail-container {
+  // 防止页面抖动
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  
+  // 优化滚动性能
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+// 触摸反馈优化
+.contact-item,
+.photo-item,
+.project-item,
+.action-btn,
+.nav-back,
+.nut-button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+// 响应式设计
+@media (max-width: 375px) {
+  .coach-detail-container {
+    .coach-card {
+      margin: 20rpx;
+      padding: 30rpx;
+
+      .coach-header {
+        gap: 20rpx;
+
+        .coach-info {
+          .coach-name {
+            font-size: 40rpx;
+          }
+
+          .coach-rating {
+            .rating-text {
+              font-size: 28rpx;
+            }
+          }
+        }
+      }
+    }
+
+    .photo-section {
+      margin: 0 20rpx 20rpx;
+      padding: 30rpx;
+
+      .photo-scroll {
+        .photo-list {
+          .photo-item {
+            width: 200rpx;
+            height: 150rpx;
+          }
+        }
+      }
+    }
+
+    .content-section {
+      margin: 0 20rpx;
+
+      .info-content,
+      .projects-content,
+      .reviews-content {
+        padding: 30rpx;
+      }
+    }
+
+    .bottom-actions {
+      padding: 16rpx 20rpx;
+
+      .action-left {
+        .action-btn {
+          padding: 12rpx;
+
+          svg {
+            width: 28rpx;
+            height: 28rpx;
+          }
+
+          .btn-text {
+            font-size: 18rpx;
+          }
+        }
+      }
+
+      .nut-button {
+        height: 72rpx;
+        font-size: 28rpx;
+      }
+    }
+  }
+}
+
+// 深色模式支持
+@media (prefers-color-scheme: dark) {
+  .coach-detail-container {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+
+    .coach-card,
+    .photo-section,
+    .content-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20rpx);
+
+      .coach-info {
+        .coach-name {
+          color: #fff;
+        }
+
+        .coach-rating {
+          .review-count {
+            color: rgba(255, 255, 255, 0.7);
+          }
+        }
+      }
+
+      .contact-item {
+        background: rgba(255, 255, 255, 0.1);
+
+        .contact-text {
+          color: #fff;
+        }
+      }
+
+      .section-title {
+        .title-text {
+          color: #fff;
+        }
+      }
+    }
+
+    .content-section {
+      .info-content {
+        .info-item {
+          .info-title {
+            .title-text {
+              color: #fff;
+            }
+          }
+
+          .info-text {
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          .achievements-list {
+            .achievement-item {
+              .achievement-text {
+                color: rgba(255, 255, 255, 0.8);
+              }
+            }
+          }
+        }
+      }
+
+      .projects-content {
+        .project-item {
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10rpx);
+
+          .project-header {
+            .project-info {
+              .project-name {
+                color: #fff;
+              }
+
+              .project-description {
+                color: rgba(255, 255, 255, 0.7);
+              }
+            }
+          }
+
+          .project-details {
+            .detail-item {
+              .detail-text {
+                color: rgba(255, 255, 255, 0.7);
+              }
+            }
+          }
+
+          .project-schedule {
+            .schedule-title {
+              color: #fff;
+            }
+
+            .schedule-time {
+              color: rgba(255, 255, 255, 0.8);
+              background: rgba(255, 255, 255, 0.1);
+            }
+          }
+        }
+      }
+
+      .reviews-content {
+        .review-item {
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10rpx);
+
+          .review-header {
+            .reviewer-info {
+              .reviewer-details {
+                .reviewer-name {
+                  color: #fff;
+                }
+
+                .review-project {
+                  color: rgba(255, 255, 255, 0.7);
+                }
+              }
+            }
+
+            .review-rating {
+              .review-date {
+                color: rgba(255, 255, 255, 0.5);
+              }
+            }
+          }
+
+          .review-content {
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    .bottom-actions {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20rpx);
+
+      .action-left {
+        .action-btn {
+          background: rgba(255, 255, 255, 0.1);
+
+          .btn-text {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 性能优化
+.coach-detail-container * {
+  box-sizing: border-box;
+}
+
+// 防止文字模糊
+.coach-detail-container {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 优化动画性能
+.project-item,
+.review-item {
+  will-change: transform;
+}
+
+// 小程序页面生命周期优化
+.coach-detail-container {
+  // 页面显示时的优化
+  &.page-show {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+} 

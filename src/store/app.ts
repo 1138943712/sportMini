@@ -8,6 +8,7 @@ interface Endpoint {
   color: string;
   icon: string;
   description: string;
+  route: string;
 }
 
 interface AppState {
