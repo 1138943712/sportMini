@@ -11,10 +11,16 @@
     position: relative;
     height: 400rpx;
     overflow: hidden;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
 
     .main-image {
       width: 100%;
       height: 100%;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.02);
+      }
     }
 
     .image-overlay {
@@ -22,14 +28,16 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
       padding: 40rpx 30rpx 30rpx;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      gap: 20rpx;
 
       .venue-basic-info {
         flex: 1;
+        min-width: 0; // 防止文字溢出
 
         .venue-name {
           color: #ffffff;
@@ -37,40 +45,99 @@
           font-weight: bold;
           margin-bottom: 10rpx;
           display: block;
+          text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .venue-rating {
           display: flex;
           align-items: center;
           gap: 10rpx;
+          flex-wrap: wrap;
 
           .rating-text {
             color: #ffffff;
             font-size: 28rpx;
             font-weight: bold;
+            text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
           }
 
           .review-count {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.9);
             font-size: 24rpx;
+            text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
           }
         }
       }
 
       .action-buttons {
+        flex-shrink: 0; // 防止按钮被压缩
+        display: flex;
+        align-items: center;
+
         .favorite-btn {
-          background: rgba(255, 255, 255, 0.2);
+          background: rgba(255, 255, 255, 0.15);
+          backdrop-filter: blur(10rpx);
           border: 1rpx solid rgba(255, 255, 255, 0.3);
           color: #ffffff;
           border-radius: 50rpx;
           padding: 0 20rpx;
           height: 60rpx;
-          line-height: 60rpx;
           font-size: 24rpx;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8rpx;
+          transition: all 0.3s ease;
+          box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+          white-space: nowrap;
+          min-width: 120rpx;
+          box-sizing: border-box;
+
+          &:active {
+            transform: scale(0.95);
+            box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.2);
+          }
 
           &.nut-button--primary {
-            background: #ff4757;
+            background: linear-gradient(135deg, #ff4757, #ff3742);
             border-color: #ff4757;
+            box-shadow: 0 2rpx 8rpx rgba(255, 71, 87, 0.3);
+          }
+
+          // 确保图标和文字垂直居中对齐
+          .nut-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 18rpx;
+            height: 18rpx;
+          }
+
+          // 确保按钮内容居中对齐
+          > * {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          // NutUI Button 组件样式覆盖
+          &.nut-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            .nut-button__content {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8rpx;
+              width: 100%;
+              height: 100%;
+            }
           }
         }
       }
@@ -83,10 +150,11 @@
     margin: 20rpx;
     border-radius: 16rpx;
     overflow: hidden;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
 
     .clickable-cell {
       cursor: pointer;
-      
+
       &:active {
         background-color: #f8f8f8;
       }
@@ -104,6 +172,7 @@
     margin: 20rpx;
     padding: 30rpx;
     border-radius: 16rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
 
     .section-title {
       margin-bottom: 20rpx;
@@ -130,6 +199,7 @@
     margin: 20rpx;
     padding: 30rpx;
     border-radius: 16rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
 
     .section-title {
       margin-bottom: 30rpx;
@@ -151,19 +221,38 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
+        padding: 20rpx 10rpx;
+        border-radius: 12rpx;
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+          background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+          transform: translateY(-4rpx);
+          box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+        }
 
         .facility-icon {
           width: 80rpx;
           height: 80rpx;
-          background: #f8f9fa;
+          background: linear-gradient(135deg, #f8f9fa, #e9ecef);
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           margin-bottom: 15rpx;
+          transition: all 0.3s ease;
+          box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+
+          &:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            box-shadow: 0 4rpx 12rpx rgba(33, 150, 243, 0.2);
+          }
 
           .emoji {
             font-size: 40rpx;
+            filter: drop-shadow(0 1rpx 2rpx rgba(0, 0, 0, 0.1));
           }
         }
 
@@ -171,12 +260,26 @@
           font-size: 24rpx;
           color: #333333;
           margin-bottom: 10rpx;
+          font-weight: 500;
         }
 
         .nut-tag {
           font-size: 20rpx;
           padding: 4rpx 12rpx;
           border-radius: 20rpx;
+          transition: all 0.3s ease;
+
+          &.nut-tag--primary {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            box-shadow: 0 2rpx 4rpx rgba(76, 175, 80, 0.3);
+          }
+
+          &.nut-tag--default {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            color: #666666;
+            border: 1rpx solid #d0d0d0;
+          }
         }
       }
     }
@@ -188,6 +291,7 @@
     margin: 20rpx;
     padding: 30rpx;
     border-radius: 16rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
 
     .section-header {
       display: flex;
@@ -225,6 +329,233 @@
           height: 200rpx;
           border-radius: 12rpx;
           flex-shrink: 0;
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+  }
+
+  // 评论区域
+  .comments-section {
+    background: #ffffff;
+    margin: 20rpx;
+    padding: 30rpx;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30rpx;
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10rpx;
+
+        .title-text {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #333333;
+        }
+
+        .comment-count {
+          font-size: 26rpx;
+          color: #999999;
+        }
+      }
+
+      .add-comment-btn {
+        background: linear-gradient(135deg, #007aff, #0056b3);
+        border-radius: 50rpx;
+        padding: 0 20rpx;
+        height: 60rpx;
+        font-size: 24rpx;
+        display: flex;
+        align-items: center;
+        gap: 8rpx;
+        box-shadow: 0 2rpx 8rpx rgba(0, 122, 255, 0.2);
+        transition: all 0.3s ease;
+
+        &:active {
+          transform: translateY(1rpx);
+          box-shadow: 0 1rpx 4rpx rgba(0, 122, 255, 0.2);
+        }
+      }
+    }
+
+    .comments-list {
+      .comment-item {
+        padding: 25rpx 0;
+        border-bottom: 1rpx solid #f0f0f0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 12rpx;
+        margin-bottom: 10rpx;
+
+        &:hover {
+          background: #f8f9fa;
+          transform: translateY(-2rpx);
+          box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .comment-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 15rpx;
+
+          .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15rpx;
+            flex: 1;
+
+            .user-details {
+              flex: 1;
+
+              .user-name {
+                font-size: 28rpx;
+                font-weight: bold;
+                color: #333333;
+                margin-bottom: 5rpx;
+                display: block;
+              }
+
+              .comment-rating {
+                display: flex;
+                align-items: center;
+                gap: 10rpx;
+
+                .comment-time {
+                  font-size: 22rpx;
+                  color: #999999;
+                }
+              }
+            }
+          }
+
+          .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 15rpx;
+
+            .like-btn {
+              color: #ff4757;
+              font-size: 22rpx;
+              display: flex;
+              align-items: center;
+              gap: 5rpx;
+              padding: 8rpx 12rpx;
+              border-radius: 20rpx;
+              background: rgba(255, 71, 87, 0.1);
+              border: 1rpx solid rgba(255, 71, 87, 0.2);
+              transition: all 0.3s ease;
+
+              &:active {
+                background: rgba(255, 71, 87, 0.2);
+                transform: scale(0.95);
+              }
+            }
+
+            .expand-indicator {
+              .expand-text {
+                font-size: 24rpx;
+                color: #007aff;
+                font-weight: 500;
+                padding: 8rpx 12rpx;
+                border-radius: 20rpx;
+                background: rgba(0, 122, 255, 0.1);
+                border: 1rpx solid rgba(0, 122, 255, 0.2);
+                transition: all 0.3s ease;
+
+                &:hover {
+                  background: rgba(0, 122, 255, 0.15);
+                }
+              }
+            }
+          }
+        }
+
+        .comment-content {
+          margin-bottom: 15rpx;
+          overflow: hidden;
+          transition: all 0.3s ease;
+
+          .comment-text {
+            font-size: 26rpx;
+            color: #666666;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            transition: all 0.3s ease;
+          }
+
+          &.expanded {
+            .comment-text {
+              -webkit-line-clamp: unset;
+              max-height: none;
+            }
+          }
+        }
+
+        .comment-images {
+          display: flex;
+          gap: 10rpx;
+          flex-wrap: wrap;
+          max-height: 0;
+          overflow: hidden;
+          transition: all 0.3s ease;
+
+          &.expanded {
+            max-height: 200rpx;
+            margin-top: 15rpx;
+          }
+
+          .comment-image {
+            width: 120rpx;
+            height: 120rpx;
+            border-radius: 8rpx;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+
+            &:hover {
+              transform: scale(1.05);
+              box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+            }
+          }
+        }
+      }
+    }
+
+    .comments-footer {
+      margin-top: 30rpx;
+      text-align: center;
+
+      .toggle-comments-btn {
+        color: #007aff;
+        font-size: 26rpx;
+        padding: 15rpx 30rpx;
+        border-radius: 25rpx;
+        border: 1rpx solid #007aff;
+        background: rgba(0, 122, 255, 0.05);
+        transition: all 0.3s ease;
+
+        &:active {
+          background: rgba(0, 122, 255, 0.1);
+          transform: translateY(1rpx);
         }
       }
     }
@@ -236,6 +567,7 @@
     margin: 20rpx;
     padding: 30rpx;
     border-radius: 16rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
 
     .action-buttons-container {
       display: flex;
@@ -251,6 +583,36 @@
         align-items: center;
         justify-content: center;
         gap: 10rpx;
+        background: linear-gradient(135deg, #007aff, #0056b3);
+        border: none;
+        box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+          transition: left 0.5s ease;
+        }
+
+        &:active {
+          transform: translateY(2rpx);
+          box-shadow: 0 2rpx 8rpx rgba(0, 122, 255, 0.3);
+
+          &::before {
+            left: 100%;
+          }
+        }
+
+        &:hover::before {
+          left: 100%;
+        }
       }
 
       .manual-btn {
@@ -266,6 +628,33 @@
         border: 2rpx solid #007aff;
         color: #007aff;
         background: #ffffff;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(0, 122, 255, 0.1), transparent);
+          transition: left 0.5s ease;
+        }
+
+        &:active {
+          background: #f0f8ff;
+          transform: translateY(1rpx);
+
+          &::before {
+            left: 100%;
+          }
+        }
+
+        &:hover::before {
+          left: 100%;
+        }
       }
     }
   }
@@ -285,11 +674,143 @@
       }
     }
   }
+
+  // 评论弹窗
+  .comment-popup {
+    .comment-form {
+      background: #ffffff;
+      border-radius: 20rpx 20rpx 0 0;
+      padding: 30rpx;
+      max-height: 80vh;
+      overflow-y: auto;
+
+      .popup-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30rpx;
+        padding-bottom: 20rpx;
+        border-bottom: 1rpx solid #f0f0f0;
+
+        .popup-title {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #333333;
+        }
+
+        .close-btn {
+          color: #999999;
+          padding: 0;
+          min-width: auto;
+        }
+      }
+
+      .rating-section {
+        margin-bottom: 30rpx;
+
+        .rating-label {
+          font-size: 28rpx;
+          color: #333333;
+          margin-bottom: 15rpx;
+          display: block;
+        }
+      }
+
+      .content-section {
+        margin-bottom: 30rpx;
+
+        .content-label {
+          font-size: 28rpx;
+          color: #333333;
+          margin-bottom: 15rpx;
+          display: block;
+        }
+
+        .comment-textarea {
+          width: 100%;
+          min-height: 200rpx;
+          padding: 20rpx;
+          border: 1rpx solid #e0e0e0;
+          border-radius: 12rpx;
+          font-size: 26rpx;
+          color: #333333;
+          background: #fafafa;
+          resize: none;
+
+          &:focus {
+            border-color: #007aff;
+            background: #ffffff;
+          }
+        }
+      }
+
+      .form-actions {
+        .submit-btn {
+          width: 100%;
+          height: 88rpx;
+          border-radius: 44rpx;
+          font-size: 30rpx;
+          font-weight: bold;
+          background: linear-gradient(135deg, #007aff, #0056b3);
+          border: none;
+          box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10rpx;
+          transition: all 0.3s ease;
+
+          &:active {
+            transform: translateY(2rpx);
+            box-shadow: 0 2rpx 8rpx rgba(0, 122, 255, 0.3);
+          }
+        }
+      }
+    }
+  }
 }
 
 // 响应式适配
 @media screen and (max-width: 750rpx) {
   .venue-detail {
+    .main-image-section {
+      .image-overlay {
+        padding: 30rpx 20rpx 20rpx;
+        gap: 15rpx;
+
+        .venue-basic-info {
+          .venue-name {
+            font-size: 32rpx;
+          }
+
+          .venue-rating {
+            .rating-text {
+              font-size: 26rpx;
+            }
+
+            .review-count {
+              font-size: 22rpx;
+            }
+          }
+        }
+
+        .action-buttons {
+          .favorite-btn {
+            min-width: 100rpx;
+            padding: 0 15rpx;
+            font-size: 22rpx;
+            height: 56rpx;
+            gap: 6rpx;
+
+            .nut-icon {
+              width: 16rpx;
+              height: 16rpx;
+            }
+          }
+        }
+      }
+    }
+
     .facilities-section {
       .facilities-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -307,5 +828,111 @@
         }
       }
     }
+
+    .comments-section {
+      .comments-list {
+        .comment-item {
+          .comment-images {
+            .comment-image {
+              width: 100rpx;
+              height: 100rpx;
+            }
+          }
+        }
+      }
+    }
   }
-} 
+}
+
+// 动画效果
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.venue-detail {
+  .description-section,
+  .facilities-section,
+  .photos-section,
+  .comments-section,
+  .action-section {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .comments-section {
+    .comment-item {
+      animation: slideIn 0.4s ease-out;
+      
+      &:nth-child(1) { animation-delay: 0.1s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.3s; }
+    }
+  }
+
+  .facility-item {
+    &:hover {
+      animation: pulse 0.6s ease-in-out;
+    }
+  }
+
+  .venue-photo {
+    &:hover {
+      animation: pulse 0.4s ease-in-out;
+    }
+  }
+}
+
+// 加载状态
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+  color: #999999;
+  font-size: 26rpx;
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 60rpx 30rpx;
+  color: #999999;
+
+  .empty-icon {
+    font-size: 80rpx;
+    margin-bottom: 20rpx;
+  }
+
+  .empty-text {
+    font-size: 26rpx;
+  }
+}
