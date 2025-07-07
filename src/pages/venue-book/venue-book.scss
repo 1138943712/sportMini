@@ -1,0 +1,205 @@
+.venue-book {
+  background: #f7f7f7;
+  min-height: 100vh;
+
+  .venue-book-header {
+    text-align: center;
+    padding: 30rpx 0 10rpx 0;
+    .venue-book-title {
+      font-size: 36rpx;
+      color: #222;
+      font-weight: bold;
+    }
+  }
+
+  .venue-book-notice {
+    background: #fff7e6;
+    color: #ff9900;
+    font-size: 26rpx;
+    padding: 18rpx 30rpx;
+    margin: 0 0 10rpx 0;
+    border-radius: 0 0 20rpx 20rpx;
+    .venue-book-link {
+      color: #ff6600;
+      text-decoration: underline;
+      margin-left: 8rpx;
+    }
+  }
+
+  .venue-book-date-scroll {
+    background: #fff;
+    padding: 0 0 10rpx 0;
+    .venue-book-date-list {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      .venue-book-date-item {
+        min-width: 120rpx;
+        margin: 0 10rpx;
+        padding: 16rpx 0;
+        border-radius: 16rpx;
+        text-align: center;
+        background: #f5f5f5;
+        color: #666;
+        .date-label {
+          font-size: 26rpx;
+          display: block;
+        }
+        .date-value {
+          font-size: 22rpx;
+          color: #aaa;
+        }
+        &.active {
+          background: #ff9900;
+          color: #fff;
+          .date-label, .date-value {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  .venue-book-tabs-scroll {
+    background: #fff;
+    overflow-x: auto;
+  }
+  .venue-book-tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 1rpx solid #f0f0f0;
+    min-width: 600rpx;
+    .venue-book-tab {
+      flex: 0 0 auto;
+      min-width: 140rpx;
+      text-align: center;
+      font-size: 28rpx;
+      padding: 20rpx 0;
+      color: #ff9900;
+      background: #fff;
+      border-bottom: 4rpx solid transparent;
+      transition: all 0.2s;
+      &.active {
+        color: #fff;
+        background: #ff9900;
+        border-bottom: 4rpx solid #ff9900;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .venue-book-table-wrap {
+    background: #fff;
+    margin: 0 0 20rpx 0;
+    border-radius: 0 0 20rpx 20rpx;
+    overflow-x: auto;
+  }
+  .venue-book-table {
+    min-width: 900rpx;
+    .venue-book-table-header,
+    .venue-book-table-row {
+      display: flex;
+      align-items: center;
+    }
+    .venue-book-table-cell {
+      min-width: 100rpx;
+      height: 60rpx;
+      line-height: 60rpx;
+      text-align: center;
+      font-size: 26rpx;
+      border: 1rpx solid #f0f0f0;
+      background: #f5f5f5;
+      color: #bbb;
+      transition: all 0.2s;
+      // 时间列固定在左侧
+      &.time-header,
+      &.time-cell {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #fafafa;
+        color: #888;
+        font-weight: bold;
+        min-width: 140rpx;
+        border-right: 2rpx solid #f0f0f0;
+        box-shadow: 2rpx 0 8rpx -6rpx #e0e0e0;
+      }
+      &.court-header {
+        background: #fafafa;
+        color: #888;
+        font-weight: bold;
+      }
+      &.available {
+        background: #e6f7e6;
+        color: #00b26a;
+        cursor: pointer;
+      }
+      &.selected {
+        background: #ff9900;
+        color: #fff;
+        font-weight: bold;
+        border: 2rpx solid #ff9900;
+      }
+      &.disabled {
+        background: #eaeaea;
+        color: #ccc;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .venue-book-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 30rpx 20rpx 30rpx;
+    font-size: 24rpx;
+    .legend-item {
+      width: 32rpx;
+      height: 32rpx;
+      border-radius: 8rpx;
+      margin: 0 10rpx 0 0;
+      display: inline-block;
+      &.selected { background: #ff9900; }
+      &.available { background: #00b26a; }
+      &.disabled { background: #eaeaea; border: 1rpx solid #ccc; }
+    }
+    Text {
+      margin-right: 30rpx;
+    }
+  }
+
+  .venue-book-footer {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #fff;
+    box-shadow: 0 -2rpx 16rpx rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 30rpx;
+    z-index: 10;
+    .venue-book-total {
+      font-size: 28rpx;
+      color: #333;
+      .venue-book-total-amount {
+        color: #ff3b30;
+        font-weight: bold;
+        font-size: 32rpx;
+        margin-left: 8rpx;
+      }
+    }
+    .venue-book-submit {
+      background: #ff9900;
+      color: #fff;
+      font-size: 30rpx;
+      border-radius: 40rpx;
+      padding: 0 50rpx;
+      height: 70rpx;
+      line-height: 70rpx;
+      font-weight: bold;
+      box-shadow: 0 4rpx 16rpx rgba(255,153,0,0.10);
+      border: none;
+    }
+  }
+}

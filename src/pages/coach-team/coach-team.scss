@@ -1,0 +1,219 @@
+.coach-team {
+  background: #f7f8fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+
+  .coach-type-tabs {
+    background: #fff;
+    padding: 30rpx 0 10rpx 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .coach-type-tab-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 30rpx;
+    white-space: nowrap;
+    .coach-type-tab {
+      min-width: 100rpx;
+      padding: 12rpx 36rpx;
+      margin-right: 20rpx;
+      border-radius: 40rpx;
+      background: #f2f3f5;
+      color: #666;
+      font-size: 28rpx;
+      text-align: center;
+      transition: all 0.2s;
+      &.active {
+        background: #3578fa;
+        color: #fff;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .section-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #222;
+    margin: 36rpx 0 18rpx 36rpx;
+    letter-spacing: 1rpx;
+    line-height: 1.2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 8rpx;
+      height: 32rpx;
+      background: linear-gradient(180deg, #3578fa 0%, #6c63ff 100%);
+      border-radius: 6rpx;
+      margin-right: 18rpx;
+    }
+  }
+
+  .star-coach-section {
+    margin-bottom: 30rpx;
+    .star-coach-card {
+      background: #fff;
+      border-radius: 28rpx;
+      margin: 0 30rpx;
+      box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.06);
+      display: flex;
+      overflow: hidden;
+      .star-coach-img {
+        width: 220rpx;
+        height: 220rpx;
+        object-fit: cover;
+        border-radius: 28rpx 0 0 28rpx;
+        flex-shrink: 0;
+      }
+      .star-coach-info {
+        flex: 1;
+        padding: 30rpx 30rpx 30rpx 24rpx;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .star-coach-header {
+          display: flex;
+          align-items: center;
+          gap: 18rpx;
+          margin-bottom: 10rpx;
+          .star-coach-name {
+            font-size: 32rpx;
+            font-weight: bold;
+            color: #222;
+          }
+          .star-coach-tag {
+            font-size: 22rpx;
+            color: #fff;
+            border-radius: 20rpx;
+            padding: 4rpx 18rpx;
+            margin-left: 10rpx;
+            font-weight: 500;
+            background: #ffb800;
+          }
+        }
+        .star-coach-desc {
+          font-size: 26rpx;
+          color: #666;
+          margin-bottom: 18rpx;
+        }
+        .star-coach-rating {
+          display: flex;
+          align-items: center;
+          gap: 10rpx;
+          .star-coach-stars {
+            color: #ffb800;
+            font-size: 28rpx;
+            margin-right: 6rpx;
+          }
+          .star-coach-score {
+            color: #222;
+            font-size: 28rpx;
+            font-weight: bold;
+          }
+          .star-coach-count {
+            color: #888;
+            font-size: 24rpx;
+            margin-left: 8rpx;
+          }
+        }
+      }
+    }
+  }
+
+  .all-coach-section {
+    .section-title {
+      margin-top: 0;
+    }
+    .coach-card {
+      background: #fff;
+      border-radius: 28rpx;
+      margin: 0 30rpx 30rpx 30rpx;
+      box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.06);
+      display: flex;
+      padding: 30rpx 24rpx;
+      align-items: flex-start;
+      .coach-avatar {
+        width: 120rpx;
+        height: 120rpx;
+        border-radius: 20rpx;
+        object-fit: cover;
+        margin-right: 24rpx;
+        flex-shrink: 0;
+      }
+      .coach-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        .coach-header {
+          display: flex;
+          align-items: center;
+          gap: 16rpx;
+          margin-bottom: 8rpx;
+          .coach-name {
+            font-size: 30rpx;
+            font-weight: bold;
+            color: #222;
+          }
+          .coach-type {
+            font-size: 22rpx;
+            color: #fff;
+            border-radius: 20rpx;
+            padding: 4rpx 16rpx;
+            margin-left: 8rpx;
+            font-weight: 500;
+            background: #3578fa;
+          }
+          .coach-book-btn {
+            margin-left: auto;
+            border-radius: 20rpx;
+            font-size: 24rpx;
+            color: #3578fa;
+            border: 1rpx solid #3578fa;
+            background: #f7f8fa;
+            padding: 0 28rpx;
+            height: 48rpx;
+            line-height: 48rpx;
+          }
+        }
+        .coach-rating {
+          display: flex;
+          align-items: center;
+          gap: 8rpx;
+          margin-bottom: 8rpx;
+          .coach-stars {
+            color: #ffb800;
+            font-size: 26rpx;
+            margin-right: 4rpx;
+          }
+          .coach-score {
+            color: #222;
+            font-size: 26rpx;
+            font-weight: bold;
+          }
+        }
+        .coach-intro {
+          font-size: 24rpx;
+          color: #666;
+          margin-bottom: 10rpx;
+        }
+        .coach-skills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12rpx;
+          .coach-skill {
+            background: #f2f3f5;
+            color: #3578fa;
+            font-size: 22rpx;
+            border-radius: 16rpx;
+            padding: 4rpx 18rpx;
+          }
+        }
+      }
+    }
+  }
+} 

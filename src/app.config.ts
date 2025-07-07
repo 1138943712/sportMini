@@ -13,7 +13,10 @@ export default defineAppConfig({
   "pages/notice/noticeDetail/noticeDetail", 
   "pages/consumption/consumption",
   "pages/coach-detail/coach-detail",
-  "pages/venue-detail/venue-detail"
+  "pages/venue-detail/venue-detail",
+  "pages/venue-comments-list/venue-comments-list",
+  "pages/venue-book/venue-book",
+  "pages/coach-team/coach-team"
 ],
 
   window: {
