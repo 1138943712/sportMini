@@ -16,7 +16,11 @@ export default defineAppConfig({
   "pages/venue-detail/venue-detail",
   "pages/venue-comments-list/venue-comments-list",
   "pages/venue-book/venue-book",
-  "pages/coach-team/coach-team"
+  "pages/coach-team/coach-team",
+  "pages/course-detail/course-detail",
+  "pages/points-detail/points-detail",
+  "pages/points-mall/points-mall",
+  "pages/pay/pay",
 ],
 
   window: {

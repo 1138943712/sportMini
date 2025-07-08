@@ -1,0 +1,130 @@
+import React, { useState } from 'react'
+import { View, Text, Image } from '@tarojs/components'
+import { Button, Checkbox, Popup } from '@nutui/nutui-react-taro'
+import './pay.scss'
+
+const mockOrder = {
+  type: 'course', // 或 'goods'
+  title: '高级瑜伽修炼课程',
+  img: '',
+  price: 128,
+  count: 1,
+  desc: '90分钟/节 已报名36人'
+}
+const mockMemberCard = {
+  name: '尊享会员卡',
+  desc: '享受9折优惠，专属客服',
+  usable: true
+}
+const payMethods = [
+  { key: 'wechat', name: '微信支付', icon: 'https://img.wx.com', checked: true },
+  { key: 'alipay', name: '支付宝', icon: 'https://img.zfb.com', checked: false },
+  { key: 'balance', name: '余额支付', icon: 'https://img.balance.com', checked: false }
+]
+const insuranceFee = 5
+
+const Pay: React.FC = () => {
+  const [payType, setPayType] = useState('wechat')
+  const [agree, setAgree] = useState(false)
+  const [useInsurance, setUseInsurance] = useState(false)
+  const [showDetail, setShowDetail] = useState(false)
+  const total = mockOrder.price + (useInsurance ? insuranceFee : 0)
+
+  return (
+    <View className='pay-page'>
+      {/* 课程/商品信息 */}
+      <View className='pay-card pay-order-card'>
+        <View className='pay-order-img'>
+          {mockOrder.img ? <Image src={mockOrder.img} mode='aspectFill' /> : <View className='pay-img-placeholder'></View>}
+        </View>
+        <View className='pay-order-info'>
+          <Text className='pay-order-title'>{mockOrder.title}</Text>
+          <Text className='pay-order-desc'>{mockOrder.desc}</Text>
+        </View>
+        <View className='pay-order-price'>￥{mockOrder.price}</View>
+      </View>
+
+      {/* 会员卡信息 */}
+      <View className='pay-card pay-member-card'>
+        <View className='pay-member-info'>
+          <Text className='pay-member-title'>{mockMemberCard.name}</Text>
+          <Text className='pay-member-desc'>{mockMemberCard.desc}</Text>
+        </View>
+        <View className={`pay-member-status${mockMemberCard.usable ? '' : ' disabled'}`}>{mockMemberCard.usable ? '可用' : '不可用'}</View>
+      </View>
+
+      {/* 支付方式 */}
+      <View className='pay-card pay-method-card'>
+        <View className='pay-section-title'>支付方式</View>
+        <View className='pay-method-list'>
+          {payMethods.map(item => (
+            <View
+              className={`pay-method-item${payType === item.key ? ' active' : ''}`}
+              key={item.key}
+              onClick={() => setPayType(item.key)}
+            >
+              <Image className='pay-method-icon' src={item.icon} mode='aspectFill' />
+              <Text className='pay-method-name'>{item.name}</Text>
+              <View className={`pay-method-radio${payType === item.key ? ' checked' : ''}`}></View>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* 支付协议 */}
+      <View className='pay-agreement-row'>
+        <Checkbox checked={agree} onChange={setAgree} shape='round' />
+        <Text className='pay-agreement-text'>我已阅读并同意</Text>
+        <Text className='pay-link'>《支付协议》</Text>
+        <Text className='pay-link'>《保险说明》</Text>
+      </View>
+
+      {/* 底部支付栏 */}
+      <View className='pay-bottom-bar'>
+        <View className='pay-bottom-left' onClick={() => setShowDetail(true)}>
+          <Text className='pay-detail-link'>支付明细 &gt;</Text>
+        </View>
+        <View className='pay-bottom-center'>
+          <View className='pay-amount'>应付金额 <Text className='pay-amount-value'>￥{total}</Text></View>
+        </View>
+        <Button
+          className='pay-btn'
+          type='primary'
+          block
+          disabled={!agree}
+        >立即支付</Button>
+      </View>
+
+      {/* 支付明细弹窗 */}
+      <Popup visible={showDetail} position='bottom' round onClose={() => setShowDetail(false)}>
+        <View className='pay-detail-popup'>
+          <View className='pay-detail-title'>支付明细</View>
+          <View className='pay-detail-row'>
+            <Text>课程/商品</Text>
+            <Text>{mockOrder.title}</Text>
+          </View>
+          <View className='pay-detail-row'>
+            <Text>单价</Text>
+            <Text>￥{mockOrder.price}</Text>
+          </View>
+          <View className='pay-detail-row'>
+            <Text>会员卡</Text>
+            <Text>{mockMemberCard.name}</Text>
+          </View>
+          <View className='pay-detail-row pay-detail-insurance'>
+            <Checkbox checked={useInsurance} onChange={setUseInsurance} shape='round' />
+            <Text className='pay-insurance-text'>是否使用保险</Text>
+            {useInsurance && <Text className='pay-insurance-fee'>+￥{insuranceFee}</Text>}
+          </View>
+          <View className='pay-detail-row pay-detail-total'>
+            <Text>应付总额</Text>
+            <Text className='pay-detail-total-value'>￥{total}</Text>
+          </View>
+          <Button className='pay-detail-close' type='primary' block onClick={() => setShowDetail(false)}>关闭</Button>
+        </View>
+      </Popup>
+    </View>
+  )
+}
+
+export default Pay 

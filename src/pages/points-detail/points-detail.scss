@@ -1,0 +1,126 @@
+.points-detail {
+  background: #f7f8fa;
+  min-height: 100vh;
+  .pd-summary-card {
+    background: #fff;
+    border-radius: 24rpx;
+    margin: 32rpx 24rpx 0 24rpx;
+    padding: 32rpx 24rpx 18rpx 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+    .pd-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .pd-summary-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        .pd-summary-label {
+          font-size: 24rpx;
+          color: #888;
+          margin-bottom: 8rpx;
+        }
+        .pd-summary-value {
+          font-size: 32rpx;
+          font-weight: bold;
+          &.plus { color: #00c48f; }
+          &.minus { color: #ff4d4f; }
+          &.current { color: #3578fa; }
+        }
+      }
+    }
+  }
+  .pd-tabs-scroll {
+    margin: 24rpx 0 0 0;
+    padding-left: 24rpx;
+    .pd-tabs {
+      display: flex;
+      gap: 18rpx;
+      .pd-tab {
+        background: #f2f3f5;
+        color: #3578fa;
+        border-radius: 20rpx;
+        font-size: 26rpx;
+        padding: 12rpx 32rpx;
+        font-weight: 500;
+        transition: all 0.2s;
+        &.active {
+          background: #3578fa;
+          color: #fff;
+        }
+      }
+    }
+  }
+  .pd-list-group {
+    margin: 32rpx 24rpx 0 24rpx;
+    .pd-list-time {
+      font-size: 26rpx;
+      color: #888;
+      margin: 18rpx 0 8rpx 0;
+    }
+    .pd-list-item {
+      background: #fff;
+      border-radius: 18rpx;
+      box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      padding: 18rpx 18rpx 12rpx 18rpx;
+      margin-bottom: 18rpx;
+      .pd-list-icon {
+        width: 56rpx;
+        height: 56rpx;
+        border-radius: 50%;
+        background: #f2f3f5;
+        margin-right: 18rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32rpx;
+        &.calendar { background: #3578fa; }
+        &.gift { background: #00c48f; }
+        &.book { background: #6c63ff; }
+        &.megaphone { background: #ffb800; }
+        &.star { background: #ffb800; }
+      }
+      .pd-list-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        .pd-list-type {
+          font-size: 26rpx;
+          color: #222;
+          font-weight: 500;
+        }
+        .pd-list-desc {
+          font-size: 22rpx;
+          color: #888;
+        }
+      }
+      .pd-list-value {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        .plus {
+          color: #00c48f;
+          font-size: 26rpx;
+          font-weight: bold;
+        }
+        .minus {
+          color: #ff4d4f;
+          font-size: 26rpx;
+          font-weight: bold;
+        }
+        .pd-list-date {
+          font-size: 20rpx;
+          color: #bbb;
+        }
+      }
+    }
+  }
+  .pd-load-more {
+    text-align: center;
+    color: #888;
+    font-size: 26rpx;
+    margin: 32rpx 0 0 0;
+  }
+} 
