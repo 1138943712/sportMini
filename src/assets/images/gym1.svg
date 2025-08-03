@@ -1,0 +1,32 @@
+<svg width="300" height="180" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="180" fill="#f0f0f0"/>
+  <rect x="20" y="20" width="260" height="140" rx="8" fill="#e0e0e0"/>
+  
+  <!-- 篮球场 -->
+  <rect x="40" y="40" width="80" height="50" rx="4" fill="#ff9800" opacity="0.8"/>
+  <circle cx="80" cy="65" r="8" fill="none" stroke="white" stroke-width="2"/>
+  <text x="80" y="70" text-anchor="middle" fill="white" font-size="8" font-weight="bold">篮球</text>
+  
+  <!-- 游泳池 -->
+  <rect x="140" y="40" width="80" height="50" rx="4" fill="#2196f3" opacity="0.8"/>
+  <path d="M150 55 Q165 50 180 55 Q195 60 210 55" stroke="white" stroke-width="2" fill="none"/>
+  <path d="M150 65 Q165 60 180 65 Q195 70 210 65" stroke="white" stroke-width="2" fill="none"/>
+  <text x="180" y="80" text-anchor="middle" fill="white" font-size="8" font-weight="bold">游泳池</text>
+  
+  <!-- 健身房 -->
+  <rect x="40" y="110" width="80" height="30" rx="4" fill="#4caf50" opacity="0.8"/>
+  <rect x="55" y="120" width="8" height="4" fill="white"/>
+  <rect x="67" y="120" width="8" height="4" fill="white"/>
+  <rect x="79" y="120" width="8" height="4" fill="white"/>
+  <text x="80" y="135" text-anchor="middle" fill="white" font-size="8" font-weight="bold">健身房</text>
+  
+  <!-- 羽毛球场 -->
+  <rect x="140" y="110" width="80" height="30" rx="4" fill="#9c27b0" opacity="0.8"/>
+  <line x1="150" y1="125" x2="210" y2="125" stroke="white" stroke-width="1"/>
+  <circle cx="165" cy="120" r="2" fill="white"/>
+  <circle cx="195" cy="130" r="2" fill="white"/>
+  <text x="180" y="135" text-anchor="middle" fill="white" font-size="8" font-weight="bold">羽毛球</text>
+  
+  <!-- 标题 -->
+  <text x="150" y="170" text-anchor="middle" fill="#666" font-size="12" font-weight="bold">市体育中心</text>
+</svg>

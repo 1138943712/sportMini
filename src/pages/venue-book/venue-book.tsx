@@ -1,115 +1,225 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
-import { Button, Tabs, TabPane, Divider } from '@nutui/nutui-react-taro'
+import { Button, Tabs, TabPane, Divider, Loading, Empty } from '@nutui/nutui-react-taro'
+import { getVenueSchedule } from '@/api/venue'
 import './venue-book.scss'
 
-// mock数据
-function getNext7Days(): { label: string; date: string }[] {
+// 生成未来7天的日期
+function getNext7Days(): { label: string; date: string; fullDate: string }[] {
   const days = ['日', '一', '二', '三', '四', '五', '六']
-  const res: { label: string; date: string }[] = []
+  const res: { label: string; date: string; fullDate: string }[] = []
   const now = new Date()
   for (let i = 0; i < 7; i++) {
     const d = new Date(now.getTime() + i * 24 * 60 * 60 * 1000)
     res.push({
       label: i === 0 ? '今天' : `周${days[d.getDay()]}`,
-      date: `${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`
+      date: `${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`,
+      fullDate: `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`
     })
   }
   return res
 }
-const courtTypes = [
-  { label: 'A座羽毛球', value: 'A' },
-  { label: 'B座羽毛球', value: 'B' },
-  { label: 'BC座羽毛球', value: 'C' },
-  { label: 'D座羽毛球', value: 'D' },
-]
-const timeSlots = [
-  '08:00-09:00', '09:00-10:00', '10:00-11:00', '11:00-12:00',
-  '12:00-13:00', '13:00-14:00', '14:00-15:00', '15:00-16:00',
-  '16:00-17:00', '17:00-18:00'
-]
-const courtNumbers = ['1号', '2号', '3号', '4号', '5号','6号','7号']
 
-// 0:不可选 1:可预订 2:已选
-const genMockTable = () => {
-  const table: { status: number, price?: number }[][] = []
-  for (let i = 0; i < timeSlots.length; i++) {
-    const row: { status: number, price?: number }[] = []
-    for (let j = 0; j < courtNumbers.length; j++) {
-      // 随机生成可预订和不可选
-      if ((i + j) % 3 === 0) {
-        row.push({ status: 1, price: 60 })
-      } else {
-        row.push({ status: 0 })
-      }
-    }
-    table.push(row)
-  }
-  return table
+interface SelectedSlot {
+  venueNumberId: number
+  priceDate: string
+  startTime: string
+  endTime: string
+  price: number
+}
+
+interface TimeSlot {
+  time: string
+  slots: {
+    venueNumberId: number
+    price: number
+    isAvailable: boolean
+    priceDate: string
+    startTime: string
+    endTime: string
+  }[]
 }
 
 const VenueBook: React.FC = () => {
-  const [activeDate, setActiveDate] = useState(2)
-  const [activeCourtType, setActiveCourtType] = useState(0)
+  const [selectedDate, setSelectedDate] = useState(0)
+  const [selectedVenue, setSelectedVenue] = useState(0)
+  const [venues, setVenues] = useState<Venue.ScheduleItem[]>([])
+  const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([])
+  const [selectedSlots, setSelectedSlots] = useState<SelectedSlot[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [dateList] = useState<{ label: string; date: string }[]>(getNext7Days())
-  const [table, setTable] = useState(genMockTable())
-  const [selected, setSelected] = useState<{ row: number, col: number }[]>([])
 
-  // 选择单元格
-  const handleCellClick = (row: number, col: number) => {
-    const cell = table[row][col]
-    if (cell.status === 1) {
-      const idx = selected.findIndex(item => item.row === row && item.col === col)
-      let newSelected = [...selected]
-      if (idx > -1) {
-        newSelected.splice(idx, 1)
-      } else {
-        newSelected.push({ row, col })
-      }
-      setSelected(newSelected)
+  const days = getNext7Days()
+
+  useEffect(() => {
+    fetchVenueSchedule()
+  }, [])
+
+  useEffect(() => {
+    if (venues.length > 0) {
+      generateTimeSlots()
     }
+  }, [selectedDate, selectedVenue, venues])
+
+  const fetchVenueSchedule = async () => {
+    try {
+      setLoading(true)
+      setError('')
+      const response = await getVenueSchedule()
+      if (response && response.length > 0) {
+        setVenues(response)
+      } else {
+        setError('暂无场地数据')
+      }
+    } catch (err) {
+      console.error('获取场地排期失败:', err)
+      setError('获取场地排期失败，请重试')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const generateTimeSlots = () => {
+    if (!venues[selectedVenue] || !days[selectedDate]) return
+
+    const currentVenue = venues[selectedVenue]
+    const currentDate = days[selectedDate].fullDate
+    const timeSlotMap = new Map<string, TimeSlot>()
+
+    currentVenue.venueNumbers.forEach(venueNumber => {
+      venueNumber.prices
+        .filter(price => price.priceDate === currentDate)
+        .forEach(price => {
+          const timeKey = `${price.startTime}-${price.endTime}`
+          if (!timeSlotMap.has(timeKey)) {
+            timeSlotMap.set(timeKey, {
+              time: timeKey,
+              slots: []
+            })
+          }
+          timeSlotMap.get(timeKey)!.slots.push({
+            venueNumberId: venueNumber.id,
+            price: price.price,
+            isAvailable: price.isAvailable,
+            priceDate: price.priceDate,
+            startTime: price.startTime,
+            endTime: price.endTime
+          })
+        })
+    })
+
+    const sortedTimeSlots = Array.from(timeSlotMap.values()).sort((a, b) => {
+      return a.time.localeCompare(b.time)
+    })
+
+    setTimeSlots(sortedTimeSlots)
+  }
+
+  const handleSlotClick = (slot: TimeSlot['slots'][0]) => {
+    if (!slot.isAvailable) return
+
+    const slotKey = `${slot.venueNumberId}-${slot.priceDate}-${slot.startTime}-${slot.endTime}`
+    const existingIndex = selectedSlots.findIndex(s => 
+      `${s.venueNumberId}-${s.priceDate}-${s.startTime}-${s.endTime}` === slotKey
+    )
+
+    if (existingIndex > -1) {
+      // 取消选择
+      setSelectedSlots(selectedSlots.filter((_, index) => index !== existingIndex))
+    } else {
+      // 添加选择
+      setSelectedSlots([...selectedSlots, {
+        venueNumberId: slot.venueNumberId,
+        priceDate: slot.priceDate,
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        price: slot.price
+      }])
+    }
+  }
+
+  const isSlotSelected = (slot: TimeSlot['slots'][0]) => {
+    return selectedSlots.some(s => 
+      s.venueNumberId === slot.venueNumberId &&
+      s.priceDate === slot.priceDate &&
+      s.startTime === slot.startTime &&
+      s.endTime === slot.endTime
+    )
   }
 
   // 计算合计
-  const total = selected.reduce((sum, item) => {
-    const cell = table[item.row][item.col]
-    return sum + (cell.price || 0)
-  }, 0)
+  const total = selectedSlots.reduce((sum, slot) => sum + slot.price, 0)
 
   // 切换日期/场地类型时重置选择
   const handleDateChange = (idx: number) => {
-    setActiveDate(idx)
-    setSelected([])
-    setTable(genMockTable())
+    setSelectedDate(idx)
+    setSelectedSlots([])
   }
-  const handleCourtTypeChange = (idx: number) => {
-    setActiveCourtType(idx)
-    setSelected([])
-    setTable(genMockTable())
+  const handleVenueChange = (idx: number) => {
+    setSelectedVenue(idx)
+    setSelectedSlots([])
   }
 
-  // 提交订单
-  const handleSubmit = () => {
-    if (selected.length === 0) {
-      Taro.showToast({ title: '请选择场地', icon: 'none' })
+  // 预订
+  const handleBook = () => {
+    if (selectedSlots.length === 0) {
+      Taro.showToast({ title: '请选择时间段', icon: 'none' })
       return
     }
     Taro.showToast({ title: '预订成功', icon: 'success' })
+    // 这里可以调用预订接口
+    console.log('预订信息:', selectedSlots)
+  }
+
+  const getVenueNumberName = (venueNumberId: number) => {
+    if (!venues[selectedVenue]) return ''
+    const venueNumber = venues[selectedVenue].venueNumbers.find(vn => vn.id === venueNumberId)
+    return venueNumber ? venueNumber.name : ''
+  }
+
+  if (loading) {
+    return (
+      <View className='venue-book'>
+        <View className='loading-container'>
+          <Loading type='spinner' />
+          <Text className='loading-text'>加载中...</Text>
+        </View>
+      </View>
+    )
+  }
+
+  if (error) {
+    return (
+      <View className='venue-book'>
+        <Empty description={error} />
+        <Button type='primary' onClick={fetchVenueSchedule} className='retry-btn'>
+          重试
+        </Button>
+      </View>
+    )
+  }
+
+  if (venues.length === 0) {
+    return (
+      <View className='venue-book'>
+        <Empty description='暂无场地数据' />
+      </View>
+    )
   }
 
   return (
     <View className='venue-book'>
-  
       <View className='venue-book-notice'>
         提交订单即代表认可并遵守 <Text className='venue-book-link'>《运动须知》</Text>
       </View>
       <ScrollView scrollX className='venue-book-date-scroll'>
         <View className='venue-book-date-list'>
-          {dateList.map((item, idx) => (
+          {days.map((item, idx) => (
             <View
               key={item.date}
-              className={`venue-book-date-item${activeDate === idx ? ' active' : ''}`}
+              className={`venue-book-date-item${selectedDate === idx ? ' active' : ''}`}
               onClick={() => handleDateChange(idx)}
             >
               <Text className='date-label'>{item.label}</Text>
@@ -119,47 +229,54 @@ const VenueBook: React.FC = () => {
         </View>
       </ScrollView>
       <View className='venue-book-tabs'>
-        {courtTypes.map((item, idx) => (
+        {venues.map((item, idx) => (
           <View
-            key={item.value}
-            className={`venue-book-tab${activeCourtType === idx ? ' active' : ''}`}
-            onClick={() => handleCourtTypeChange(idx)}
+            key={item.id}
+            className={`venue-book-tab${selectedVenue === idx ? ' active' : ''}`}
+            onClick={() => handleVenueChange(idx)}
           >
-            {item.label}
+            {item.name}
           </View>
         ))}
       </View>
       <View className='venue-book-table-wrap'>
-        <View className='venue-book-table'>
-          <View className='venue-book-table-header'>
-            <View className='venue-book-table-cell time-header'></View>
-            {courtNumbers.map((num, idx) => (
-              <View key={num} className='venue-book-table-cell court-header'>{num}</View>
+        {timeSlots.length === 0 ? (
+          <Empty description='当前日期暂无可预订时段' />
+        ) : (
+          <View className='venue-book-table'>
+            <View className='venue-book-table-header'>
+              <View className='venue-book-table-cell time-header'></View>
+              {venues[selectedVenue]?.venueNumbers.map((venueNumber) => (
+                <View key={venueNumber.id} className='venue-book-table-cell court-header'>
+                  {venueNumber.name}
+                </View>
+              ))}
+            </View>
+            {timeSlots.map((timeSlot, timeIndex) => (
+              <View key={timeIndex} className='venue-book-table-row'>
+                <View className='venue-book-table-cell time-cell'>{timeSlot.time}</View>
+                {venues[selectedVenue]?.venueNumbers.map((venueNumber) => {
+                  const slot = timeSlot.slots.find(s => s.venueNumberId === venueNumber.id)
+                  const isSelected = slot ? isSlotSelected(slot) : false
+                  let cellClass = 'venue-book-table-cell'
+                  if (!slot || !slot.isAvailable) cellClass += ' disabled'
+                  else cellClass += ' available'
+                  if (isSelected) cellClass += ' selected'
+                  
+                  return (
+                    <View
+                      key={venueNumber.id}
+                      className={cellClass}
+                      onClick={() => slot && handleSlotClick(slot)}
+                    >
+                      {slot && slot.isAvailable ? slot.price.toFixed(2) : ''}
+                    </View>
+                  )
+                })}
+              </View>
             ))}
           </View>
-          {timeSlots.map((slot, rowIdx) => (
-            <View key={slot} className='venue-book-table-row'>
-              <View className='venue-book-table-cell time-cell'>{slot}</View>
-              {courtNumbers.map((num, colIdx) => {
-                const cell = table[rowIdx][colIdx]
-                const isSelected = selected.some(item => item.row === rowIdx && item.col === colIdx)
-                let cellClass = 'venue-book-table-cell'
-                if (cell.status === 0) cellClass += ' disabled'
-                if (cell.status === 1) cellClass += ' available'
-                if (isSelected) cellClass += ' selected'
-                return (
-                  <View
-                    key={num}
-                    className={cellClass}
-                    onClick={() => handleCellClick(rowIdx, colIdx)}
-                  >
-                    {cell.status === 1 && cell.price ? cell.price.toFixed(2) : ''}
-                  </View>
-                )
-              })}
-            </View>
-          ))}
-        </View>
+        )}
       </View>
       <View className='venue-book-legend'>
         <View className='legend-item selected'></View><Text>已选择</Text>
@@ -167,11 +284,23 @@ const VenueBook: React.FC = () => {
         <View className='legend-item disabled'></View><Text>不可选</Text>
       </View>
       <View className='venue-book-footer'>
-        <View className='venue-book-total'>合计：<Text className='venue-book-total-amount'>￥{total.toFixed(2)}</Text></View>
-        <Button className='venue-book-submit' type='primary' onClick={handleSubmit}>提交订单</Button>
+        <View className='venue-book-total'>
+          <Text className='selected-count'>已选 {selectedSlots.length} 个时段</Text>
+          <Text className='venue-book-total-amount'>合计：￥{total.toFixed(2)}</Text>
+          {selectedSlots.length > 0 && (
+            <View className='selected-details'>
+              {selectedSlots.map((slot, index) => (
+                <Text key={index} className='selected-item'>
+                  {getVenueNumberName(slot.venueNumberId)} {slot.startTime}-{slot.endTime}
+                </Text>
+              ))}
+            </View>
+          )}
+        </View>
+        <Button className='venue-book-submit' type='primary' onClick={handleBook}>立即预订</Button>
       </View>
     </View>
   )
 }
 
-export default VenueBook 
+export default VenueBook

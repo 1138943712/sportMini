@@ -1,0 +1,21 @@
+declare namespace User {
+  interface RegisterParams {
+    phone: string;
+    code: string;
+    openId: string;
+    nickname?: string;
+    avatarUrl?: string;
+    deptId: number;
+    userType: number; // 0-系统用户，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女
+  }
+  interface LoginParams {
+    phone: string;
+    code: string;
+    openId: string;
+    deptId: number;
+    userType: number; // 0-系统用户，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女
+  }
+  interface LoginWxParams {
+   code: string
+  }
+}

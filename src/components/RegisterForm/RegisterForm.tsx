@@ -1,21 +1,21 @@
 import Taro from '@tarojs/taro'
 import { View, Text } from '@tarojs/components'
 import { useState } from 'react'
-import { 
-  Button, 
-  Input, 
-  Cell, 
-  CellGroup, 
+import {
+  Button,
+  Input,
+  Cell,
+  CellGroup,
   Form,
   FormItem,
   Radio,
   RadioGroup,
   DatePicker
 } from '@nutui/nutui-react-taro'
-import { 
-  User, 
-  Phone, 
-  Message, 
+import {
+  User,
+  Phone,
+  Message,
   Clock,
   Eye,
   Close,
@@ -93,14 +93,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
         { key: 'companyName', label: '公司/团体名称', placeholder: '请输入公司或团体名称', required: true },
         { key: 'groupSize', label: '团体规模', placeholder: '请输入团体规模', required: true }
       ],
-      4: [ // 员工端
-        { key: 'employeeId', label: '员工编号', placeholder: '请输入员工编号', required: true },
-        { key: 'department', label: '所属部门', placeholder: '请输入所属部门', required: true }
-      ],
-      5: [ // 教练端
-        { key: 'coachType', label: '教练类型', placeholder: '请输入教练类型', required: true },
-        { key: 'experience', label: '执教经验', placeholder: '请输入执教经验(年)', required: true }
-      ]
+      // 4: [ // 员工端
+      //   { key: 'employeeId', label: '员工编号', placeholder: '请输入员工编号', required: true },
+      //   { key: 'department', label: '所属部门', placeholder: '请输入所属部门', required: true }
+      // ],
+      // 5: [ // 教练端
+      //   { key: 'coachType', label: '教练类型', placeholder: '请输入教练类型', required: true },
+      //   { key: 'experience', label: '执教经验', placeholder: '请输入执教经验(年)', required: true }
+      // ]
     }
 
     return [...baseFields, ...(endpointFields[endpoint.id as keyof typeof endpointFields] || [])]
@@ -116,7 +116,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
       })
       return
     }
-    
+
     if (!/^1[3-9]\d{9}$/.test(formData.phone)) {
       Taro.showToast({
         title: '请输入正确的手机号',
@@ -130,7 +130,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
     try {
       // TODO: 调用发送验证码API
       await new Promise(resolve => setTimeout(resolve, 1000))
-      
+
       setCountdown(60)
       const timer = setInterval(() => {
         setCountdown(prev => {
@@ -161,7 +161,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
   // 验证表单
   const validateForm = () => {
     const fields = getRegisterFields()
-    
+
     for (const field of fields) {
       if (field.required) {
         const value = formData[field.key as keyof typeof formData]
@@ -207,7 +207,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
     try {
       // TODO: 调用注册API
       await new Promise(resolve => setTimeout(resolve, 2000))
-      
+
       Taro.showToast({
         title: '注册成功',
         icon: 'success',
@@ -247,7 +247,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
         if (key === 'gender') {
           return (
             <Cell key={key} title={label}>
-              <RadioGroup value={value as string} onChange={(val) => setFormData(prev => ({ ...prev, [key]: val }))} direction="horizontal"> 
+              <RadioGroup value={value as string} onChange={(val) => setFormData(prev => ({ ...prev, [key]: val }))} direction="horizontal">
                 <Radio value="1">男</Radio>
                 <Radio value="2">女</Radio>
               </RadioGroup>
@@ -380,4 +380,4 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ endpoint, onSuccess, onBack
   )
 }
 
-export default RegisterForm 
+export default RegisterForm

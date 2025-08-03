@@ -1,7 +1,28 @@
 import Taro from '@tarojs/taro'
 
+// 定义拦截器链类型
+interface InterceptorChain {
+  requestParams: any
+  proceed: (params: any) => Promise<any>
+}
+
+// 定义响应数据类型
+interface ApiResponse {
+  statusCode: number
+  data?: {
+    code: number
+    message?: string
+    data?: any
+  }
+}
+
+// 扩展Error类型以支持业务错误标记
+interface BusinessError extends Error {
+  isBusinessError?: boolean
+}
+
 // 请求拦截
-export const requestInterceptor = function (chain) {
+export const requestInterceptor = function (chain: InterceptorChain) {
   const requestParams = chain.requestParams
   const { header, data } = requestParams
 
@@ -10,14 +31,14 @@ export const requestInterceptor = function (chain) {
 
   requestParams.header = {
     ...header,
-    'Authorization': token ? `Bearer ${token}` : ''
+    'Authorization': token ? `${token}` : ''
   }
 
   return chain.proceed(requestParams)
 }
 
 // 响应拦截
-export const responseInterceptor = function (chain) {
+export const responseInterceptor = function (chain: InterceptorChain) {
   const requestParams = chain.requestParams
 
   return chain.proceed(requestParams).then(res => {
@@ -25,18 +46,39 @@ export const responseInterceptor = function (chain) {
 
     if (statusCode !== 200) {
       // 处理错误
-      return Promise.reject(new Error(data.message || '请求失败'))
+      const errorMessage = data?.message || '请求失败'
+      return Promise.reject(new Error(errorMessage))
     }
 
-    if (data.code !== 0) {
+    // 检查data是否存在
+    if (!data) {
+      return Promise.reject(new Error('响应数据为空'))
+    }
+
+    if (data.code !== 200) {
       // 处理业务错误
+      const errorMessage = data.message || '操作失败'
       Taro.showToast({
-        title: data.message || '操作失败',
+        title: errorMessage,
         icon: 'none'
       })
-      return Promise.reject(new Error(data.message))
+      // 创建一个标记过的错误，避免在catch中重复处理
+      const businessError = new Error(errorMessage) as BusinessError
+      businessError.isBusinessError = true
+      return Promise.reject(businessError)
     }
-    
+
     return data.data
+  }).catch((error: BusinessError) => {
+    // 只处理非业务错误
+    if (!error.isBusinessError) {
+      console.error('响应拦截器错误：', error)
+      const errorMessage = error.message || '网络请求失败'
+      Taro.showToast({
+        title: errorMessage,
+        icon: 'none'
+      })
+    }
+    return Promise.reject(error)
   })
 }

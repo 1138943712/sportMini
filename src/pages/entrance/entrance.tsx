@@ -39,30 +39,30 @@ const Entrance = () => {
       description: '查看孩子课程、消费记录',
       route: '/pages/parent/parent'
     },
-    {
-      id: 3,
-      name: '团体端',
-      color: '#FF8A65',
-      icon: 'group',
-      description: '团队预约、团体活动管理',
-      route: '/pages/group/group'
-    },
-    {
-      id: 4,
-      name: '员工端',
-      color: '#2196F3',
-      icon: 'user-add',
-      description: '员工管理、服务记录',
-      route: '/pages/staff/staff'
-    },
-    {
-      id: 5,
-      name: '教练端',
-      color: '#3F51B5',
-      icon: 'star',
-      description: '课程安排、学员管理',
-      route: '/pages/coach/coach'
-    },
+    // {
+    //   id: 3,
+    //   name: '团体端',
+    //   color: '#FF8A65',
+    //   icon: 'group',
+    //   description: '团队预约、团体活动管理',
+    //   route: '/pages/group/group'
+    // },
+    // {
+    //   id: 4,
+    //   name: '员工端',
+    //   color: '#2196F3',
+    //   icon: 'user-add',
+    //   description: '员工管理、服务记录',
+    //   route: '/pages/staff/staff'
+    // },
+    // {
+    //   id: 5,
+    //   name: '教练端',
+    //   color: '#3F51B5',
+    //   icon: 'star',
+    //   description: '课程安排、学员管理',
+    //   route: '/pages/coach/coach'
+    // },
   ]
 
   // 处理端选择

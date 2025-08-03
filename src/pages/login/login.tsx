@@ -2,27 +2,29 @@ import Taro from '@tarojs/taro'
 import { View, Text } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { useAppStore } from '@/store/app'
-import { 
-  Button, 
-  Input, 
-  Cell, 
-  CellGroup, 
-  Divider, 
+import {
+  Button,
+  Input,
+  Cell,
+  CellGroup,
+  Divider,
   Dialog,
   Form,
   FormItem
 } from '@nutui/nutui-react-taro'
-import { 
-  User, 
-  Clock, 
-  Phone, 
-  Message, 
+import {
+  User,
+  Clock,
+  Phone,
+  Message,
   Star,
   Eye,
   Close,
 } from '@nutui/icons-react-taro'
 import RegisterForm from '@/components/RegisterForm/RegisterForm'
+import { login, wechatLogin } from '@/api/user'
 import './login.scss'
+import { sendSmsCodeApi } from '@/api/common'
 
 const Login = () => {
   const { endpoint } = useAppStore()
@@ -66,7 +68,7 @@ const Login = () => {
       })
       return
     }
-    
+
     if (!/^1[3-9]\d{9}$/.test(formData.phone)) {
       Taro.showToast({
         title: '请输入正确的手机号',
@@ -79,9 +81,21 @@ const Login = () => {
     setLoading(true)
     try {
       // TODO: 调用发送验证码API
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
+    const res = await sendSmsCodeApi({
+        phone: formData.phone,
+        type: 'verification'
+      })
+
       setCountdown(60)
+      // 在开发环境下，设置验证码为返回data
+      if (process.env.NODE_ENV === 'development') {
+        console.log(res);
+
+        setFormData({
+          ...formData,
+          smsCode: res
+        })
+      }
       const timer = setInterval(() => {
         setCountdown(prev => {
           if (prev <= 1) {
@@ -122,14 +136,23 @@ const Login = () => {
     setLoading(true)
     try {
       // TODO: 调用登录API
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      const res = await login({
+        username: formData.username,
+        password: formData.password
+      })
       
+      // 从响应结果中获取token并存储
+      const token = res?.token || res?.accessToken
+      if (token) {
+        Taro.setStorageSync('token', token)
+      }
+
       Taro.showToast({
         title: '登录成功',
         icon: 'success',
         duration: 2000
       })
-      
+
       // 根据端点跳转到对应页面
       if (endpoint) {
         Taro.reLaunch({ url: endpoint.route })
@@ -145,9 +168,26 @@ const Login = () => {
     }
   }
 
+  // 获取微信登录的code
+  const getWechatLoginCode = async () => {
+    return new Promise<string>((resolve, reject) => {
+      Taro.login({
+        success: (res) => {
+          if (res.code) {
+            resolve(res.code)
+          } else {
+            reject(new Error('获取微信登录code失败'))
+          }
+        },
+        fail: (error) => {
+          reject(error)
+        }
+      })
+    })
+  }
   // 验证码登录
   const handleSmsLogin = async () => {
-    if (!formData.phone || !formData.smsCode) {
+ if (!formData.phone || !formData.smsCode) {
       Taro.showToast({
         title: '请填写完整信息',
         icon: 'none',
@@ -159,14 +199,31 @@ const Login = () => {
     setLoading(true)
     try {
       // TODO: 调用验证码登录API
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      await handleWechatLogin()
+      const res = await login({
+        phone: formData.phone,
+        code: formData.smsCode,
+        openId: Taro.getStorageSync('openid'),
+        deptId: 0,
+        // ，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女,示例值(1)
+        userType: 1
+      })
       
+      // 从响应结果中获取token并存储
+      const token = res?.token || res?.accessToken
+      if (token) {
+        Taro.setStorageSync('token', token)
+      }
+      
+      console.log(res);
+
       Taro.showToast({
         title: '登录成功',
         icon: 'success',
         duration: 2000
       })
-      
+
+
       // 根据端点跳转到对应页面
       if (endpoint) {
         Taro.reLaunch({ url: endpoint.route })
@@ -186,25 +243,40 @@ const Login = () => {
   const handleWechatLogin = async () => {
     setLoading(true)
     try {
-      // TODO: 调用微信登录API
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      // 获取微信登录code
+      const loginResult = await getWechatLoginCode()
+
+      // 调用后端微信登录API
+      const result = await wechatLogin({
+        code: loginResult
+      })
+
+      // 从响应结果中获取openid
+      const openid = result?.openid || result?.openId
+      if (openid) {
+        // 可以将openid存储到本地或状态中，供后续使用
+        Taro.setStorageSync('openid', openid)
+      }
       
+      // 从响应结果中获取token并存储
+      const token = result?.token || result?.accessToken
+      if (token) {
+        Taro.setStorageSync('token', token)
+      }
+
       Taro.showToast({
         title: '微信登录成功',
         icon: 'success',
         duration: 2000
       })
-      
+
       // 根据端点跳转到对应页面
-      if (endpoint) {
-        Taro.reLaunch({ url: endpoint.route })
-      }
+      // if (endpoint) {
+      //   Taro.reLaunch({ url: endpoint.route })
+      // }
     } catch (error) {
-      Taro.showToast({
-        title: '微信登录失败，请重试',
-        icon: 'none',
-        duration: 2000
-      })
+      console.error('微信登录失败：', error)
+      // 不需要显示Toast，因为拦截器已经处理了
     } finally {
       setLoading(false)
     }
@@ -317,7 +389,7 @@ const Login = () => {
           </View>
 
           {/* 微信登录 */}
-          <View className='wechat-login'>
+          {/* <View className='wechat-login'>
             <Divider>或</Divider>
             <Button
               type='default'
@@ -328,12 +400,12 @@ const Login = () => {
             >
               微信登录
             </Button>
-          </View>
+          </View> */}
 
           {/* 注册链接 */}
           <View className='register-link'>
             <Text>还没有账号？</Text>
-            <Text 
+            <Text
               className='link-text'
               onClick={() => setShowRegister(true)}
               style={endpoint ? { color: endpoint.color } : {}}
@@ -354,4 +426,4 @@ const Login = () => {
   )
 }
 
-export default Login 
+export default Login

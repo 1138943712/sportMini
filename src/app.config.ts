@@ -1,5 +1,6 @@
 export default defineAppConfig({
   pages: [
+  "pages/gym-selection/index",
   "pages/entrance/entrance",
   "pages/login/login",
   'pages/index/index', 
@@ -16,6 +17,7 @@ export default defineAppConfig({
   "pages/venue-detail/venue-detail",
   "pages/venue-comments-list/venue-comments-list",
   "pages/venue-book/venue-book",
+  "pages/venue-list/index",
   "pages/coach-team/coach-team",
   "pages/course-detail/course-detail",
   "pages/points-detail/points-detail",
@@ -36,8 +38,8 @@ export default defineAppConfig({
     borderStyle: 'black',
     list: [
     {
-      pagePath: 'pages/index/index',
-      text: '首页',
+      pagePath: 'pages/gym-selection/index',
+      text: '体育馆',
       iconPath: 'assets/tabber/home.png',
       selectedIconPath: 'assets/tabber/home_active.png'
     },

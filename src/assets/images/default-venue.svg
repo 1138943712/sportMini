@@ -1,0 +1,17 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="120" fill="#f5f5f5"/>
+  <g transform="translate(30, 30)">
+    <!-- 体育馆建筑轮廓 -->
+    <rect x="10" y="35" width="40" height="25" fill="#e0e0e0" stroke="#ccc" stroke-width="1"/>
+    <!-- 屋顶 -->
+    <polygon points="8,35 30,20 52,35" fill="#d0d0d0" stroke="#bbb" stroke-width="1"/>
+    <!-- 门 -->
+    <rect x="25" y="45" width="10" height="15" fill="#bbb"/>
+    <!-- 窗户 -->
+    <rect x="15" y="40" width="6" height="6" fill="#bbb"/>
+    <rect x="39" y="40" width="6" height="6" fill="#bbb"/>
+    <!-- 体育设施图标 -->
+    <circle cx="30" cy="50" r="3" fill="#999"/>
+    <text x="30" y="53" text-anchor="middle" font-size="8" fill="#666">馆</text>
+  </g>
+</svg>
