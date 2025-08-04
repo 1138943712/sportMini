@@ -1,10 +1,11 @@
 import Taro from '@tarojs/taro'
 import React, { useState, useEffect } from 'react'
 import { View, Text } from '@tarojs/components'
-import { Card, Image, Button, Loading, Empty } from '@nutui/nutui-react-taro'
+import { Image, Button, Loading, Empty } from '@nutui/nutui-react-taro'
 import { Location, Phone } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import { getGymList } from '@/api/dept'
+import { useTokenCheck } from '@/utils/useTokenCheck'
 import './index.scss'
 
 interface Gym {
@@ -32,6 +33,9 @@ interface Gym {
 const GymSelectionPage = () => {
   const { endpoint } = useAppStore()
   const themeColor = endpoint?.color || '#29B6F6'
+  
+  // 检查token
+  useTokenCheck()
 
   const [gyms, setGyms] = useState<Gym[]>([])
   const [loading, setLoading] = useState(true)
@@ -39,7 +43,8 @@ const GymSelectionPage = () => {
   const getData = () => {
     setLoading(true)
     getGymList({deptType: 2}).then(res => {
-      setGyms(res.data || [])
+      console.log('获取到的体育馆数据:', res)
+      setGyms(res || [])
       setLoading(false)
     }).catch(err => {
       console.error('获取体育馆列表失败:', err)
@@ -89,6 +94,9 @@ const GymSelectionPage = () => {
     )
   }
 
+  console.log('当前体育馆数量:', gyms.length)
+  console.log('加载状态:', loading)
+
   return (
     <View className="gym-selection-container">
       <View className="gym-selection-header">
@@ -98,10 +106,10 @@ const GymSelectionPage = () => {
 
       <View className="gym-list">
         {gyms.map((gym) => (
-          <Card key={gym.id} className="gym-card">
+          <View key={gym.id} className="gym-card">
             <View className="gym-card-content">
               <Image
-                src={gym.imageUrl || '/assets/images/default-venue.svg'}
+                src={gym.imageUrl || require('@/assets/images/default-venue.svg')}
                 className="gym-image"
                 mode="aspectFill"
                 lazyLoad
@@ -162,7 +170,7 @@ const GymSelectionPage = () => {
                 </View>
               </View>
             </View>
-          </Card>
+          </View>
         ))}
       </View>
     </View>

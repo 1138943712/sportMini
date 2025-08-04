@@ -11,7 +11,7 @@
   justify-content: center;
   height: 50vh;
   gap: 16px;
-  
+
   text {
     color: #666;
     font-size: 14px;
@@ -28,7 +28,7 @@
 .gym-selection-header {
   text-align: center;
   margin-bottom: 24px;
-  
+
   .header-title {
     font-size: 20px;
     font-weight: bold;
@@ -36,7 +36,7 @@
     display: block;
     margin-bottom: 8px;
   }
-  
+
   .header-subtitle {
     font-size: 14px;
     color: #666;
@@ -54,8 +54,8 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  background: white;
-  
+  background: #fff;
+
   .gym-card-content {
     display: flex;
     flex-direction: column;
@@ -77,14 +77,14 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  
+
   .gym-name {
     font-size: 18px;
     font-weight: bold;
     color: #333;
     flex: 1;
   }
-  
+
   .gym-status {
     .status-text {
       font-size: 12px;
@@ -110,7 +110,7 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 12px;
-  
+
   .address-text {
     font-size: 13px;
     color: #666;
@@ -123,13 +123,13 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  
+
   .leader-label {
     font-size: 13px;
     color: #333;
     font-weight: 500;
   }
-  
+
   .leader-text {
     font-size: 13px;
     color: #666;
@@ -138,7 +138,7 @@
 
 .gym-email {
   margin-bottom: 16px;
-  
+
   .email-text {
     font-size: 13px;
     color: #666;
@@ -149,7 +149,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  
+
   .call-button {
     flex: 0 0 auto;
     display: flex;
@@ -157,12 +157,12 @@
     gap: 4px;
     border-color: #ddd;
     color: #666;
-    
+
     text {
       font-size: 13px;
     }
   }
-  
+
   .select-button {
     flex: 1;
     font-size: 14px;
@@ -175,25 +175,25 @@
   .gym-selection-container {
     padding: 12px;
   }
-  
+
   .gym-image {
     height: 160px;
   }
-  
+
   .gym-info {
     padding: 12px;
   }
-  
+
   .gym-header {
     .gym-name {
       font-size: 16px;
     }
   }
-  
+
   .gym-actions {
     flex-direction: column;
     gap: 8px;
-    
+
     .call-button,
     .select-button {
       width: 100%;

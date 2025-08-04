@@ -3,6 +3,7 @@ import NutList from "@/components/cusList";
 import { View, Text } from "@tarojs/components";
 import { Cell, CellGroup, Button } from '@nutui/nutui-react-taro'
 import { Clock, User, Wallet, Star } from '@nutui/icons-react-taro'
+import { useTokenCheck } from '@/utils/useTokenCheck'
 import Taro from '@tarojs/taro'
 
 interface ListItem {
@@ -12,6 +13,9 @@ interface ListItem {
 }
 
 function MyPage() {
+  // 检查token
+  useTokenCheck()
+
   const fetchData = async (page: number): Promise<ListItem[]> => {
     // 模拟数据获取
     return new Promise((resolve) => {

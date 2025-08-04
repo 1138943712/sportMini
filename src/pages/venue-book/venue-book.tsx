@@ -3,6 +3,7 @@ import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
 import { Button, Tabs, TabPane, Divider, Loading, Empty } from '@nutui/nutui-react-taro'
 import { getVenueSchedule } from '@/api/venue'
+import { useTokenCheck } from '@/utils/useTokenCheck'
 import './venue-book.scss'
 
 // 生成未来7天的日期
@@ -42,6 +43,9 @@ interface TimeSlot {
 }
 
 const VenueBook: React.FC = () => {
+  // 检查token
+  useTokenCheck()
+  
   const [selectedDate, setSelectedDate] = useState(0)
   const [selectedVenue, setSelectedVenue] = useState(0)
   const [venues, setVenues] = useState<Venue.ScheduleItem[]>([])

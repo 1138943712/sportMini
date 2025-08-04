@@ -4,10 +4,14 @@ import { SearchBar, Card, Rate, Tag, Button, Loading } from '@nutui/nutui-react-
 import { Location, Phone, Clock } from '@nutui/icons-react-taro'
 import Taro from '@tarojs/taro'
 import { getVenueList, getPopularVenues, type Venue } from '@/api/venue'
+import { useTokenCheck } from '@/utils/useTokenCheck'
 import './index.scss'
 import { getGymList } from '@/api/dept'
 
 const VenueList: React.FC = () => {
+  // 检查token
+  useTokenCheck()
+  
   const [venues, setVenues] = useState<Venue[]>([])
   const [loading, setLoading] = useState(false)
   const [searchValue, setSearchValue] = useState('')

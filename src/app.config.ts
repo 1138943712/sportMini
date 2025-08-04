@@ -3,15 +3,15 @@ export default defineAppConfig({
   "pages/gym-selection/index",
   "pages/entrance/entrance",
   "pages/login/login",
-  'pages/index/index', 
-  "pages/my/my", 
-  "pages/member/member", 
-  "pages/parent/parent", 
-  "pages/group/group", 
-  "pages/staff/staff", 
-  "pages/coach/coach", 
-  "pages/notice/notice", 
-  "pages/notice/noticeDetail/noticeDetail", 
+  'pages/index/index',
+  "pages/my/my",
+  "pages/member/member",
+  "pages/parent/parent",
+  "pages/group/group",
+  "pages/staff/staff",
+  "pages/coach/coach",
+  "pages/notice/notice",
+  "pages/notice/noticeDetail/noticeDetail",
   "pages/consumption/consumption",
   "pages/coach-detail/coach-detail",
   "pages/venue-detail/venue-detail",
@@ -31,24 +31,5 @@ export default defineAppConfig({
     navigationBarTitleText: 'WeChat',
     navigationBarTextStyle: 'black'
   },
-  tabBar: {
-    color: '#666',
-    selectedColor: '#333',
-    backgroundColor: '#fff',
-    borderStyle: 'black',
-    list: [
-    {
-      pagePath: 'pages/gym-selection/index',
-      text: '体育馆',
-      iconPath: 'assets/tabber/home.png',
-      selectedIconPath: 'assets/tabber/home_active.png'
-    },
-    {
-      pagePath: 'pages/my/my',
-      text: '我的',
-      iconPath: 'assets/tabber/user.png',
-      selectedIconPath: 'assets/tabber/user_active.png'
-    }]
 
-  }
 });
