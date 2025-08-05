@@ -29,11 +29,6 @@ const MemberPage = () => {
       url: '/pages/course/index'
     },
     {
-      label: '体育馆选择',
-      icon: <Home size={24} color={themeColor} />,
-      url: '/pages/gym-selection/index'
-    },
-    {
       label: '积分商城',
       icon: <Cart size={24} color={themeColor} />,
       url: '/pages/mall/index'
@@ -67,40 +62,56 @@ const MemberPage = () => {
   }, [])
   return (
     <View className='memberContainer'>
+      {/* 体育馆选择按钮 - 右上角 */}
+      <View className='gym-selector'>
+        <View 
+          className='gym-selector-btn'
+          onClick={() => Taro.navigateTo({ url: '/pages/gym-selection/index' })}
+        >
+          <Home size={20} color={themeColor} />
+          <Text className='gym-selector-text'>选择体育馆</Text>
+        </View>
+      </View>
 
       <VipBox />
-      <View style={{marginTop: 16}}>
+      
+      <View className='grid-container'>
         <Grid gap={8}>
           {gridList.map((item, index) => (
             <Grid.Item key={index} onClick={() => Taro.navigateTo({ url: item.url })}>
-              <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+              <View className='grid-item-content'>
                 {item.icon}
-                <Text>{item.label}</Text>
+                <Text className='grid-item-text'>{item.label}</Text>
               </View>
             </Grid.Item>
           ))}
-
         </Grid>
       </View>
-      <View style={{marginTop: 16}}>
+      
+      <View className='notice-container'>
         <ConfigProvider
           theme={{
-            nutuiNoticebarBackground: '#EDF4FF',
+            nutuiNoticebarBackground: 'transparent',
             nutuiNoticebarColor: '#3768FA',
           }}
         >
-          <NoticeBar content='测试测试' scrollable />
-
+          <NoticeBar content='🎉 欢迎使用体育馆会员系统，享受专业的运动体验！' scrollable />
         </ConfigProvider>
       </View>
-      <View style={{marginTop: 16}}>
+      
+      <View className='box-container'>
         <BoxContainer title='热门活动' onMoreClick={handleMore}>
-          1111
+          <View className='box-content'>
+            暂无热门活动，敬请期待...
+          </View>
         </BoxContainer>
       </View>
-      <View style={{marginTop: 16}}>
+      
+      <View className='box-container'>
         <BoxContainer title='热门课程' onMoreClick={handleMore}>
-          1111
+          <View className='box-content'>
+            暂无热门课程，敬请期待...
+          </View>
         </BoxContainer>
       </View>
 

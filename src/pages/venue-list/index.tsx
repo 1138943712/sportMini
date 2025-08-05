@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
-import { SearchBar, Card, Rate, Tag, Button, Loading } from '@nutui/nutui-react-taro'
-import { Location, Phone, Clock } from '@nutui/icons-react-taro'
+import { SearchBar, Card, Tag, Button, Loading } from '@nutui/nutui-react-taro'
+import { Location, Clock } from '@nutui/icons-react-taro'
 import Taro from '@tarojs/taro'
-import { getVenueList, getPopularVenues, type Venue } from '@/api/venue'
+import { getVenueList, type Venue } from '@/api/venue'
 import { useTokenValidation } from '@/utils/useTokenCheck'
+import { addBaseUrl } from '@/utils/tools'
 import './index.scss'
 import { getGymList } from '@/api/dept'
 
@@ -34,16 +35,31 @@ const VenueList: React.FC = () => {
       }
       
       const response = await getVenueList(params)
+      console.log('API返回数据:', response)
 
-      if (response.code === 200) {
-        const newVenues = response.data.list || []
-        if (pageNum === 1) {
-          setVenues(newVenues)
-        } else {
-          setVenues(prev => [...prev, ...newVenues])
-        }
-        setHasMore(newVenues.length === 10)
+      const newVenues = response.records || []
+      // 确保数据格式正确
+      const formattedVenues = newVenues.map(venue => ({
+        id: venue.id,
+        name: venue.name || '未命名场馆',
+        deptId: venue.deptId,
+        deptName: venue.deptName || '未知部门',
+        description: venue.description || '',
+        imagePaths: venue.imagePaths || '',
+        status: venue.status || 1,
+        statusName: venue.statusName || '开放',
+        createBy: venue.createBy || '',
+        createTime: venue.createTime || '',
+        updateBy: venue.updateBy || '',
+        updateTime: venue.updateTime || ''
+      }))
+
+      if (pageNum === 1) {
+        setVenues(formattedVenues)
+      } else {
+        setVenues(prev => [...prev, ...formattedVenues])
       }
+      setHasMore(newVenues.length === 10)
     } catch (error) {
       console.error('获取体育馆列表失败:', error)
       Taro.showToast({
@@ -94,25 +110,20 @@ const VenueList: React.FC = () => {
     })
   }
 
-  // 拨打电话
-  const makePhoneCall = (phone: string) => {
-    Taro.makePhoneCall({
-      phoneNumber: phone
-    })
-  }
+
 
   useEffect(() => {
     // 获取URL参数中的gymId
     const instance = Taro.getCurrentInstance()
     const gymId = instance.router?.params?.gymId
     
-    if (gymId) {
+    // if (gymId) {
       // 如果有gymId，根据体育馆ID获取对应的场地
       fetchVenues(1, '', gymId)
-    } else {
-      // 如果没有gymId，获取所有场地
-      fetchVenues()
-    }
+    // } else {
+    //   // 如果没有gymId，获取所有场地
+    //   fetchVenues()
+    // }
   }, [])
 
   return (
@@ -129,19 +140,22 @@ const VenueList: React.FC = () => {
 
       {/* 体育馆列表 */}
       <View className='venue-content'>
+
         {venues.map((venue) => (
-          <Card key={venue.id} className='venue-card'>
-            <View className='venue-item' onClick={() => goToVenueDetail(venue)}>
+           
+            <View className='venue-item venue-card' key={venue.id} onClick={() => goToVenueDetail(venue)}>
               {/* 体育馆图片 */}
               <View className='venue-image'>
-                <Image
-                  src={venue.image || '/assets/images/default-venue.jpg'}
-                  mode='aspectFill'
-                  className='image'
-                />
+                {venue.imagePaths && (
+                  <Image 
+                    src={addBaseUrl(venue.imagePaths)} 
+                    className='venue-img'
+                    mode='aspectFill'
+                  />
+                )}
                 {venue.status === 0 && (
                   <View className='status-overlay'>
-                    <Text className='status-text'>暂停营业</Text>
+                    <Text className='status-text'>{venue.statusName}</Text>
                   </View>
                 )}
               </View>
@@ -150,55 +164,35 @@ const VenueList: React.FC = () => {
               <View className='venue-info'>
                 <View className='venue-header'>
                   <Text className='venue-name'>{venue.name}</Text>
-                  <View className='rating-section'>
-                    <Rate value={venue.rating} readonly size={12} />
-                    <Text className='rating-text'>{venue.rating}</Text>
+                  <View className='status-section'>
+                    {/* <Tag 
+                      size='small' 
+                      type={venue.status === 1 ? 'success' : 'danger'}
+                    >
+                      {venue.statusName}
+                    </Tag> */}
                   </View>
                 </View>
 
-                <View className='venue-address'>
+                <View className='venue-dept'>
                   <Location size={12} color='#999' />
-                  <Text className='address-text'>{venue.address}</Text>
+                  <Text className='dept-text'>{venue.deptName}</Text>
                 </View>
 
-                <View className='venue-time'>
-                  <Clock size={12} color='#999' />
-                  <Text className='time-text'>
-                    营业时间: {venue.openTime} - {venue.closeTime}
-                  </Text>
-                </View>
-
-                {/* 设施标签 */}
-                {venue.facilities && venue.facilities.length > 0 && (
-                  <View className='facilities'>
-                    {venue.facilities.slice(0, 3).map((facility, index) => (
-                      <Tag key={index} size='small' type='primary'>
-                        {facility}
-                      </Tag>
-                    ))}
-                    {venue.facilities.length > 3 && (
-                      <Text className='more-facilities'>等{venue.facilities.length}项设施</Text>
-                    )}
+                {venue.description && (
+                  <View className='venue-description'>
+                    <Text className='description-text'>{venue.description}</Text>
                   </View>
                 )}
 
                 <View className='venue-footer'>
-                  <View className='price-section'>
-                    <Text className='price'>¥{venue.price}</Text>
-                    <Text className='price-unit'>/小时起</Text>
+                  <View className='time-section'>
+                    <Clock size={12} color='#999' />
+                    <Text className='time-text'>
+                      创建时间: {venue.createTime ? new Date(venue.createTime).toLocaleDateString() : '未知'}
+                    </Text>
                   </View>
                   <View className='action-buttons'>
-                    <Button
-                      size='small'
-                      type='default'
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        makePhoneCall(venue.phone)
-                      }}
-                    >
-                      <Phone size={12} />
-                      电话
-                    </Button>
                     <Button
                       size='small'
                       type='primary'
@@ -207,13 +201,12 @@ const VenueList: React.FC = () => {
                         goToVenueDetail(venue)
                       }}
                     >
-                      预订
+                      查看详情
                     </Button>
                   </View>
                 </View>
               </View>
             </View>
-          </Card>
         ))}
 
         {/* 加载更多 */}

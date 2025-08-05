@@ -269,27 +269,40 @@ const Login = () => {
         Taro.setStorageSync('openid', openid)
       }
 
-      // 从响应结果中获取token并存储
-      const token = result?.token || result?.accessToken
-      if (token) {
-        Taro.setStorageSync('token', token)
-      }
+      // 检查是否有用户信息
+      const user = result?.user
+      if (user) {
+        // 如果有用户信息，从user对象中获取token并存储
+        const token = result?.token || user?.token
+        if (token) {
+          Taro.setStorageSync('token', token)
+        }
 
-      Taro.showToast({
-        title: '微信登录成功',
-        icon: 'success',
-        duration: 2000
-      })
+        Taro.showToast({
+          title: '微信登录成功',
+          icon: 'success',
+          duration: 2000
+        })
 
-      // 获取选择的体育馆信息
-      const selectedGym = Taro.getStorageSync('selectedGym')
+        // 获取选择的体育馆信息
+        const selectedGym = Taro.getStorageSync('selectedGym')
 
-      // 登录成功后跳转到场地列表页面
-      if (selectedGym) {
-        Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
-      } else if (endpoint) {
-        // 如果没有选择体育馆，跳转到默认端点页面
-        Taro.reLaunch({ url: endpoint.route })
+        // 登录成功后跳转到场地列表页面
+        // if (selectedGym) {
+        //   Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+        // } else if (endpoint) {
+          // 如果没有选择体育馆，跳转到默认端点页面
+          Taro.reLaunch({ url: endpoint.route })
+        // }
+      } else {
+        // 如果没有用户信息，提示需要手机验证码登录
+        Taro.showToast({
+          title: '请使用手机验证码登录',
+          icon: 'none',
+          duration: 2000
+        })
+        // 切换到验证码登录模式
+        setLoginType('sms')
       }
     } catch (error) {
       console.error('微信登录失败：', error)
@@ -433,18 +446,23 @@ const Login = () => {
           </View>
 
           {/* 微信登录 */}
-          {/* <View className='wechat-login'>
+          <View className='wechat-login'>
             <Divider>或</Divider>
             <Button
               type='default'
               block
-              icon={<Star />}
+              icon={<img src={require('@/assets/images/wechat.svg')} style={{width: '20px', height: '20px'}} />}
               onClick={handleWechatLogin}
               loading={loading}
+              style={{
+                backgroundColor: '#07C160',
+                color: '#fff',
+                border: 'none'
+              }}
             >
               微信登录
             </Button>
-          </View> */}
+          </View>
 
           {/* 注册链接 */}
           <View className='register-link'>

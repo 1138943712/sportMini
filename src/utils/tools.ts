@@ -64,3 +64,14 @@ export const formatMoney = (amount: number | string, decimals: number = 2): stri
   const num = parseFloat(amount.toString())
   return num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
+// 将图片加上baseUrl
+export const addBaseUrl = (url: string) => {
+  if (url.startsWith('http')) {
+    return url
+  }
+  // 使用项目配置中的baseURL
+  const baseURL = process.env.NODE_ENV === 'development'
+    ? 'http://182.254.241.218:8227/'
+    : 'https://tizhilian.com/'
+  return `${baseURL}${url}`
+}

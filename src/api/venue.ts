@@ -1,5 +1,21 @@
 import { request } from '@/services/request'
 
+// 场地信息类型定义
+export interface Venue {
+  id: number
+  name: string
+  deptId: number
+  deptName: string
+  description: string
+  imagePaths: string
+  status: number
+  statusName: string
+  createBy: string
+  createTime: string
+  updateBy: string
+  updateTime: string
+}
+
 // 场地列表
 const getVenueList = async (data: Venue.ListItem) => {
   return request({

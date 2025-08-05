@@ -62,11 +62,9 @@ const GymSelectionPage = () => {
     })
 
     // 跳转到端点选择页面
-    setTimeout(() => {
       Taro.navigateTo({
         url: '/pages/entrance/entrance'
       })
-    }, 1500)
   }
 
   const handleCall = (phone: string) => {
