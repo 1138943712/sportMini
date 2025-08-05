@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
 import { Button, Tabs, TabPane, Divider, Loading, Empty } from '@nutui/nutui-react-taro'
-import { getVenueSchedule } from '@/api/venue'
+import { getVenueSchedule, addVenueBooking } from '@/api/venue'
 import { useTokenValidation } from '@/utils/useTokenCheck'
+import useUserStore from '@/store/user'
 import './venue-book.scss'
 
 // 生成未来7天的日期
@@ -45,7 +46,8 @@ interface TimeSlot {
 const VenueBook: React.FC = () => {
   // 检查token状态（不强制跳转）
   const isLoggedIn = useTokenValidation()
-  
+  const { userInfo, fetchUserInfo } = useUserStore()
+
   const [selectedDate, setSelectedDate] = useState(0)
   const [selectedVenue, setSelectedVenue] = useState(0)
   const [venues, setVenues] = useState<Venue.ScheduleItem[]>([])
@@ -54,12 +56,28 @@ const VenueBook: React.FC = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [dateList] = useState<{ label: string; date: string }[]>(getNext7Days())
+  const [venueId, setVenueId] = useState<number | undefined>()
 
   const days = getNext7Days()
 
   useEffect(() => {
-    fetchVenueSchedule()
+    // 获取路由参数中的场馆id
+    const instance = Taro.getCurrentInstance()
+    const params = instance.router?.params
+    if (params?.id) {
+      setVenueId(Number(params.id))
+    }
   }, [])
+
+  useEffect(() => {
+    if (venueId !== undefined) {
+      fetchVenueSchedule()
+    }
+    // 获取用户信息
+    if (isLoggedIn && !userInfo) {
+      fetchUserInfo()
+    }
+  }, [venueId, isLoggedIn, userInfo])
 
   useEffect(() => {
     if (venues.length > 0) {
@@ -71,9 +89,21 @@ const VenueBook: React.FC = () => {
     try {
       setLoading(true)
       setError('')
-      const response = await getVenueSchedule()
+      const response = await getVenueSchedule({
+        id: venueId
+      })
       if (response && response.length > 0) {
-        setVenues(response)
+        // 如果有指定的场馆id，则过滤出对应的场馆
+        if (venueId) {
+          const filteredVenues = response.filter(venue => venue.id === venueId)
+          if (filteredVenues.length > 0) {
+            setVenues(filteredVenues)
+          } else {
+            setError('未找到指定场馆数据')
+          }
+        } else {
+          setVenues(response)
+        }
       } else {
         setError('暂无场地数据')
       }
@@ -125,7 +155,7 @@ const VenueBook: React.FC = () => {
     if (!slot.isAvailable) return
 
     const slotKey = `${slot.venueNumberId}-${slot.priceDate}-${slot.startTime}-${slot.endTime}`
-    const existingIndex = selectedSlots.findIndex(s => 
+    const existingIndex = selectedSlots.findIndex(s =>
       `${s.venueNumberId}-${s.priceDate}-${s.startTime}-${s.endTime}` === slotKey
     )
 
@@ -145,7 +175,7 @@ const VenueBook: React.FC = () => {
   }
 
   const isSlotSelected = (slot: TimeSlot['slots'][0]) => {
-    return selectedSlots.some(s => 
+    return selectedSlots.some(s =>
       s.venueNumberId === slot.venueNumberId &&
       s.priceDate === slot.priceDate &&
       s.startTime === slot.startTime &&
@@ -167,7 +197,7 @@ const VenueBook: React.FC = () => {
   }
 
   // 预订
-  const handleBook = () => {
+  const handleBook = async () => {
     if (!isLoggedIn) {
       // 未登录时提示用户登录
       Taro.showModal({
@@ -183,14 +213,48 @@ const VenueBook: React.FC = () => {
       })
       return
     }
-    
+
     if (selectedSlots.length === 0) {
       Taro.showToast({ title: '请选择时间段', icon: 'none' })
       return
     }
-    Taro.showToast({ title: '预订成功', icon: 'success' })
-    // 这里可以调用预订接口
-    console.log('预订信息:', selectedSlots)
+
+    try {
+      // 为每个选中的时段创建预订
+      const bookingPromises = selectedSlots.map(slot => {
+        const reservationData: Venue.Reservation = {
+          reservationNumber: '', // 后端生成
+          venueId: venues[selectedVenue].id,
+          venueNumberId: slot.venueNumberId,
+          reservationDate: slot.priceDate,
+          startTime: slot.startTime,
+          endTime: slot.endTime,
+          userId: userInfo?.id || 0,
+           contactName: userInfo?.realName || userInfo?.nickname || '',
+           contactPhone: userInfo?.phone || '',
+          reservationType: 1, // 1-个人预订
+          price: slot.price,
+          status: 0, // 0-待支付
+          paymentMethod: 'wxpay', // 默认微信支付
+          remark: ''
+        }
+        return addVenueBooking(reservationData)
+      })
+
+      await Promise.all(bookingPromises)
+
+      Taro.showToast({ title: '预订成功', icon: 'success' })
+
+      // 清空选择
+      setSelectedSlots([])
+
+      // 可以跳转到订单页面或支付页面
+      // Taro.navigateTo({ url: '/pages/pay/pay' })
+
+    } catch (error) {
+      console.error('预订失败:', error)
+      Taro.showToast({ title: '预订失败，请重试', icon: 'none' })
+    }
   }
 
   const getVenueNumberName = (venueNumberId: number) => {
@@ -213,7 +277,7 @@ const VenueBook: React.FC = () => {
   if (error) {
     return (
       <View className='venue-book'>
-        <Empty description={error} />
+        <Empty description={error} image={require('@/assets/images/empty-placeholder.svg')} />
         <Button type='primary' onClick={fetchVenueSchedule} className='retry-btn'>
           重试
         </Button>
@@ -224,7 +288,7 @@ const VenueBook: React.FC = () => {
   if (venues.length === 0) {
     return (
       <View className='venue-book'>
-        <Empty description='暂无场地数据' />
+        <Empty description='暂无场地数据' image={require('@/assets/images/empty-placeholder.svg')} />
       </View>
     )
   }
@@ -232,7 +296,7 @@ const VenueBook: React.FC = () => {
   return (
     <View className='venue-book'>
       <View className='venue-book-notice'>
-        提交订单即代表认可并遵守 <Text className='venue-book-link'>《运动须知》</Text>
+        提交订单即代表认可并遵守 <Text className='venue-book-link' onClick={() => Taro.navigateTo({ url: '/pages/sports-rules/sports-rules' })}>《运动须知》</Text>
       </View>
       <ScrollView scrollX className='venue-book-date-scroll'>
         <View className='venue-book-date-list'>
@@ -248,20 +312,26 @@ const VenueBook: React.FC = () => {
           ))}
         </View>
       </ScrollView>
-      <View className='venue-book-tabs'>
-        {venues.map((item, idx) => (
-          <View
-            key={item.id}
-            className={`venue-book-tab${selectedVenue === idx ? ' active' : ''}`}
-            onClick={() => handleVenueChange(idx)}
-          >
-            {item.name}
-          </View>
-        ))}
-      </View>
+      {venues.length > 1 ? (
+         <View className='venue-book-tabs'>
+           {venues.map((item, idx) => (
+             <View
+               key={item.id}
+               className={`venue-book-tab${selectedVenue === idx ? ' active' : ''}`}
+               onClick={() => handleVenueChange(idx)}
+             >
+               {item.name}
+             </View>
+           ))}
+         </View>
+       ) : (
+         <View className='venue-book-header'>
+           <Text className='venue-name'>{venues[0]?.name}</Text>
+         </View>
+       )}
       <View className='venue-book-table-wrap'>
         {timeSlots.length === 0 ? (
-          <Empty description='当前日期暂无可预订时段' />
+          <Empty description='当前日期暂无可预订时段' image={require('@/assets/images/empty-placeholder.svg')} />
         ) : (
           <View className='venue-book-table'>
             <View className='venue-book-table-header'>
@@ -282,7 +352,7 @@ const VenueBook: React.FC = () => {
                   if (!slot || !slot.isAvailable) cellClass += ' disabled'
                   else cellClass += ' available'
                   if (isSelected) cellClass += ' selected'
-                  
+
                   return (
                     <View
                       key={venueNumber.id}

@@ -38,6 +38,19 @@ const GymSelectionPage = () => {
 
   const getData = () => {
     setLoading(true)
+    const token = Taro.getStorageSync('token')
+
+    if (endpoint && token) {
+      // 如果有endpoint和token，直接跳转到对应的route
+      Taro.reLaunch({
+        url: endpoint.route
+      })
+    } else {
+      // 否则跳转到端点选择页面
+      Taro.navigateTo({
+        url: '/pages/entrance/entrance'
+      })
+    }
     getGymList({deptType: 2}).then(res => {
       console.log('获取到的体育馆数据:', res)
       setGyms(res || [])
@@ -55,16 +68,14 @@ const GymSelectionPage = () => {
   const handleSelectGym = (gym: Gym) => {
     // 选择体育馆后保存到本地存储
     Taro.setStorageSync('selectedGym', gym)
-    
+
     Taro.showToast({
       title: `已选择${gym.deptName}`,
       icon: 'success'
     })
 
-    // 跳转到端点选择页面
-      Taro.navigateTo({
-        url: '/pages/entrance/entrance'
-      })
+    // 检查缓存中是否有endpoint和token
+
   }
 
   const handleCall = (phone: string) => {
@@ -85,7 +96,7 @@ const GymSelectionPage = () => {
   if (gyms.length === 0) {
     return (
       <View className="gym-selection-empty">
-        <Empty description="暂无体育馆信息" />
+        <Empty description="暂无体育馆信息" image={require('@/assets/images/empty-placeholder.svg')} />
       </View>
     )
   }

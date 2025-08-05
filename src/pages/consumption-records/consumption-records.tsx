@@ -401,7 +401,7 @@ const ConsumptionRecords: React.FC = () => {
 
   const renderEmpty = () => (
     <View className="empty-container">
-      <Empty description="暂无消费记录" />
+      <Empty description="暂无消费记录" image={require('@/assets/images/empty-placeholder.svg')} />
     </View>
   );
 
@@ -469,4 +469,4 @@ const ConsumptionRecords: React.FC = () => {
   );
 };
 
-export default ConsumptionRecords; 
+export default ConsumptionRecords;

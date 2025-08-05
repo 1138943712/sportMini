@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { View, Text, Image } from '@tarojs/components'
-import { SearchBar, Card, Tag, Button, Loading } from '@nutui/nutui-react-taro'
+import { View, Text } from '@tarojs/components'
+import { SearchBar, Card, Tag, Button, Loading,Image } from '@nutui/nutui-react-taro'
 import { Location, Clock } from '@nutui/icons-react-taro'
 import Taro from '@tarojs/taro'
 import { getVenueList, type Venue } from '@/api/venue'
@@ -12,7 +12,7 @@ import { getGymList } from '@/api/dept'
 const VenueList: React.FC = () => {
   // 检查token状态（不强制跳转）
   const isLoggedIn = useTokenValidation()
-  
+
   const [venues, setVenues] = useState<Venue[]>([])
   const [loading, setLoading] = useState(false)
   const [searchValue, setSearchValue] = useState('')
@@ -28,12 +28,12 @@ const VenueList: React.FC = () => {
         size: 10,
         keyword
       }
-      
+
       // 如果有gymId，添加到参数中
       if (gymId) {
         params.gymId = gymId
       }
-      
+
       const response = await getVenueList(params)
       console.log('API返回数据:', response)
 
@@ -104,9 +104,9 @@ const VenueList: React.FC = () => {
       })
       return
     }
-    
+
     Taro.navigateTo({
-      url: `/pages/venue-detail/index?id=${venue.id}`
+      url: `/pages/venue-book/venue-book?id=${venue.id}`
     })
   }
 
@@ -116,7 +116,7 @@ const VenueList: React.FC = () => {
     // 获取URL参数中的gymId
     const instance = Taro.getCurrentInstance()
     const gymId = instance.router?.params?.gymId
-    
+
     // if (gymId) {
       // 如果有gymId，根据体育馆ID获取对应的场地
       fetchVenues(1, '', gymId)
@@ -142,17 +142,15 @@ const VenueList: React.FC = () => {
       <View className='venue-content'>
 
         {venues.map((venue) => (
-           
-            <View className='venue-item venue-card' key={venue.id} onClick={() => goToVenueDetail(venue)}>
-              {/* 体育馆图片 */}
-              <View className='venue-image'>
-                {venue.imagePaths && (
-                  <Image 
-                    src={addBaseUrl(venue.imagePaths)} 
-                    className='venue-img'
-                    mode='aspectFill'
-                  />
-                )}
+
+            <View className='venue-card' key={venue.id} onClick={() => goToVenueDetail(venue)}>
+              <View className='venue-item'>
+                <View className='venue-image'>
+                <Image
+                  src={venue.imagePaths ? addBaseUrl(venue.imagePaths) : require('@/assets/images/sports.svg')}
+                  className='venue-img'
+                  mode='aspectFill'
+                />
                 {venue.status === 0 && (
                   <View className='status-overlay'>
                     <Text className='status-text'>{venue.statusName}</Text>
@@ -165,8 +163,8 @@ const VenueList: React.FC = () => {
                 <View className='venue-header'>
                   <Text className='venue-name'>{venue.name}</Text>
                   <View className='status-section'>
-                    {/* <Tag 
-                      size='small' 
+                    {/* <Tag
+                      size='small'
                       type={venue.status === 1 ? 'success' : 'danger'}
                     >
                       {venue.statusName}
@@ -206,6 +204,9 @@ const VenueList: React.FC = () => {
                   </View>
                 </View>
               </View>
+              </View>
+              {/* 体育馆图片 */}
+
             </View>
         ))}
 

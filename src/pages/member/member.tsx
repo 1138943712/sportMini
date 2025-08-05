@@ -16,6 +16,9 @@ const MemberPage = () => {
   const themeColor = endpoint?.color || '#29B6F6'
 
   const [activeTab, setActiveTab] = useState('home')
+  const [announcements, setAnnouncements] = useState<any[]>([])
+  const [courses, setCourses] = useState<Course.Course[]>([])
+  const [noticeContent, setNoticeContent] = useState('🎉 欢迎使用体育馆会员系统，享受专业的运动体验！')
 
   const gridList= [
     {
@@ -26,35 +29,58 @@ const MemberPage = () => {
     {
       label: '课程预约',
       icon: <Service size={24} color={themeColor} />,
-      url: '/pages/course/index'
+      url: '/pages/course-list/course-list'
     },
-    {
-      label: '积分商城',
-      icon: <Cart size={24} color={themeColor} />,
-      url: '/pages/mall/index'
-    },
+    // {
+    //   label: '积分商城',
+    //   icon: <Cart size={24} color={themeColor} />,
+    //   url: '/pages/mall/index'
+    // },
     {
       label: '会员充值',
       icon: <User size={24} color={themeColor} />,
-      url: '/pages/recharge/index'
+      url: '/pages/member-recharge/member-recharge'
+
     }
   ]
   const handleMore = () => {
     console.log(222)
   }
-  const getAnnouncementsList = async () => {
-    const res = await getAnnouncements({
-      pageNum: 1,
-      pageSize: 10
+
+  const handleCourseMore = () => {
+    Taro.navigateTo({
+      url: '/pages/course-list/course-list'
     })
   }
+  const getAnnouncementsList = async () => {
+    try {
+      const res = await getAnnouncements({
+        pageNum: 1,
+        pageSize: 10
+      })
+      if (res && res.records && res.records.length > 0) {
+        setAnnouncements(res.records)
+        // 使用第一条公告作为滚动通知内容
+        const firstAnnouncement = res.records[0]
+        setNoticeContent(`📢 ${firstAnnouncement.title || firstAnnouncement.content || '最新公告'}`)
+      }
+    } catch (error) {
+      console.error('获取公告列表失败:', error)
+    }
+  }
   const getCoursesList = async () => {
-    const res = await getCourses({
-      pageNum: 1,
-      pageSize: 10,
-      courseType: 1,
-      keyword: ''
-    })
+    try {
+      const res = await getCourses({
+        pageNum: 1,
+        pageSize: 10,
+        keyword: ''
+      })
+      if (res?.records) {
+        setCourses(res.records)
+      }
+    } catch (error) {
+      console.error('获取课程列表失败:', error)
+    }
   }
   useEffect(() => {
     getAnnouncementsList()
@@ -64,7 +90,7 @@ const MemberPage = () => {
     <View className='memberContainer'>
       {/* 体育馆选择按钮 - 右上角 */}
       <View className='gym-selector'>
-        <View 
+        <View
           className='gym-selector-btn'
           onClick={() => Taro.navigateTo({ url: '/pages/gym-selection/index' })}
         >
@@ -74,7 +100,7 @@ const MemberPage = () => {
       </View>
 
       <VipBox />
-      
+
       <View className='grid-container'>
         <Grid gap={8}>
           {gridList.map((item, index) => (
@@ -87,7 +113,7 @@ const MemberPage = () => {
           ))}
         </Grid>
       </View>
-      
+
       <View className='notice-container'>
         <ConfigProvider
           theme={{
@@ -95,10 +121,10 @@ const MemberPage = () => {
             nutuiNoticebarColor: '#3768FA',
           }}
         >
-          <NoticeBar content='🎉 欢迎使用体育馆会员系统，享受专业的运动体验！' scrollable />
+          <NoticeBar content={noticeContent} scrollable />
         </ConfigProvider>
       </View>
-      
+
       <View className='box-container'>
         <BoxContainer title='热门活动' onMoreClick={handleMore}>
           <View className='box-content'>
@@ -106,11 +132,34 @@ const MemberPage = () => {
           </View>
         </BoxContainer>
       </View>
-      
+
       <View className='box-container'>
-        <BoxContainer title='热门课程' onMoreClick={handleMore}>
+        <BoxContainer title='热门课程' onMoreClick={handleCourseMore}>
           <View className='box-content'>
-            暂无热门课程，敬请期待...
+            {courses.length > 0 ? (
+              courses.slice(0, 3).map((course, index) => (
+                <View key={index} className='course-item'>
+                  <View className='course-image'>
+                      <Image src={require('@/assets/images/sports-course.svg')} mode='aspectFill' />
+
+                  </View>
+                  <View className='course-content'>
+                    <Text className='course-name'>{course.courseName || course.name}</Text>
+                    <Text className='course-desc'>
+                      {course.description || course.desc ||
+                       (course.location ? `上课地点：${course.location}` : '') ||
+                       (course.coachName ? `教练：${course.coachName}` : '') ||
+                       '精彩课程，等你来体验'}
+                    </Text>
+                    {course.price && (
+                      <Text className='course-price'>¥{course.price}</Text>
+                    )}
+                  </View>
+                </View>
+              ))
+            ) : (
+              <Text>暂无热门课程，敬请期待...</Text>
+            )}
           </View>
         </BoxContainer>
       </View>

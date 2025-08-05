@@ -1,47 +1,124 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { View, Text, Image, ScrollView } from '@tarojs/components'
 import { Button } from '@nutui/nutui-react-taro'
 import { Heart, HeartFill, ArrowLeft, User } from '@nutui/icons-react-taro'
+import Taro, { useRouter } from '@tarojs/taro'
+import { getCourseDetail, enrollCourse } from '@/api/course'
+import useUserStore from '@/store/user'
 import './course-detail.scss'
 
-const mockCourse = {
-  name: '高级瑜伽修炼课程',
-  rating: 4.8,
-  ratingCount: 125,
-  duration: 90,
-  enrolled: 36,
-  price: 128,
-  originalPrice: 168,
-  isMember: true,
-  isFavorite: false,
-  coach: {
-    name: '李教练',
-    avatar: '',
-    title: '瑜伽高级教练',
-    exp: '5年教学经验',
-    followed: false
-  },
-  schedule: [
-    { day: '周一', time: '19:30' },
-    { day: '周三', time: '19:30' },
-    { day: '周五', time: '19:30' },
-    { day: '周六', time: '10:30' }
-  ],
-  desc: '本课程适合有一定瑜伽基础的学员，将进一步提升平衡性、柔韧性和力量。课程内容包括高级体式练习、呼吸调节和冥想技巧，帮助学员达到身心平衡。',
-  images: ['', '', '', ''],
-  comments: [
-    {
-      user: '小王',
-      avatar: '',
-      content: '李教练很专业，课程安排合理，每次上完课都感觉特别舒服，推荐给有瑜伽基础的朋友！'
-    }
-  ]
-}
+
 
 const CourseDetail: React.FC = () => {
-  const [favorite, setFavorite] = useState(mockCourse.isFavorite)
-  const [followed, setFollowed] = useState(mockCourse.coach.followed)
-  const [activeSchedule, setActiveSchedule] = useState(0)
+  const router = useRouter()
+  const { userInfo, fetchUserInfo } = useUserStore()
+  const [course, setCourse] = useState<Course.Course | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [enrolling, setEnrolling] = useState(false)
+  const [favorite, setFavorite] = useState(false)
+  const [followed, setFollowed] = useState(false)
+
+  // 获取课程详情
+  const loadCourseDetail = async () => {
+    try {
+      const courseId = router.params.id
+      if (!courseId) {
+        Taro.showToast({ title: '课程ID不存在', icon: 'error' })
+        return
+      }
+
+      setLoading(true)
+      const response = await getCourseDetail({ id: Number(courseId) })
+        setCourse(response)
+        setFavorite(response.isFavorite || false)
+        setFollowed(response.coach?.followed || false)
+
+
+    } catch (error) {
+      console.error('获取课程详情失败:', error)
+      Taro.showToast({ title: '网络错误', icon: 'error' })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // 课程报名
+  const handleEnrollCourse = async () => {
+    try {
+      // 检查用户是否登录
+      if (!userInfo) {
+        Taro.showToast({ title: '请先登录', icon: 'error' })
+        Taro.navigateTo({ url: '/pages/login/login' })
+        return
+      }
+
+      // 检查课程状态
+      // if (course?.status !== 0) {
+      //   Taro.showToast({
+      //     title: course?.status === 1 ? '课程已开始，无法报名' :
+      //            course?.status === 2 ? '课程已结束' : '课程已取消',
+      //     icon: 'error'
+      //   })
+      //   return
+      // }
+
+      // 检查必要的用户信息
+      // if (!userInfo.phone) {
+      //   Taro.showToast({ title: '用户手机号不存在，请完善个人信息', icon: 'error' })
+      //   return
+      // }
+
+      setEnrolling(true)
+
+      const enrollData: Course.EnrollCourse = {
+        courseId: course?.id || 0,
+        courseName: course!.courseName || course!.name || '',
+        userId: Number(userInfo.id),
+        userName: userInfo.realName || userInfo.username,
+        phoneNumber: userInfo.phone + '',
+        userType: userInfo.userType || 1, // 默认为会员
+        payAmount: course!.price || 0,
+        payType: 2, // 默认现金支付
+        status: 0, // 待支付
+      }
+
+      const response = await enrollCourse(enrollData)
+
+        Taro.showToast({ title: '报名成功！', icon: 'success' })
+        // 可以跳转到支付页面或订单详情页面
+        Taro.navigateTo({ url: `/pages/pay/pay?orderId=${response.id}&type=course` })
+
+    } catch (error) {
+      console.error('课程报名失败:', error)
+      Taro.showToast({ title: '网络错误，请重试', icon: 'error' })
+    } finally {
+      setEnrolling(false)
+    }
+  }
+
+  useEffect(() => {
+    loadCourseDetail()
+    // 获取用户信息
+    if (!userInfo) {
+      fetchUserInfo()
+    }
+  }, [])
+
+  if (loading) {
+    return (
+      <View className='course-detail'>
+        <View className='loading'>加载中...</View>
+      </View>
+    )
+  }
+
+  if (!course) {
+    return (
+      <View className='course-detail'>
+        <View className='error'>课程不存在</View>
+      </View>
+    )
+  }
 
   return (
     <View className='course-detail'>
@@ -52,42 +129,35 @@ const CourseDetail: React.FC = () => {
             {favorite ? <HeartFill size={32} color='#ffb800' /> : <Heart size={32} />}
           </View>
         </View>
-        <View className='cd-title'>{mockCourse.name}</View>
+        <View className='cd-title'>{course.courseName || course.name}</View>
         <View className='cd-rating-row'>
-          <Text className='cd-stars'>
-            {'★'.repeat(Math.floor(mockCourse.rating))}
-            {'☆'.repeat(5 - Math.floor(mockCourse.rating))}
-          </Text>
-          <Text className='cd-rating'>{mockCourse.rating.toFixed(1)}</Text>
-          <Text className='cd-rating-count'>({mockCourse.ratingCount}人评价)</Text>
+          <Text className='cd-category'>课程类别：{course.courseCategory}</Text>
         </View>
         <View className='cd-meta-row'>
-          <Text className='cd-meta'><User size={18} /> {mockCourse.duration}分钟/节</Text>
-          <Text className='cd-meta'>已报名{mockCourse.enrolled}人</Text>
+          <Text className='cd-meta'><User size={18} /> {course.durationMinutes || 0}分钟/节</Text>
+          <Text className='cd-meta'>已报名{course.enrollCount || 0}人</Text>
         </View>
       </View>
 
       {/* 课程费用卡片 */}
       <View className='cd-fee-card'>
         <View className='cd-fee-main'>
-          <Text className='cd-fee-price'>￥{mockCourse.price}/节</Text>
-          <Text className='cd-fee-original'>原价￥{mockCourse.originalPrice}</Text>
+          <Text className='cd-fee-price'>￥{course.price || 0}/节</Text>
         </View>
-        <Button className='cd-fee-btn' type='primary' size='small'>会员特惠</Button>
       </View>
 
       {/* 教练卡片 */}
       <View className='cd-coach-card'>
         <View className='cd-coach-avatar'>
-          {mockCourse.coach.avatar ? (
-            <Image src={mockCourse.coach.avatar} mode='aspectFill' />
+          {course.coaches && course.coaches.length > 0 && course.coaches[0].avatar ? (
+            <Image src={course.coaches[0].avatar} mode='aspectFill' />
           ) : (
             <User size={48} color='#ccc' />
           )}
         </View>
         <View className='cd-coach-info'>
-          <Text className='cd-coach-name'>{mockCourse.coach.name}</Text>
-          <Text className='cd-coach-title'>{mockCourse.coach.title} | {mockCourse.coach.exp}</Text>
+          <Text className='cd-coach-name'>{course.coachName || '未知教练'}</Text>
+          <Text className='cd-coach-title'>专业教练</Text>
         </View>
         <Button
           className='cd-coach-follow-btn'
@@ -102,16 +172,18 @@ const CourseDetail: React.FC = () => {
         <View className='cd-section-title'>课程安排</View>
         <ScrollView scrollX className='cd-schedule-scroll'>
           <View className='cd-schedule-list'>
-            {mockCourse.schedule.map((item, idx) => (
-              <View
-                key={item.day + item.time}
-                className={`cd-schedule-item${activeSchedule === idx ? ' active' : ''}`}
-                onClick={() => setActiveSchedule(idx)}
-              >
-                <Text className='cd-schedule-day'>{item.day}</Text>
-                <Text className='cd-schedule-time'>{item.time}</Text>
+            {course.scheduleTime && (
+              <View className='cd-schedule-item active'>
+                <Text className='cd-schedule-day'>{course.weekdays || '待定'}</Text>
+                <Text className='cd-schedule-time'>{course.scheduleTime}</Text>
               </View>
-            ))}
+            )}
+            {course.sessionStartTime && course.sessionEndTime && (
+              <View className='cd-schedule-item'>
+                <Text className='cd-schedule-day'>上课时间</Text>
+                <Text className='cd-schedule-time'>{course.sessionStartTime} - {course.sessionEndTime}</Text>
+              </View>
+            )}
           </View>
         </ScrollView>
       </View>
@@ -119,37 +191,53 @@ const CourseDetail: React.FC = () => {
       {/* 课程详情 */}
       <View className='cd-section'>
         <View className='cd-section-title'>课程详情</View>
-        <Text className='cd-desc'>{mockCourse.desc}</Text>
-        <View className='cd-img-list'>
-          {mockCourse.images.map((img, idx) => (
-            <View className='cd-img-item' key={idx}></View>
-          ))}
+        <Text className='cd-desc'>{course.description || course.desc || '暂无课程详情'}</Text>
+        <View className='cd-course-info'>
+          {course.location && (
+            <Text className='cd-info-item'>📍 上课地点：{course.location}</Text>
+          )}
+          {course.capacity && (
+            <Text className='cd-info-item'>👥 课程容量：{course.capacity}人</Text>
+          )}
+          {course.totalSessions && (
+            <Text className='cd-info-item'>📚 总课时：{course.totalSessions}节</Text>
+          )}
+          {course.courseLevel !== undefined && (
+            <Text className='cd-info-item'>⭐ 课程等级：{course.courseLevel === 1 ? '初级' : course.courseLevel === 2 ? '中级' : '高级'}</Text>
+          )}
         </View>
       </View>
 
-      {/* 用户评价 */}
+      {/* 课程状态 */}
       <View className='cd-section'>
-        <View className='cd-section-title-row'>
-          <View className='cd-section-title'>用户评价</View>
-          <Text className='cd-section-more'>全部{mockCourse.ratingCount}条</Text>
-        </View>
-        <View className='cd-comment-card'>
-          <View className='cd-comment-avatar'><User size={32} color='#ccc' /></View>
-          <View className='cd-comment-info'>
-            <Text className='cd-comment-user'>{mockCourse.comments[0].user}</Text>
-            <Text className='cd-comment-content'>{mockCourse.comments[0].content}</Text>
-          </View>
+        <View className='cd-section-title'>课程状态</View>
+        <View className='cd-status-info'>
+          <Text className='cd-status-text'>
+            {course.status === 0 ? '📅 未开始' :
+             course.status === 1 ? '🏃‍♂️ 进行中' :
+             course.status === 2 ? '✅ 已结束' : '❌ 已取消'}
+          </Text>
+          {course.progress !== undefined && (
+            <Text className='cd-progress'>课程进度：{course.progress}%</Text>
+          )}
         </View>
       </View>
 
       {/* 底部预约按钮 */}
       <View className='cd-bottom-bar'>
-        <Button className='cd-book-btn' type='primary' block>
-          <User size={18} style={{ marginRight: 8 }} /> 立即预约
+        <Button
+          className='cd-book-btn'
+          type='primary'
+          block
+          loading={enrolling}
+          onClick={handleEnrollCourse}
+        >
+          <User size={18} style={{ marginRight: 8 }} />
+          {enrolling ? '报名中...' : '立即预约'}
         </Button>
       </View>
     </View>
   )
 }
 
-export default CourseDetail 
+export default CourseDetail

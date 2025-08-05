@@ -17,16 +17,15 @@ const mockMemberCard = {
   usable: true
 }
 const payMethods = [
-  { key: 'wechat', name: '微信支付', icon: 'https://img.wx.com', checked: true },
-  { key: 'alipay', name: '支付宝', icon: 'https://img.zfb.com', checked: false },
-  { key: 'balance', name: '余额支付', icon: 'https://img.balance.com', checked: false }
+  { key: 'wechat', name: '微信支付', icon: require('@/assets/images/wechatPay.svg'), checked: true },
+  { key: 'balance', name: '余额支付', icon: '💰', checked: false }
 ]
 const insuranceFee = 5
 
 const Pay: React.FC = () => {
   const [payType, setPayType] = useState('wechat')
   const [agree, setAgree] = useState(false)
-  const [useInsurance, setUseInsurance] = useState(false)
+  const [useInsurance, setUseInsurance] = useState(true)
   const [showDetail, setShowDetail] = useState(false)
   const total = mockOrder.price + (useInsurance ? insuranceFee : 0)
 
@@ -63,7 +62,11 @@ const Pay: React.FC = () => {
               key={item.key}
               onClick={() => setPayType(item.key)}
             >
-              <Image className='pay-method-icon' src={item.icon} mode='aspectFill' />
+              {typeof item.icon === 'string' && !item.icon.includes('/') ? (
+                <Text className='pay-method-icon'>{item.icon}</Text>
+              ) : (
+                <Image className='pay-method-icon' src={item.icon} />
+              )}
               <Text className='pay-method-name'>{item.name}</Text>
               <View className={`pay-method-radio${payType === item.key ? ' checked' : ''}`}></View>
             </View>
@@ -127,4 +130,4 @@ const Pay: React.FC = () => {
   )
 }
 
-export default Pay 
+export default Pay

@@ -317,7 +317,7 @@ const CoachDetail = () => {
   if (!coachInfo) {
     return (
       <View className='coach-detail-container'>
-        <Empty description="教练信息不存在" />
+        <Empty description="教练信息不存在" image={require('@/assets/images/empty-placeholder.svg')} />
       </View>
     )
   }
@@ -556,4 +556,4 @@ const CoachDetail = () => {
   )
 }
 
-export default CoachDetail 
+export default CoachDetail

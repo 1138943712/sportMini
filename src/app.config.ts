@@ -20,9 +20,12 @@ export default defineAppConfig({
   "pages/venue-list/index",
   "pages/coach-team/coach-team",
   "pages/course-detail/course-detail",
+  "pages/course-list/course-list",
   "pages/points-detail/points-detail",
   "pages/points-mall/points-mall",
   "pages/pay/pay",
+  "pages/member-recharge/member-recharge",
+  "pages/sports-rules/sports-rules",
 ],
 
   window: {

@@ -73,7 +73,7 @@ const NotificationList = () => {
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map(renderNotificationCard)
         ) : (
-          <Empty className="empty-state" description="暂无消息">
+          <Empty className="empty-state" description="暂无消息" image={require('@/assets/images/empty-placeholder.svg')}>
           </Empty>
         )}
       </View>

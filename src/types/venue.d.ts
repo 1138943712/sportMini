@@ -44,4 +44,22 @@ declare namespace Venue {
     statusName: string | null;
     venueNumbers: VenueNumber[];
   }
+  interface Reservation {
+    id?: number;
+    reservationNumber: string;
+    venueId: number;
+    venueNumberId: number;
+    reservationDate: string;
+    startTime: string;
+    endTime: string;
+    userId: number;
+    contactName: string;
+    contactPhone: string;
+    reservationType: number;
+    price: number;
+    status: number; // 状态：0-待支付，1-已支付，2-已取消，3-已完成
+    paymentMethod: 'wxpay' | 'alipay' | 'cash' | 'card' | 'other';  // 支付方式：wxpay-微信支付，alipay-支付宝，cash-现金，card-刷卡，other-其他
+    remark: string;
+
+  }
 }

@@ -283,6 +283,41 @@
     }
   }
 
+  .cd-course-info {
+    margin-top: 20rpx;
+    
+    .cd-info-item {
+      display: block;
+      font-size: 28rpx;
+      color: #666;
+      margin-bottom: 16rpx;
+      line-height: 1.5;
+    }
+  }
+  
+  .cd-status-info {
+    margin-top: 20rpx;
+    
+    .cd-status-text {
+      display: block;
+      font-size: 32rpx;
+      color: #333;
+      margin-bottom: 16rpx;
+      font-weight: 500;
+    }
+    
+    .cd-progress {
+      display: block;
+      font-size: 28rpx;
+      color: #666;
+    }
+  }
+  
+  .cd-category {
+    font-size: 28rpx;
+    color: #666;
+  }
+
   .cd-bottom-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -307,4 +342,4 @@
       gap: 12rpx;
     }
   }
-} 
+}

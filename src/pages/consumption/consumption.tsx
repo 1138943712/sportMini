@@ -570,7 +570,7 @@ const Consumption = () => {
                     )}
                   </>
                 ) : (
-                  <Empty description="暂无消费记录" />
+                  <Empty description="暂无消费记录" image={require('@/assets/images/empty-placeholder.svg')} />
                 )}
               </View>
             </ScrollView>
@@ -655,4 +655,4 @@ const Consumption = () => {
   )
 }
 
-export default Consumption 
+export default Consumption

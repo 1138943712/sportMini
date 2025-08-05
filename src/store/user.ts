@@ -7,6 +7,11 @@ interface UserInfo {
   id: string
   username: string
   avatar: string
+  phoneNumber?: string
+  realName?: string
+  userType?: number
+  phone?: string
+
 }
 
 interface UserState {

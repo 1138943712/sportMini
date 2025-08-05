@@ -29,6 +29,8 @@ const getVenueSchedule = async (data?: {
   deptId?: number;
   startDate?: string;
   endDate?: string;
+  id?: number;
+
 }): Promise<Venue.ScheduleItem[]> => {
   return request({
     url: '/api/venue/schedule',
@@ -36,5 +38,36 @@ const getVenueSchedule = async (data?: {
     data
   })
 }
+// 新增场地预约
+const addVenueBooking = async (data: Venue.Reservation) => {
 
-export { getVenueList, getVenueSchedule }
+  return request({
+    url: '/api/venue/reservation',
+    method: 'POST',
+    data
+  })
+}
+// 根据id获取预约详情
+const getVenueBookingDetail = async (data: {
+  id: number;
+}) => {
+  return request({
+    url: `/api/venue/reservation/${data.id}`,
+    method: 'GET',
+    data
+  })
+}
+// 取消预约
+const cancelVenueBooking = async (data: {
+  id: number;
+}) => {
+  return request({
+    url: `/api/venue/reservation/cancel/${data.id}`,
+    method: 'PUT',
+
+  })
+}
+
+
+export { getVenueList, getVenueSchedule, addVenueBooking, getVenueBookingDetail, cancelVenueBooking }
+
