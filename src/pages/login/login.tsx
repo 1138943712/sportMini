@@ -140,7 +140,7 @@ const Login = () => {
         username: formData.username,
         password: formData.password
       })
-      
+
       // 从响应结果中获取token并存储
       const token = res?.token || res?.accessToken
       if (token) {
@@ -153,8 +153,14 @@ const Login = () => {
         duration: 2000
       })
 
-      // 根据端点跳转到对应页面
-      if (endpoint) {
+      // 获取选择的体育馆信息
+      const selectedGym = Taro.getStorageSync('selectedGym')
+
+      // 登录成功后跳转到场地列表页面
+      if (selectedGym) {
+        Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+      } else if (endpoint) {
+        // 如果没有选择体育馆，跳转到默认端点页面
         Taro.reLaunch({ url: endpoint.route })
       }
     } catch (error) {
@@ -208,13 +214,13 @@ const Login = () => {
         // ，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女,示例值(1)
         userType: 1
       })
-      
+
       // 从响应结果中获取token并存储
       const token = res?.token || res?.accessToken
       if (token) {
         Taro.setStorageSync('token', token)
       }
-      
+
       console.log(res);
 
       Taro.showToast({
@@ -223,9 +229,14 @@ const Login = () => {
         duration: 2000
       })
 
+      // 获取选择的体育馆信息
+      const selectedGym = Taro.getStorageSync('selectedGym')
 
-      // 根据端点跳转到对应页面
-      if (endpoint) {
+      // 登录成功后跳转到场地列表页面
+      if (selectedGym) {
+        Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+      } else if (endpoint) {
+        // 如果没有选择体育馆，跳转到默认端点页面
         Taro.reLaunch({ url: endpoint.route })
       }
     } catch (error) {
@@ -257,7 +268,7 @@ const Login = () => {
         // 可以将openid存储到本地或状态中，供后续使用
         Taro.setStorageSync('openid', openid)
       }
-      
+
       // 从响应结果中获取token并存储
       const token = result?.token || result?.accessToken
       if (token) {
@@ -270,10 +281,16 @@ const Login = () => {
         duration: 2000
       })
 
-      // 根据端点跳转到对应页面
-      // if (endpoint) {
-      //   Taro.reLaunch({ url: endpoint.route })
-      // }
+      // 获取选择的体育馆信息
+      const selectedGym = Taro.getStorageSync('selectedGym')
+
+      // 登录成功后跳转到场地列表页面
+      if (selectedGym) {
+        Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+      } else if (endpoint) {
+        // 如果没有选择体育馆，跳转到默认端点页面
+        Taro.reLaunch({ url: endpoint.route })
+      }
     } catch (error) {
       console.error('微信登录失败：', error)
       // 不需要显示Toast，因为拦截器已经处理了
@@ -290,6 +307,23 @@ const Login = () => {
       icon: 'success',
       duration: 2000
     })
+  }
+
+  // 跳过登录
+  const handleSkipLogin = () => {
+    // 获取选择的体育馆信息
+    const selectedGym = Taro.getStorageSync('selectedGym')
+
+    // if (selectedGym) {
+    //   // 如果有选择的体育馆，直接跳转到场地列表页面
+    //   Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+    // } else if (endpoint) {
+      // 如果没有选择体育馆，跳转到默认端点页面
+      Taro.reLaunch({ url: endpoint.route })
+    // } else {
+    //   // 默认跳转到体育馆选择页面
+    //   Taro.reLaunch({ url: '/pages/gym-selection/index' })
+    // }
   }
 
   return (
@@ -385,6 +419,16 @@ const Login = () => {
               style={endpoint ? { backgroundColor: endpoint.color } : {}}
             >
               {loading ? '登录中...' : '登录'}
+            </Button>
+
+            {/* 跳过登录按钮 */}
+            <Button
+              type='default'
+              block
+              onClick={handleSkipLogin}
+              style={{ marginTop: '10px' }}
+            >
+              跳过登录，先看看
             </Button>
           </View>
 

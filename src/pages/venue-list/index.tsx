@@ -4,13 +4,13 @@ import { SearchBar, Card, Rate, Tag, Button, Loading } from '@nutui/nutui-react-
 import { Location, Phone, Clock } from '@nutui/icons-react-taro'
 import Taro from '@tarojs/taro'
 import { getVenueList, getPopularVenues, type Venue } from '@/api/venue'
-import { useTokenCheck } from '@/utils/useTokenCheck'
+import { useTokenValidation } from '@/utils/useTokenCheck'
 import './index.scss'
 import { getGymList } from '@/api/dept'
 
 const VenueList: React.FC = () => {
-  // 检查token
-  useTokenCheck()
+  // 检查token状态（不强制跳转）
+  const isLoggedIn = useTokenValidation()
   
   const [venues, setVenues] = useState<Venue[]>([])
   const [loading, setLoading] = useState(false)
@@ -19,14 +19,21 @@ const VenueList: React.FC = () => {
   const [hasMore, setHasMore] = useState(true)
 
   // 获取体育馆列表
-  const fetchVenues = async (pageNum = 1, keyword = '') => {
+  const fetchVenues = async (pageNum = 1, keyword = '', gymId = '') => {
     try {
       setLoading(true)
-      const response = await getVenueList({
+      const params: any = {
         page: pageNum,
         size: 10,
         keyword
-      })
+      }
+      
+      // 如果有gymId，添加到参数中
+      if (gymId) {
+        params.gymId = gymId
+      }
+      
+      const response = await getVenueList(params)
 
       if (response.code === 200) {
         const newVenues = response.data.list || []
@@ -66,6 +73,22 @@ const VenueList: React.FC = () => {
 
   // 跳转到体育馆详情
   const goToVenueDetail = (venue: Venue) => {
+    if (!isLoggedIn) {
+      // 未登录时提示用户登录
+      Taro.showModal({
+        title: '提示',
+        content: '预订场地需要先登录，是否前往登录？',
+        success: (res) => {
+          if (res.confirm) {
+            Taro.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+      return
+    }
+    
     Taro.navigateTo({
       url: `/pages/venue-detail/index?id=${venue.id}`
     })
@@ -79,7 +102,17 @@ const VenueList: React.FC = () => {
   }
 
   useEffect(() => {
-    fetchVenues()
+    // 获取URL参数中的gymId
+    const instance = Taro.getCurrentInstance()
+    const gymId = instance.router?.params?.gymId
+    
+    if (gymId) {
+      // 如果有gymId，根据体育馆ID获取对应的场地
+      fetchVenues(1, '', gymId)
+    } else {
+      // 如果没有gymId，获取所有场地
+      fetchVenues()
+    }
   }, [])
 
   return (

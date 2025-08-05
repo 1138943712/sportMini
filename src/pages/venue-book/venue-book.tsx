@@ -3,7 +3,7 @@ import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
 import { Button, Tabs, TabPane, Divider, Loading, Empty } from '@nutui/nutui-react-taro'
 import { getVenueSchedule } from '@/api/venue'
-import { useTokenCheck } from '@/utils/useTokenCheck'
+import { useTokenValidation } from '@/utils/useTokenCheck'
 import './venue-book.scss'
 
 // 生成未来7天的日期
@@ -43,8 +43,8 @@ interface TimeSlot {
 }
 
 const VenueBook: React.FC = () => {
-  // 检查token
-  useTokenCheck()
+  // 检查token状态（不强制跳转）
+  const isLoggedIn = useTokenValidation()
   
   const [selectedDate, setSelectedDate] = useState(0)
   const [selectedVenue, setSelectedVenue] = useState(0)
@@ -168,6 +168,22 @@ const VenueBook: React.FC = () => {
 
   // 预订
   const handleBook = () => {
+    if (!isLoggedIn) {
+      // 未登录时提示用户登录
+      Taro.showModal({
+        title: '提示',
+        content: '预订场地需要先登录，是否前往登录？',
+        success: (res) => {
+          if (res.confirm) {
+            Taro.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+      return
+    }
+    
     if (selectedSlots.length === 0) {
       Taro.showToast({ title: '请选择时间段', icon: 'none' })
       return

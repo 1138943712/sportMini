@@ -3,7 +3,7 @@ import NutList from "@/components/cusList";
 import { View, Text } from "@tarojs/components";
 import { Cell, CellGroup, Button } from '@nutui/nutui-react-taro'
 import { Clock, User, Wallet, Star } from '@nutui/icons-react-taro'
-import { useTokenCheck } from '@/utils/useTokenCheck'
+import { useTokenValidation } from '@/utils/useTokenCheck'
 import Taro from '@tarojs/taro'
 
 interface ListItem {
@@ -13,8 +13,8 @@ interface ListItem {
 }
 
 function MyPage() {
-  // 检查token
-  useTokenCheck()
+  // 检查token状态（不强制跳转）
+  const isLoggedIn = useTokenValidation()
 
   const fetchData = async (page: number): Promise<ListItem[]> => {
     // 模拟数据获取
@@ -32,9 +32,41 @@ function MyPage() {
 
   // 导航到消费记录页面
   const navigateToConsumption = () => {
+    if (!isLoggedIn) {
+      Taro.showModal({
+        title: '提示',
+        content: '查看消费记录需要先登录，是否前往登录？',
+        success: (res) => {
+          if (res.confirm) {
+            Taro.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+      return
+    }
+    
     Taro.navigateTo({
       url: '/pages/consumption/consumption'
     })
+  }
+
+  // 处理需要登录的功能
+  const handleLoginRequired = (feature: string) => {
+    if (!isLoggedIn) {
+      Taro.showModal({
+        title: '提示',
+        content: `${feature}需要先登录，是否前往登录？`,
+        success: (res) => {
+          if (res.confirm) {
+            Taro.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+    }
   }
 
   return (
@@ -47,23 +79,49 @@ function MyPage() {
         marginBottom: '16px',
         color: 'white'
       }}>
-        <View style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <View style={{ 
-            width: '60px', 
-            height: '60px', 
-            borderRadius: '50%', 
-            background: 'rgba(255,255,255,0.2)', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center' 
-          }}>
-            <User color="white" />
+        {isLoggedIn ? (
+          <View style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <View style={{ 
+              width: '60px', 
+              height: '60px', 
+              borderRadius: '50%', 
+              background: 'rgba(255,255,255,0.2)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center' 
+            }}>
+              <User color="white" />
+            </View>
+            <View>
+              <Text style={{ fontSize: '18px', fontWeight: '600', display: 'block' }}>用户名</Text>
+              <Text style={{ fontSize: '14px', opacity: 0.8, display: 'block' }}>会员等级：黄金会员</Text>
+            </View>
           </View>
-          <View>
-            <Text style={{ fontSize: '18px', fontWeight: '600', display: 'block' }}>用户名</Text>
-            <Text style={{ fontSize: '14px', opacity: 0.8, display: 'block' }}>会员等级：黄金会员</Text>
+        ) : (
+          <View style={{ textAlign: 'center' }}>
+            <View style={{ 
+              width: '60px', 
+              height: '60px', 
+              borderRadius: '50%', 
+              background: 'rgba(255,255,255,0.2)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              margin: '0 auto 12px'
+            }}>
+              <User color="white" />
+            </View>
+            <Text style={{ fontSize: '16px', fontWeight: '600', display: 'block', marginBottom: '8px' }}>您还未登录</Text>
+            <Button 
+              size="small" 
+              type="default" 
+              style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}
+              onClick={() => Taro.navigateTo({ url: '/pages/login/login' })}
+            >
+              立即登录
+            </Button>
           </View>
-        </View>
+        )}
       </View>
 
       {/* 功能菜单 */}
@@ -77,12 +135,14 @@ function MyPage() {
         </Cell>
         <Cell 
           title="我的钱包" 
+          onClick={() => handleLoginRequired('查看钱包')}
           style={{ cursor: 'pointer' }}
         >
           <Wallet />
         </Cell>
         <Cell 
           title="我的收藏" 
+          onClick={() => handleLoginRequired('查看收藏')}
           style={{ cursor: 'pointer' }}
         >
           <Star />

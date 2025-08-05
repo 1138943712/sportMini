@@ -20,6 +20,7 @@ const Entrance = () => {
   // 从全局状态获取当前选择的端
   const { endpoint, setEndpoint } = useAppStore()
   const [lastSelected, setLastSelected] = useState('')
+  const [selectedGym, setSelectedGym] = useState<any>(null)
 
   // 端点配置数据
   const endpoints: Endpoint[] = [
@@ -110,6 +111,16 @@ const Entrance = () => {
     }
     if (last) setLastSelected(last)
 
+    // 获取已选择的体育馆
+    try {
+      const gym = Taro.getStorageSync('selectedGym')
+      if (gym) {
+        setSelectedGym(gym)
+      }
+    } catch (e) {
+      console.log('获取选择的体育馆失败:', e)
+    }
+
     // 如果已有全局选择，设置导航栏颜色
     if (endpoint) {
       Taro.setNavigationBarColor({
@@ -124,6 +135,18 @@ const Entrance = () => {
       <View className='header'>
         <Text className='title'>身份选择</Text>
         <Text className='subtitle'>选择身份后，系统主题色将同步更改</Text>
+
+        {selectedGym && (
+          <View className='gym-info'>
+            <Text className='gym-selected'>已选择体育馆: </Text>
+            <Text className='gym-name' style={{
+              color: '#29B6F6',
+              fontWeight: 'bold'
+            }}>
+              {selectedGym.deptName}
+            </Text>
+          </View>
+        )}
 
         {lastSelected && (
           <Text className='hint'>

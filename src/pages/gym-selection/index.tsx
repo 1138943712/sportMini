@@ -5,7 +5,6 @@ import { Image, Button, Loading, Empty } from '@nutui/nutui-react-taro'
 import { Location, Phone } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import { getGymList } from '@/api/dept'
-import { useTokenCheck } from '@/utils/useTokenCheck'
 import './index.scss'
 
 interface Gym {
@@ -33,9 +32,6 @@ interface Gym {
 const GymSelectionPage = () => {
   const { endpoint } = useAppStore()
   const themeColor = endpoint?.color || '#29B6F6'
-  
-  // 检查token
-  useTokenCheck()
 
   const [gyms, setGyms] = useState<Gym[]>([])
   const [loading, setLoading] = useState(true)
@@ -57,16 +53,18 @@ const GymSelectionPage = () => {
   }, [])
 
   const handleSelectGym = (gym: Gym) => {
-    // 选择体育馆后的逻辑，可以保存到store或跳转到相关页面
+    // 选择体育馆后保存到本地存储
+    Taro.setStorageSync('selectedGym', gym)
+    
     Taro.showToast({
       title: `已选择${gym.deptName}`,
       icon: 'success'
     })
 
-    // 可以跳转到场地预约页面
+    // 跳转到端点选择页面
     setTimeout(() => {
       Taro.navigateTo({
-        url: `/pages/venue-list/index?gymId=${gym.id}`
+        url: '/pages/entrance/entrance'
       })
     }, 1500)
   }

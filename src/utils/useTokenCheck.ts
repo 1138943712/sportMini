@@ -3,15 +3,27 @@ import Taro from '@tarojs/taro'
 
 /**
  * 检查token的自定义hook
- * 如果没有token，自动跳转到入口页面
+ * 如果没有token，自动跳转到登录页面
  */
 export const useTokenCheck = () => {
   useEffect(() => {
     const token = Taro.getStorageSync('token')
     if (!token) {
-      Taro.reLaunch({
-        url: '/pages/entrance/entrance'
-      })
+      // 检查是否已选择体育馆和身份
+      const selectedGym = Taro.getStorageSync('selectedGym')
+      const endpoint = Taro.getStorageSync('app-storage')?.endpoint
+      
+      if (selectedGym && endpoint) {
+        // 如果已选择体育馆和身份，跳转到登录页面
+        Taro.reLaunch({
+          url: '/pages/login/login'
+        })
+      } else {
+        // 否则跳转到体育馆选择页面
+        Taro.reLaunch({
+          url: '/pages/gym-selection/index'
+        })
+      }
     }
   }, [])
 }

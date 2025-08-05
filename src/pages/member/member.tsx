@@ -1,5 +1,5 @@
 import Taro from '@tarojs/taro'
-import React, {useState} from "react";
+import React, {useState,useEffect} from "react";
 import { View, Text } from '@tarojs/components'
 import {Tabs, TabPane, Tabbar, Grid, Image, NoticeBar, ConfigProvider} from '@nutui/nutui-react-taro'
 import { useAppStore } from '@/store/app'
@@ -8,6 +8,8 @@ import { Cart, Message, Home, User, Location, Service } from '@nutui/icons-react
 import './member.scss'
 import VipBox from "@/components/VipBox";
 import BoxContainer from "@/components/BoxContainer";
+import {getAnnouncements} from "@/api/announcements";
+import {getCourses} from "@/api/course";
 
 const MemberPage = () => {
   const { endpoint } = useAppStore()
@@ -45,6 +47,24 @@ const MemberPage = () => {
   const handleMore = () => {
     console.log(222)
   }
+  const getAnnouncementsList = async () => {
+    const res = await getAnnouncements({
+      pageNum: 1,
+      pageSize: 10
+    })
+  }
+  const getCoursesList = async () => {
+    const res = await getCourses({
+      pageNum: 1,
+      pageSize: 10,
+      courseType: 1,
+      keyword: ''
+    })
+  }
+  useEffect(() => {
+    getAnnouncementsList()
+    getCoursesList()
+  }, [])
   return (
     <View className='memberContainer'>
 
