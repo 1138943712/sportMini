@@ -1,7 +1,477 @@
-.nutui-react-demo {
-  height: 100vh;
+// 家长端容器
+.parent-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-bottom: 120px; // 为底部Tabbar留出空间
+  overflow-x: hidden;
+}
+
+// 主要内容区域
+.main-content {
+  padding: 20px 10px;
+}
+
+// NoticeBar 容器样式 - 与会员端保持一致
+.notice-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 20px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  :global(.nut-noticebar) {
+    background: linear-gradient(135deg, #EDF4FF 0%, #F0F8FF 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(55, 104, 250, 0.15);
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(55, 104, 250, 0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(55, 104, 250, 0.15);
+    }
+  }
+}
+
+// 标签页内容
+.tab-content {
+  min-height: calc(100vh - 200px);
+}
+
+// 首页内容
+.home-content {
+  padding: 20px 0;
+}
+
+// 家长信息卡片
+.parent-info-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+    border-radius: 20px 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+  
+  .parent-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    
+    .avatar-text {
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+    }
+  }
+  
+  .parent-details {
+    flex: 1;
+    
+    .parent-name {
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .parent-phone {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    
+    .parent-level {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+  }
+  
+  .notification-icon {
+    position: relative;
+    
+    .notification-badge {
+      background: #ff4757;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+}
+
+// 快捷功能区
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+  
+  .action-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      
+      &.schedule {
+        background: linear-gradient(135deg, #74b9ff, #0984e3);
+      }
+      
+      &.progress {
+        background: linear-gradient(135deg, #fd79a8, #e84393);
+      }
+      
+      &.attendance {
+        background: linear-gradient(135deg, #00b894, #00a085);
+      }
+      
+      &.payment {
+        background: linear-gradient(135deg, #fdcb6e, #e17055);
+      }
+      
+      .icon-text {
+        font-size: 20px;
+      }
+    }
+    
+    .action-text {
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+}
+
+// 通用区块样式
+.children-section,
+.course-progress-section {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a29bfe, #6c5ce7, #fd79a8);
+    border-radius: 20px 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// 区块标题
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  
+  .section-title {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .section-more {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+  }
+}
+
+// 子女信息卡片
+.children-list {
+  .child-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+    }
+    
+    .child-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      
+      .child-avatar-text {
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+      }
+    }
+    
+    .child-info {
+      flex: 1;
+      
+      .child-name {
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      
+      .child-age {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+      
+      .child-status {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 12px;
+      }
+    }
+    
+    .child-progress {
+      .progress-text {
+        color: #00b894;
+        font-size: 16px;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// 课程列表
+.course-list {
+  .course-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+    }
+    
+    .course-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      
+      &.swimming {
+        background: linear-gradient(135deg, #74b9ff, #0984e3);
+      }
+      
+      &.dance {
+        background: linear-gradient(135deg, #fd79a8, #e84393);
+      }
+      
+      .course-icon-text {
+        font-size: 20px;
+      }
+    }
+    
+    .course-details {
+      flex: 1;
+      
+      .course-name {
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      
+      .course-time {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+      
+      .course-coach {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 12px;
+      }
+    }
+    
+    .course-status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      
+      &.completed {
+        background: rgba(0, 184, 148, 0.2);
+        border: 1px solid #00b894;
+        
+        .status-text {
+          color: #00b894;
+          font-size: 12px;
+          font-weight: 500;
+        }
+      }
+      
+      &.upcoming {
+        background: rgba(253, 203, 110, 0.2);
+        border: 1px solid #fdcb6e;
+        
+        .status-text {
+          color: #fdcb6e;
+          font-size: 12px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// 底部导航栏样式优化
+:global(.nut-tabbar) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  }
+
+  :global(.nut-tabbar-item) {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+    
+    &.active {
+      color: #667eea;
+    }
+  }
+}
+
+// 旧样式保留
+.content-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  .card-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  .card-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+  }
 }

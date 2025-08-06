@@ -173,7 +173,25 @@ const Login = () => {
       setLoading(false)
     }
   }
-
+  const getUserType = () => {
+    if (!endpoint) return 1
+    // 根据endpoint.id来判断用户类型
+    // 1-会员端，2-家长端，3-团体端，4-教练端，5-员工端
+    switch (endpoint.id) {
+      case 1:
+        return 1 // 会员
+      case 2:
+        return 2 // 家长
+      case 3:
+        return 3 // 团体
+      case 4:
+        return 4 // 教练
+      case 5:
+        return 5 // 员工
+      default:
+        return 1 // 默认为会员
+    }
+  }
   // 获取微信登录的code
   const getWechatLoginCode = async () => {
     return new Promise<string>((resolve, reject) => {
@@ -212,7 +230,7 @@ const Login = () => {
         openId: Taro.getStorageSync('openid'),
         deptId: 0,
         // ，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女,示例值(1)
-        userType: 1
+        userType: getUserType()
       })
 
       // 从响应结果中获取token并存储
