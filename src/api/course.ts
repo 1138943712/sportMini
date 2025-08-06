@@ -29,3 +29,12 @@ export const enrollCourse = async (data: Course.EnrollCourse) => {
     data
   })
 }
+// 获取课程报名详情
+export const getCourseEnrollDetail = async (data: {
+  id: number;
+}) => {
+  return request({
+    url: `/api/course/enrollment/detail/${data.id}`,
+    method: 'GET',
+  })
+}

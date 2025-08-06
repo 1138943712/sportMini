@@ -32,3 +32,12 @@ export const getUserInfo = async () => {
     method: 'GET',
   })
 }
+// 账号密码登录
+export const loginPassword = async (data: User.LoginParamsPassword) => {
+  return request({
+    url: '/api/system/user/login',
+    method: 'POST',
+    data
+  })
+}
+

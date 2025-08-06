@@ -7,6 +7,9 @@ import { useTokenValidation } from '@/utils/useTokenCheck'
 import useUserStore from '@/store/user'
 import './venue-book.scss'
 
+// 最大可选择的时间段数量
+const MAX_SELECTED_SLOTS = 1; // 目前限制为1个，后续可调整为2个
+
 // 生成未来7天的日期
 function getNext7Days(): { label: string; date: string; fullDate: string }[] {
   const days = ['日', '一', '二', '三', '四', '五', '六']
@@ -163,6 +166,15 @@ const VenueBook: React.FC = () => {
       // 取消选择
       setSelectedSlots(selectedSlots.filter((_, index) => index !== existingIndex))
     } else {
+      // 检查是否已达到最大选择数量
+      if (selectedSlots.length >= MAX_SELECTED_SLOTS) {
+        Taro.showToast({ 
+          title: `最多只能选择${MAX_SELECTED_SLOTS}个时间段`, 
+          icon: 'none' 
+        })
+        return
+      }
+      
       // 添加选择
       setSelectedSlots([...selectedSlots, {
         venueNumberId: slot.venueNumberId,
@@ -241,15 +253,24 @@ const VenueBook: React.FC = () => {
         return addVenueBooking(reservationData)
       })
 
-      await Promise.all(bookingPromises)
+      const results = await Promise.all(bookingPromises)
+      console.log('预订成功', results);
 
+      // 获取第一个预订的ID作为主订单ID
+      const firstBookingId = results[0]?.data?.id || results[0]?.id
+      
       Taro.showToast({ title: '预订成功', icon: 'success' })
 
       // 清空选择
       setSelectedSlots([])
 
-      // 可以跳转到订单页面或支付页面
-      // Taro.navigateTo({ url: '/pages/pay/pay' })
+      // 跳转到支付页面，使用实际的预订ID
+      if (firstBookingId) {
+        Taro.navigateTo({ url: `/pages/pay/pay?orderId=${firstBookingId}&orderType=venue` })
+      } else {
+        console.error('未获取到预订ID')
+        Taro.showToast({ title: '预订成功，但无法跳转到支付页面', icon: 'none' })
+      }
 
     } catch (error) {
       console.error('预订失败:', error)

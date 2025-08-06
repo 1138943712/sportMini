@@ -1,47 +1,56 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { Button, Checkbox, Popup } from '@nutui/nutui-react-taro'
+import Taro, { useRouter } from '@tarojs/taro'
 import './pay.scss'
+import PaymentInfo, { OrderType } from '@/components/PaymentInfo'
 
-const mockOrder = {
-  type: 'course', // 或 'goods'
-  title: '高级瑜伽修炼课程',
-  img: '',
-  price: 128,
-  count: 1,
-  desc: '90分钟/节 已报名36人'
-}
 const mockMemberCard = {
   name: '尊享会员卡',
   desc: '享受9折优惠，专属客服',
   usable: true
 }
+
 const payMethods = [
   { key: 'wechat', name: '微信支付', icon: require('@/assets/images/wechatPay.svg'), checked: true },
   { key: 'balance', name: '余额支付', icon: '💰', checked: false }
 ]
+
 const insuranceFee = 5
 
+// 模拟订单数据
+const mockOrder = {
+  title: '示例订单',
+  price: 299
+}
+
 const Pay: React.FC = () => {
+  const router = useRouter()
   const [payType, setPayType] = useState('wechat')
   const [agree, setAgree] = useState(false)
   const [useInsurance, setUseInsurance] = useState(true)
   const [showDetail, setShowDetail] = useState(false)
+  const [orderId, setOrderId] = useState<string>('')
+  const [orderType, setOrderType] = useState<OrderType>(OrderType.COURSE)
+  
   const total = mockOrder.price + (useInsurance ? insuranceFee : 0)
+
+  // 从路由参数获取订单信息
+  useEffect(() => {
+    const params = router.params
+    if (params.orderId) {
+      setOrderId(params.orderId as string)
+    }
+    if (params.orderType) {
+      setOrderType(params.orderType as OrderType)
+    }
+  }, [router.params])
 
   return (
     <View className='pay-page'>
       {/* 课程/商品信息 */}
-      <View className='pay-card pay-order-card'>
-        <View className='pay-order-img'>
-          {mockOrder.img ? <Image src={mockOrder.img} mode='aspectFill' /> : <View className='pay-img-placeholder'></View>}
-        </View>
-        <View className='pay-order-info'>
-          <Text className='pay-order-title'>{mockOrder.title}</Text>
-          <Text className='pay-order-desc'>{mockOrder.desc}</Text>
-        </View>
-        <View className='pay-order-price'>￥{mockOrder.price}</View>
-      </View>
+      <PaymentInfo orderId={orderId} orderType={orderType} />
+
 
       {/* 会员卡信息 */}
       <View className='pay-card pay-member-card'>

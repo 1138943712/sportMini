@@ -39,16 +39,14 @@ const GymSelectionPage = () => {
   const getData = () => {
     setLoading(true)
     const token = Taro.getStorageSync('token')
+    console.log('token:', token,endpoint);
+
+
 
     if (endpoint && token) {
       // 如果有endpoint和token，直接跳转到对应的route
       Taro.reLaunch({
         url: endpoint.route
-      })
-    } else {
-      // 否则跳转到端点选择页面
-      Taro.navigateTo({
-        url: '/pages/entrance/entrance'
       })
     }
     getGymList({deptType: 2}).then(res => {
@@ -73,9 +71,9 @@ const GymSelectionPage = () => {
       title: `已选择${gym.deptName}`,
       icon: 'success'
     })
-
-    // 检查缓存中是否有endpoint和token
-
+      Taro.navigateTo({
+        url: '/pages/entrance/entrance'
+      })
   }
 
   const handleCall = (phone: string) => {
@@ -101,8 +99,6 @@ const GymSelectionPage = () => {
     )
   }
 
-  console.log('当前体育馆数量:', gyms.length)
-  console.log('加载状态:', loading)
 
   return (
     <View className="gym-selection-container">
