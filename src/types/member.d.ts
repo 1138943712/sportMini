@@ -29,7 +29,7 @@ declare namespace Member {
   interface OpenCard {
     id?: number // 会员卡ID
     cardNo?: string // 卡号
-    userId: number // 用户ID
+    userId?: number // 用户ID
     cardType: number // 卡类型：1-普通会员卡，2-次卡，3-时间卡，4-折扣卡
     balance?: number // 余额
     totalPoints?: number // 积分总数

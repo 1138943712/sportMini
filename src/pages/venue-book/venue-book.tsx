@@ -6,6 +6,8 @@ import { getVenueSchedule, addVenueBooking } from '@/api/venue'
 import { useTokenValidation } from '@/utils/useTokenCheck'
 import useUserStore from '@/store/user'
 import './venue-book.scss'
+import { PayType } from '@/enums/common.enum'
+
 
 // 最大可选择的时间段数量
 const MAX_SELECTED_SLOTS = 1; // 目前限制为1个，后续可调整为2个
@@ -168,13 +170,13 @@ const VenueBook: React.FC = () => {
     } else {
       // 检查是否已达到最大选择数量
       if (selectedSlots.length >= MAX_SELECTED_SLOTS) {
-        Taro.showToast({ 
-          title: `最多只能选择${MAX_SELECTED_SLOTS}个时间段`, 
-          icon: 'none' 
+        Taro.showToast({
+          title: `最多只能选择${MAX_SELECTED_SLOTS}个时间段`,
+          icon: 'none'
         })
         return
       }
-      
+
       // 添加选择
       setSelectedSlots([...selectedSlots, {
         venueNumberId: slot.venueNumberId,
@@ -241,13 +243,15 @@ const VenueBook: React.FC = () => {
           reservationDate: slot.priceDate,
           startTime: slot.startTime,
           endTime: slot.endTime,
-          userId: userInfo?.id || 0,
+            userId: userInfo?.id || 0,
            contactName: userInfo?.realName || userInfo?.nickname || '',
            contactPhone: userInfo?.phone || '',
           reservationType: 1, // 1-个人预订
           price: slot.price,
           status: 0, // 0-待支付
-          paymentMethod: 'wxpay', // 默认微信支付
+          paymentMethod: PayType.WECHAT, // 默认微信支付
+
+
           remark: ''
         }
         return addVenueBooking(reservationData)
@@ -258,7 +262,7 @@ const VenueBook: React.FC = () => {
 
       // 获取第一个预订的ID作为主订单ID
       const firstBookingId = results[0]?.data?.id || results[0]?.id
-      
+
       Taro.showToast({ title: '预订成功', icon: 'success' })
 
       // 清空选择

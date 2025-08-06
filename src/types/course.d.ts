@@ -55,7 +55,8 @@ declare namespace Course {
     enrollTime?: string // 报名时间
     cancelTime?: string // 取消时间
     payAmount: number // 实际支付金额
-    payType: number // 支付方式：1-现金，2-微信，3-支付宝，4-银行卡，5-会员卡
+    payType: Common.PayType // 支付类型
+
     payTime?: string // 支付时间
     transactionId?: string // 交易流水号
     status: number // 状态：0-待支付，1-已报名，2-已取消，3-已完成

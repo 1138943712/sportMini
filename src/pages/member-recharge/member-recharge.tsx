@@ -60,7 +60,7 @@ const MemberRecharge: React.FC = () => {
 
     setMemberLoading(true)
     try {
-      const result = await memberInfo({ userId: parseInt(userInfo.id) })
+      const result = await memberInfo({ userId: userInfo.id })
       if (result.memberCards?.length) {
         setMemberCard(result.memberCards[0])
       } else {
@@ -83,10 +83,10 @@ const MemberRecharge: React.FC = () => {
     setIsOpeningCard(true)
     try {
       const openCardData: Member.OpenCard = {
-        userId: parseInt(userInfo.id),
+        userId: (userInfo.id),
         cardType: 1, // 默认普通会员卡
         status: 1, // 正常状态
-        operatorId: parseInt(userInfo.id),
+        operatorId: (userInfo.id),
         operatorName: userInfo.username || userInfo.realName || '用户'
       }
 
@@ -168,7 +168,7 @@ const MemberRecharge: React.FC = () => {
         cardId: memberCard.id,
         amount: amount,
         paymentType: paymentType,
-        operatorId: parseInt(userInfo.id),
+        operatorId: userInfo.id,
         operatorName: userInfo.username || userInfo.realName || '用户'
       })
 

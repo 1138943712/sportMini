@@ -4,13 +4,14 @@ import { getUserInfo } from '@/api/user'
 import Taro from '@tarojs/taro'
 
 interface UserInfo {
-  id: string
+  id: number
   username: string
   avatar: string
   phoneNumber?: string
   realName?: string
   userType?: number
   phone?: string
+  nickname?: string
 
 }
 
