@@ -1,4 +1,4 @@
-import Taro from '@tarojs/taro'
+  import Taro from '@tarojs/taro'
 import React, {useState,useEffect} from "react";
 import { View, Text } from '@tarojs/components'
 import {Tabs, TabPane, Tabbar, Grid, Image, NoticeBar, ConfigProvider} from '@nutui/nutui-react-taro'
@@ -126,7 +126,7 @@ const MemberPage = () => {
       </View>
 
       <View className='box-container'>
-        <BoxContainer title='热门活动' onMoreClick={handleMore}>
+        <BoxContainer  contentStyle={{}} title='热门活动' onMoreClick={handleMore}>
           <View className='box-content'>
             暂无热门活动，敬请期待...
           </View>
@@ -134,7 +134,7 @@ const MemberPage = () => {
       </View>
 
       <View className='box-container'>
-        <BoxContainer title='热门课程' onMoreClick={handleCourseMore}>
+        <BoxContainer title='热门课程' onMoreClick={handleCourseMore} contentStyle={{}}>
           <View className='box-content'>
             {courses.length > 0 ? (
               courses.slice(0, 3).map((course, index) => (

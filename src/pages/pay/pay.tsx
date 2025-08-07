@@ -4,6 +4,10 @@ import { Button, Checkbox, Popup } from '@nutui/nutui-react-taro'
 import Taro, { useRouter } from '@tarojs/taro'
 import './pay.scss'
 import PaymentInfo, { OrderType } from '@/components/PaymentInfo'
+import { PayType } from '@/enums/common.enum'
+import useUserStore from '@/store/user'
+import { createOrder } from '@/api/pay'
+
 
 const mockMemberCard = {
   name: '尊享会员卡',
@@ -19,23 +23,22 @@ const payMethods = [
 const insuranceFee = 5
 
 // 模拟订单数据
-const mockOrder = {
-  title: '示例订单',
-  price: 299
-}
+
 
 const Pay: React.FC = () => {
   const router = useRouter()
+  const { userInfo, fetchUserInfo } = useUserStore()
   const [payType, setPayType] = useState('wechat')
   const [agree, setAgree] = useState(false)
   const [useInsurance, setUseInsurance] = useState(true)
   const [showDetail, setShowDetail] = useState(false)
   const [orderId, setOrderId] = useState<string>('')
   const [orderType, setOrderType] = useState<OrderType>(OrderType.COURSE)
-  
-  const total = mockOrder.price + (useInsurance ? insuranceFee : 0)
+  const [orderDetail, setOrderDetail] = useState({})
 
-  // 从路由参数获取订单信息
+  const total = (orderDetail as any).price + (useInsurance ? insuranceFee : 0)
+
+  // 从路由参数获取订单信息 
   useEffect(() => {
     const params = router.params
     if (params.orderId) {
@@ -46,10 +49,67 @@ const Pay: React.FC = () => {
     }
   }, [router.params])
 
+  // 获取用户信息
+  useEffect(() => {
+    if (!userInfo) {
+      fetchUserInfo()
+    }
+  }, [userInfo, fetchUserInfo])
+  const handlePay = () => {
+    if(!agree) {
+      Taro.showToast({
+        title: '请先同意支付协议',
+        icon: 'none'
+      })
+      return
+    }
+    
+    if (!userInfo?.id) {
+      Taro.showToast({
+        title: '用户信息获取失败，请重试',
+        icon: 'none'
+      })
+      return
+    }
+    
+    console.log('支付信息接口，订单详情', orderDetail)
+    
+    // 根据订单类型设置业务类型
+    const getBusinessType = (orderType: OrderType) => {
+      switch (orderType) {
+        case OrderType.COURSE:
+          return 4 // 课程报名
+        case OrderType.VENUE:
+          return 5 // 场地预约（可能需要后端确认具体数值）
+        default:
+          return 4
+      }
+    }
+    
+    const postData = {
+      businessOrderNo: (orderDetail as any)?.transactionId,
+      businessType: getBusinessType(orderType),
+      businessId: (orderDetail as any)?.id,
+      paymentType: PayType.WECHAT,
+      amount: (orderDetail as any)?.price,
+      userId: userInfo.id,
+      tradeType: 'JSAPI',
+      clientType: 'miniapp',
+      openid: Taro.getStorageSync('openid')
+
+    }
+    
+    console.log('支付参数:', postData)
+    createOrder(postData)
+    // TODO: 调用支付接口
+  }
+
   return (
     <View className='pay-page'>
       {/* 课程/商品信息 */}
-      <PaymentInfo orderId={orderId} orderType={orderType} />
+      <PaymentInfo orderId={orderId} orderType={orderType} onOrderDetailChange={setOrderDetail as (orderDetail: any) => void} />
+
+
 
 
       {/* 会员卡信息 */}
@@ -103,7 +163,7 @@ const Pay: React.FC = () => {
           className='pay-btn'
           type='primary'
           block
-          disabled={!agree}
+          onClick={handlePay}
         >立即支付</Button>
       </View>
 
@@ -112,12 +172,12 @@ const Pay: React.FC = () => {
         <View className='pay-detail-popup'>
           <View className='pay-detail-title'>支付明细</View>
           <View className='pay-detail-row'>
-            <Text>课程/商品</Text>
-            <Text>{mockOrder.title}</Text>
+            <Text>课程/商品</Text>  
+            <Text>{(orderDetail as any).title}</Text>
           </View>
           <View className='pay-detail-row'>
             <Text>单价</Text>
-            <Text>￥{mockOrder.price}</Text>
+            <Text>￥{(orderDetail as any).price}</Text>
           </View>
           <View className='pay-detail-row'>
             <Text>会员卡</Text>

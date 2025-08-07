@@ -55,7 +55,7 @@ declare namespace Course {
     enrollTime?: string // 报名时间
     cancelTime?: string // 取消时间
     payAmount: number // 实际支付金额
-    payType: Common.PayType // 支付类型
+    paymentType: Common.PayType // 支付类型
 
     payTime?: string // 支付时间
     transactionId?: string // 交易流水号

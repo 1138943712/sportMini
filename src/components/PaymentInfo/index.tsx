@@ -15,10 +15,13 @@ export enum OrderType {
 export interface PaymentInfoProps {
   orderType: OrderType
   orderId: string
+  onOrderDetailChange?: (orderDetail: OrderDetail | null) => void
+  onLoadingChange?: (loading: boolean) => void
+  onErrorChange?: (error: string | null) => void
 }
 
 // 订单详情数据接口
-interface OrderDetail {
+export interface OrderDetail {
   id: number
   title: string
   description: string
@@ -26,11 +29,16 @@ interface OrderDetail {
   price: number
   originalPrice?: number
   status: number
+  transactionId: string
+
 }
 
 const PaymentInfo: React.FC<PaymentInfoProps> = ({
   orderType,
   orderId,
+  onOrderDetailChange,
+  onLoadingChange,
+  onErrorChange
 }) => {
   const [orderDetail, setOrderDetail] = useState<OrderDetail | null>(null)
   const [loading, setLoading] = useState(true)
@@ -39,7 +47,9 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
   const fetchOrderDetail = async () => {
     try {
       setLoading(true)
+      onLoadingChange?.(true)
       setError(null)
+      onErrorChange?.(null)
 
       let response: any
 
@@ -48,39 +58,49 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
         response = await getVenueBookingDetail({ id: parseInt(orderId) })
         if (response ) {
           const venueData = response
-          setOrderDetail({
+          const orderData = {
             id: venueData.id,
             title: `${venueData.venueName || '场地预约'}`,
             description: `预约时间：${venueData.reservationDate} ${venueData.startTime}-${venueData.endTime}`,
             image: venueData.venueImage || require('@/assets/images/sports.svg'),
             price: venueData.price || 0,
-            status: venueData.status
-          })
+            status: venueData.status,
+            transactionId: venueData.transactionId
+          }
+          setOrderDetail(orderData)
+          onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.COURSE) {
         // 获取课程报名详情
         response = await getCourseEnrollDetail({ id: parseInt(orderId) })
         if (response ) {
-          const courseData = response.course
-          setOrderDetail({
+          const courseData = response.enrollment  
+          const orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
             description: `报名时间：${courseData.createTime || ''}`,
             image: courseData.courseImage || require('@/assets/images/sports-course.svg'),
-            price: courseData.price || 0,
-            status: courseData.status
-          })
+            price: courseData.payAmount || 0,
+            status: courseData.status,
+            transactionId: courseData.transactionId,
+
+          }
+          setOrderDetail(orderData)
+          onOrderDetailChange?.(orderData)
         }
       }
     } catch (err) {
       console.error('获取订单详情失败:', err)
-      setError('获取订单详情失败，请重试')
+      const errorMsg = '获取订单详情失败，请重试'
+      setError(errorMsg)
+      onErrorChange?.(errorMsg)
       Taro.showToast({
         title: '获取订单详情失败',
         icon: 'error'
       })
     } finally {
       setLoading(false)
+      onLoadingChange?.(false)
     }
   }
 

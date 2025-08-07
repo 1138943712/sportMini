@@ -6,6 +6,7 @@ import Taro, { useRouter } from '@tarojs/taro'
 import { getCourseDetail, enrollCourse } from '@/api/course'
 import useUserStore from '@/store/user'
 import './course-detail.scss'
+import {PayType} from '@/enums/common.enum'
 
 
 
@@ -78,7 +79,8 @@ const CourseDetail: React.FC = () => {
         phoneNumber: userInfo.phone + '',
         userType: userInfo.userType || 1, // 默认为会员
         payAmount: course!.price || 0,
-        payType: 2, // 默认现金支付
+        paymentType: PayType.WECHAT,
+
         status: 0, // 待支付
       }
 
