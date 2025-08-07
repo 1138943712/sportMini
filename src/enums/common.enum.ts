@@ -15,4 +15,45 @@ export enum OrderType {
 
 
 }
+// 支付状态 0-待支付，1-已报名，2-已取消，3-已完成
+export enum PayStatus {
+  WAIT = 0,
+  SUCCESS = 1,
+  CANCEL = 2,
+  DONE = 3,
+}
+// 支付状态的文字描述
+export const PayStatusDesc = {
+  [PayStatus.WAIT]: '待支付',
+  [PayStatus.SUCCESS]: '已报名',
+  [PayStatus.CANCEL]: '已取消',
+  [PayStatus.DONE]: '已完成',
+}
+// 支付类型的文字描述
+export const PayTypeDesc = {
+  [PayType.CASH]: '现金',
+  [PayType.WECHAT]: '微信',
+  [PayType.ALIPAY]: '支付宝',
+  [PayType.BANKCARD]: '银行卡',
+  [PayType.ACCOUNT]: '账户',
+}
+// 订单类型的文字描述
+export const OrderTypeDesc = {
+  [OrderType.MEMBER]: '会员充值',
+  [OrderType.PARENT]: '家长账户充值',
+  [OrderType.GROUP]: '团体账户充值',
+  [OrderType.COURSE]: '课程报名',
+}
+// 支付状态的颜色
+export const PayStatusColor = {
+  [PayStatus.WAIT]: '#1890ff',
+  [PayStatus.SUCCESS]: '#52c41a',
+  [PayStatus.CANCEL]: '#ff4d4f',
+  [PayStatus.DONE]: '#faad14',
+}
+
+
+
+
+
 

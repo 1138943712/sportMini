@@ -5,6 +5,7 @@ import Taro from '@tarojs/taro'
 import './member-recharge.scss'
 import { memberInfo, memberRecharge, memberOpenCard } from '@/api/member'
 import useUserStore from '@/store/user'
+import { PayType } from '@/enums/common.enum'
 
 
 const rechargeAmounts = [
@@ -163,11 +164,10 @@ const MemberRecharge: React.FC = () => {
     setLoading(true)
     try {
       // 调用充值API
-      const paymentType = payType === 'wechat' ? 2 : 3 // 2-微信，3-支付宝
       await memberRecharge({
         cardId: memberCard.id,
         amount: amount,
-        paymentType: paymentType,
+        paymentType: PayType.WECHAT,
         operatorId: userInfo.id,
         operatorName: userInfo.username || userInfo.realName || '用户'
       })

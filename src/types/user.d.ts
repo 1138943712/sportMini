@@ -28,4 +28,29 @@ declare namespace User {
   interface LoginWxParams {
    code: string
   }
+  interface UpdateUserInfo {
+    id: number;
+    username?: string;
+    password?: string;
+    nickname?: string;
+    realName?: string;
+    idCard?: string;
+    userType?: number;
+    phone?: string;
+    email?: string;
+    avatar?: string;
+    deptId?: number;
+    isAdmin?: number;
+    status?: number;
+    deleted?: number;
+    lastLoginTime?: string;
+    roleIds?: number[];
+    createBy?: string;
+    updateBy?: string;
+    birthday?: string;
+    address?: string;
+    profession?: string;
+    remark?: string;
+  }
+
 }

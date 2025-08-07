@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView } from '@tarojs/components';
-import { Tabs, TabPane, Tag, Button, Empty, Loading } from '@nutui/nutui-react-taro';
+import { Tabs, TabPane, Tag, Button, Loading } from '@nutui/nutui-react-taro';
 import { ArrowLeft, Filter, Search, Clock, Wallet } from '@nutui/icons-react-taro';
 import Taro from '@tarojs/taro';
+import EmptyPlaceholder from '@/components/EmptyPlaceholder';
 import './consumption-records.scss';
 
 interface ConsumptionRecord {
@@ -401,7 +402,7 @@ const ConsumptionRecords: React.FC = () => {
 
   const renderEmpty = () => (
     <View className="empty-container">
-      <Empty description="暂无消费记录" image={require('@/assets/images/empty-placeholder.svg')} />
+      <EmptyPlaceholder description="暂无消费记录" />
     </View>
   );
 

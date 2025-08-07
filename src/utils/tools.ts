@@ -73,5 +73,5 @@ export const addBaseUrl = (url: string) => {
   const baseURL = process.env.NODE_ENV === 'development'
     ? 'http://182.254.241.218:8227/'
     : 'https://tizhilian.com/'
-  return `${baseURL}${url}`
+  return `${baseURL}api/files/avatar/${url}`
 }

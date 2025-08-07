@@ -5,6 +5,7 @@ export default defineAppConfig({
   "pages/login/login",
   'pages/index/index',
   "pages/my/my",
+  "pages/user-profile/user-profile",
   "pages/member/member",
   "pages/parent/parent",
   "pages/group/group",

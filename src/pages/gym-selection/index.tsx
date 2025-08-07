@@ -1,10 +1,11 @@
 import Taro from '@tarojs/taro'
 import React, { useState, useEffect } from 'react'
 import { View, Text } from '@tarojs/components'
-import { Image, Button, Loading, Empty } from '@nutui/nutui-react-taro'
+import { Image, Button, Loading } from '@nutui/nutui-react-taro'
 import { Location, Phone } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import { getGymList } from '@/api/dept'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import './index.scss'
 
 interface Gym {
@@ -94,7 +95,7 @@ const GymSelectionPage = () => {
   if (gyms.length === 0) {
     return (
       <View className="gym-selection-empty">
-        <Empty description="暂无体育馆信息" image={require('@/assets/images/empty-placeholder.svg')} />
+        <EmptyPlaceholder description="暂无体育馆信息" />
       </View>
     )
   }

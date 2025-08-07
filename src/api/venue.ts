@@ -67,6 +67,20 @@ const cancelVenueBooking = async (data: {
 
   })
 }
+// 分页查询场地预约列表
+export const getVenueBookingList = async (data: {
+  pageNum: number;
+  pageSize: number;
+  keyword: string;
+  userId: number;
+
+}) => {
+  return request({
+    url: `/api/venue/reservation/list`,
+    method: 'GET',
+    data
+  })
+}
 
 
 export { getVenueList, getVenueSchedule, addVenueBooking, getVenueBookingDetail, cancelVenueBooking }

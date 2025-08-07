@@ -38,3 +38,18 @@ export const getCourseEnrollDetail = async (data: {
     method: 'GET',
   })
 }
+// 获取课程报名列表 用户类型：1-会员，2-子女
+export const getCourseEnrollList = async (data: {
+  userId: number;
+  userType: number;
+  pageNum: number;
+  pageSize: number;
+
+}) => {
+  return request({
+    url: `/api/course/enrolled/list`,
+    method: 'GET',
+    data
+  })
+}
+

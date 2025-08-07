@@ -21,7 +21,7 @@ declare namespace Member {
   interface Recharge {
     cardId: number; // 会员卡ID
     amount: number; // 充值金额
-    paymentType: 1 | 2 | 3 | 4; // 支付方式：1-现金，2-微信，3-支付宝，4-银行卡
+    paymentType: Common.PayType; // 支付方式：1-现金，2-微信，3-支付宝，4-银行卡
     operatorId: number; // 操作员ID
     operatorName: string; // 操作员名称
   }

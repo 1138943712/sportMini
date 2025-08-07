@@ -40,4 +40,12 @@ export const loginPassword = async (data: User.LoginParamsPassword) => {
     data
   })
 }
+// 更新用户信息
+export const updateUserInfo = async (data: User.UpdateUserInfo) => {
+  return request({
+    url: '/api/system/user',
+    method: 'PUT',
+    data
+  })
+}
 

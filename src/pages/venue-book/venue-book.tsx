@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
-import { Button, Tabs, TabPane, Divider, Loading, Empty } from '@nutui/nutui-react-taro'
+import { Button, Tabs, TabPane, Divider, Loading } from '@nutui/nutui-react-taro'
 import { getVenueSchedule, addVenueBooking } from '@/api/venue'
 import { useTokenValidation } from '@/utils/useTokenCheck'
 import useUserStore from '@/store/user'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import './venue-book.scss'
 import { PayType } from '@/enums/common.enum'
 
@@ -249,7 +250,8 @@ const VenueBook: React.FC = () => {
           reservationType: 1, // 1-个人预订
           price: slot.price,
           status: 0, // 0-待支付
-          paymentMethod: PayType.WECHAT, // 默认微信支付
+          paymentType: PayType.WECHAT, // 默认微信支付
+
 
 
           remark: ''
@@ -302,7 +304,7 @@ const VenueBook: React.FC = () => {
   if (error) {
     return (
       <View className='venue-book'>
-        <Empty description={error} image={require('@/assets/images/empty-placeholder.svg')} />
+        <EmptyPlaceholder description={error} />
         <Button type='primary' onClick={fetchVenueSchedule} className='retry-btn'>
           重试
         </Button>
@@ -313,7 +315,7 @@ const VenueBook: React.FC = () => {
   if (venues.length === 0) {
     return (
       <View className='venue-book'>
-        <Empty description='暂无场地数据' image={require('@/assets/images/empty-placeholder.svg')} />
+        <EmptyPlaceholder description='暂无场地数据' />
       </View>
     )
   }
@@ -356,7 +358,7 @@ const VenueBook: React.FC = () => {
        )}
       <View className='venue-book-table-wrap'>
         {timeSlots.length === 0 ? (
-          <Empty description='当前日期暂无可预订时段' image={require('@/assets/images/empty-placeholder.svg')} />
+          <EmptyPlaceholder description='当前日期暂无可预订时段' />
         ) : (
           <View className='venue-book-table'>
             <View className='venue-book-table-header'>

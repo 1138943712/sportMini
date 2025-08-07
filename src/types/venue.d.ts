@@ -58,7 +58,7 @@ declare namespace Venue {
     reservationType: number;
     price: number;
     status: number; // 状态：0-待支付，1-已支付，2-已取消，3-已完成
-    paymentMethod: Common.PayType;  // 支付方式：wxpay-微信支付，alipay-支付宝，cash-现金，card-刷卡，other-其他
+    paymentType: Common.PayType;  // 支付方式：wxpay-微信支付，alipay-支付宝，cash-现金，card-刷卡，other-其他
     remark: string;
 
   }

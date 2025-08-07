@@ -1,4 +1,6 @@
+import { uploadFileApi } from '@/api/common'
 import Taro from '@tarojs/taro'
+import { config } from '@/services/config'
 
 interface UploadOptions {
   url: string
@@ -12,19 +14,17 @@ export const uploadFile = async (options: UploadOptions): Promise<string> => {
   const { url, filePath, name, header = {}, formData = {} } = options
 
   try {
-    const token = Taro.getStorageSync('token')
     const result = await Taro.uploadFile({
       url,
       filePath,
       name,
-      header: {
-        'Authorization': token ? `Bearer ${token}` : '',
-        ...header
-      },
+
       formData
     })
 
     const data = JSON.parse(result.data)
+    console.log(data);
+
     if (data.code === 0) {
       return data.data.url
     } else {
@@ -43,7 +43,25 @@ export const chooseImage = async (count = 1): Promise<string[]> => {
       sizeType: ['compressed'],
       sourceType: ['album', 'camera']
     })
-    return res.tempFilePaths
+    if (res.tempFilePaths.length > 0) {
+      // 使用 Taro.uploadFile 上传图片
+      const uploadResult = await Taro.uploadFile({
+        url: `${config.baseURL}/api/files/avatar/upload`, // 上传接口地址
+        filePath: res.tempFilePaths[0],
+        name: 'file',
+        header: {
+          'Authorization': Taro.getStorageSync('token') ? `${Taro.getStorageSync('token')}` : ''
+        }
+      })
+
+      const data = JSON.parse(uploadResult.data)
+       if (data.code === 200) {
+         return [data.data.fileName || data.data]
+       } else {
+         throw new Error(data.msg || '上传失败')
+       }
+    }
+    return []
   } catch (error) {
     console.error('选择图片失败:', error)
     throw error

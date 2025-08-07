@@ -8,7 +8,6 @@ import {
   Button, 
   Tabs, 
   TabPane,
-  Empty,
   Tag,
   Rate,
   Avatar,
@@ -26,6 +25,7 @@ import {
   Share,
   ArrowLeft
 } from '@nutui/icons-react-taro'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import './coach-detail.scss'
 
 // 教练信息接口
@@ -317,7 +317,7 @@ const CoachDetail = () => {
   if (!coachInfo) {
     return (
       <View className='coach-detail-container'>
-        <Empty description="教练信息不存在" image={require('@/assets/images/empty-placeholder.svg')} />
+        <EmptyPlaceholder description="教练信息不存在" />
       </View>
     )
   }

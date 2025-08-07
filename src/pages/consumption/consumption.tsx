@@ -8,7 +8,6 @@ import {
   Button, 
   Tabs, 
   TabPane,
-  Empty,
   Tag,
   Divider,
   DatePicker,
@@ -27,6 +26,7 @@ import {
   UserAdd,
   Share
 } from '@nutui/icons-react-taro'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import './consumption.scss'
 
 // 消费类型枚举
@@ -570,7 +570,7 @@ const Consumption = () => {
                     )}
                   </>
                 ) : (
-                  <Empty description="暂无消费记录" image={require('@/assets/images/empty-placeholder.svg')} />
+                  <EmptyPlaceholder description="暂无消费记录" />
                 )}
               </View>
             </ScrollView>

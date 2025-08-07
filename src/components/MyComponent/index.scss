@@ -1,0 +1,408 @@
+.my-component {
+  min-height: 100vh;
+  padding-bottom: 160rpx;
+
+  .my-component-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 600rpx;
+    gap: 40rpx;
+    color: #64748b;
+
+    .nut-loading {
+      color: #3b82f6;
+    }
+  }
+
+  .user-info-section {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .user-info-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 40rpx;
+      padding: 48rpx;
+      box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(20rpx);
+      border: 2rpx solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1;
+
+      .user-avatar-section {
+        display: flex;
+        align-items: center;
+        gap: 40rpx;
+
+        .nut-avatar {
+          border: 8rpx solid rgba(255, 255, 255, 0.9);
+          box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.2);
+          }
+        }
+
+        .user-basic-info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 20rpx;
+
+          .user-name {
+            font-size: 40rpx;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+          }
+
+          .user-phone {
+            display: flex;
+            align-items: center;
+            gap: 12rpx;
+            font-size: 30rpx;
+            color: #64748b;
+            font-weight: 500;
+          }
+        }
+
+        .edit-btn {
+          padding: 24rpx;
+          border-radius: 24rpx;
+          background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+
+          &:active {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            transform: scale(0.95);
+            box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
+          }
+        }
+      }
+    }
+  }
+
+  .section {
+    background: rgba(255, 255, 255, 0.95);
+    margin: 16rpx 0;
+    border-radius: 32rpx;
+    overflow: hidden;
+    box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(20rpx);
+    border: 2rpx solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.12);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40rpx 40rpx 32rpx;
+      border-bottom: 2rpx solid rgba(226, 232, 240, 0.8);
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.8) 100%);
+
+      .section-title {
+        font-size: 36rpx;
+        font-weight: 700;
+        color: #1e293b;
+        letter-spacing: -0.025em;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: -16rpx;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 8rpx;
+          height: 36rpx;
+          background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+          border-radius: 4rpx;
+        }
+      }
+
+      .section-more {
+        display: flex;
+        align-items: center;
+        gap: 12rpx;
+        padding: 16rpx 24rpx;
+        border-radius: 20rpx;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(248, 250, 252, 0.8);
+
+        .more-text {
+          font-size: 28rpx;
+          color: #64748b;
+          font-weight: 500;
+        }
+
+        &:active {
+          background: rgba(226, 232, 240, 0.8);
+          transform: scale(0.95);
+        }
+      }
+    }
+
+    .loading-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24rpx;
+      padding: 96rpx 40rpx;
+      color: #64748b;
+      font-size: 30rpx;
+      font-weight: 500;
+
+      .nut-loading {
+        color: #3b82f6;
+      }
+    }
+  }
+
+  // NutUI组件样式覆盖
+  :global {
+    .nut-cell-group {
+      background: transparent;
+
+      .nut-cell {
+        padding: 36rpx 40rpx;
+        border-bottom: 2rpx solid rgba(226, 232, 240, 0.6);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        min-height: 120rpx;
+        overflow: visible !important;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.8) 100%);
+        }
+
+        &:active {
+          background: linear-gradient(135deg, rgba(241, 245, 249, 0.9) 0%, rgba(226, 232, 240, 0.9) 100%);
+          transform: scale(0.98);
+        }
+
+        .nut-cell__content {
+           flex: 1 !important;
+           min-width: 0 !important;
+           max-width: calc(100% - 200rpx) !important;
+           margin-right: 24rpx !important;
+           overflow: hidden !important;
+         }
+
+        .nut-cell__title {
+          font-size: 32rpx;
+          font-weight: 600;
+          color: #1e293b;
+          letter-spacing: -0.025em;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .nut-cell__desc {
+          font-size: 28rpx;
+          color: #64748b;
+          margin-top: 12rpx;
+          font-weight: 500;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .nut-cell__extra {
+          min-width: 160rpx !important;
+          max-width: 160rpx !important;
+          flex-shrink: 0 !important;
+          display: flex !important;
+          justify-content: flex-end !important;
+          align-items: center !important;
+          overflow: visible !important;
+          
+          .nut-tag {
+            font-size: 24rpx !important;
+            padding: 8rpx 20rpx !important;
+            border-radius: 32rpx !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1) !important;
+            white-space: nowrap !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
+            display: inline-block !important;
+            min-width: max-content !important;
+          }
+        }
+      }
+    }
+
+
+  }
+}
+
+// 动画效果
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20rpx) rotate(180deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.my-component {
+  animation: fadeInUp 0.6s ease-out;
+
+  .section {
+    animation: fadeInUp 0.6s ease-out;
+    animation-delay: 0.1s;
+    animation-fill-mode: both;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+// 深色模式适配
+@media (prefers-color-scheme: dark) {
+  .my-component {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+
+    .user-info-section {
+      background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #be185d 100%);
+
+      .user-info-card {
+        background: rgba(30, 41, 59, 0.95);
+        border: 2rpx solid rgba(71, 85, 105, 0.3);
+
+        .user-avatar-section {
+          .user-basic-info {
+            .user-name {
+              color: #f8fafc;
+            }
+
+            .user-phone {
+              color: #cbd5e1;
+            }
+          }
+
+          .edit-btn {
+            background: linear-gradient(135deg, #334155 0%, #475569 100%);
+
+            &:active {
+              background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+            }
+          }
+        }
+      }
+    }
+
+    .section {
+      background: rgba(30, 41, 59, 0.95);
+      border: 2rpx solid rgba(71, 85, 105, 0.3);
+
+      .section-header {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+        border-bottom: 2rpx solid rgba(71, 85, 105, 0.4);
+
+        .section-title {
+          color: #f8fafc;
+        }
+
+        .section-more {
+          background: rgba(15, 23, 42, 0.8);
+
+          .more-text {
+            color: #cbd5e1;
+          }
+
+          &:active {
+            background: rgba(71, 85, 105, 0.8);
+          }
+        }
+      }
+
+      .loading-container {
+        color: #cbd5e1;
+      }
+    }
+
+    :global {
+      .nut-cell {
+        border-bottom: 2rpx solid rgba(71, 85, 105, 0.4);
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+        }
+
+        &:active {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(71, 85, 105, 0.9) 100%);
+        }
+
+        .nut-cell__title {
+          color: #f8fafc;
+        }
+
+        .nut-cell__desc {
+          color: #cbd5e1;
+        }
+      }
+
+
+    }
+  }
+}

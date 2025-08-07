@@ -1,0 +1,342 @@
+import Taro from '@tarojs/taro'
+import React, { useState, useEffect } from 'react'
+import { View, Text } from '@tarojs/components'
+import {
+  Avatar,
+  Cell,
+  CellGroup,
+  Button,
+  Divider,
+  Loading,
+  Tag,
+  ConfigProvider
+} from '@nutui/nutui-react-taro'
+import {
+  User,
+  Location,
+  Service,
+  ArrowRight,
+  Setting,
+  Phone,
+  Edit
+} from '@nutui/icons-react-taro'
+import { useAppStore } from '@/store/app'
+import useUserStore from '@/store/user'
+import { getVenueBookingList } from '@/api/venue'
+import { getCourseEnrollList } from '@/api/course'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder'
+import { PayStatusDesc, PayStatus, PayStatusColor } from '@/enums/common.enum'
+
+import './index.scss'
+import { addBaseUrl } from '@/utils/tools'
+
+
+interface BookingRecord {
+  id: number
+  venueName: string
+  bookingDate: string
+  timeSlot: string
+  status: string
+  statusName: string
+  createTime: string
+}
+
+interface EnrollRecord {
+  id: number
+  courseName: string
+  enrollDate: string
+  status: string
+  statusName: string
+  createTime: string
+  endTime: string
+}
+
+const MyComponent = () => {
+  const { endpoint } = useAppStore()
+  const { userInfo, fetchUserInfo, loading } = useUserStore()
+  const themeColor = endpoint?.color || '#29B6F6'
+
+  const [bookingRecords, setBookingRecords] = useState<BookingRecord[]>([])
+  const [enrollRecords, setEnrollRecords] = useState<EnrollRecord[]>([])
+  const [loadingBookings, setLoadingBookings] = useState(false)
+  const [loadingEnrolls, setLoadingEnrolls] = useState(false)
+
+  // 获取用户预约记录
+  const fetchBookingRecords = async () => {
+    if (!userInfo?.id) return
+
+    setLoadingBookings(true)
+    try {
+      const response = await getVenueBookingList({
+        pageNum: 1,
+        pageSize: 10,
+        keyword: '',
+        userId: userInfo.id
+      })
+
+      if (response?.records) {
+        // 转换API返回的数据格式为组件需要的格式
+        const bookings: BookingRecord[] = response?.records.map((item: any) => ({
+          id: item.id,
+          venueName: item.venueName || '未知场地',
+          bookingDate: item.bookingDate || '',
+          timeSlot: item.timeSlot || '',
+          status: item.status ,
+          statusName: item.statusName || '未知状态',
+          createTime: item.createTime || ''
+        }))
+        setBookingRecords(bookings)
+      } else {
+        setBookingRecords([])
+      }
+    } catch (error) {
+      console.error('获取预约记录失败:', error)
+      Taro.showToast({
+        title: '获取预约记录失败',
+        icon: 'none'
+      })
+      setBookingRecords([])
+    } finally {
+      setLoadingBookings(false)
+    }
+  }
+
+  // 获取用户报名记录
+  const fetchEnrollRecords = async () => {
+    if (!userInfo?.id) return
+
+    setLoadingEnrolls(true)
+    try {
+      const response = await getCourseEnrollList({
+        userId: userInfo.id,
+        userType: 1, // 1-会员，2-子女
+        pageNum: 1,
+        pageSize: 10
+      })
+
+      if (response && Array.isArray(response.records)) {
+        // 转换API返回的数据格式为组件需要的格式
+        const enrolls: EnrollRecord[] = response.records.map((item: any) => ({
+          id: item.id,
+          courseName: item.courseName || '未知课程',
+          enrollDate: item.enrollDate || '',
+          status: item.status,
+          statusName: item.statusName || '未知状态',
+          createTime: item.startTime || '',
+          endTime: item.endTime || ''
+        }))
+        setEnrollRecords(enrolls)
+      } else {
+        setEnrollRecords([])
+      }
+    } catch (error) {
+      console.error('获取报名记录失败:', error)
+      Taro.showToast({
+        title: '获取报名记录失败',
+        icon: 'none'
+      })
+      setEnrollRecords([])
+    } finally {
+      setLoadingEnrolls(false)
+    }
+  }
+
+  // 处理预约记录点击
+  const handleBookingClick = (booking: BookingRecord) => {
+    Taro.showModal({
+      title: '预约详情',
+      content: `场地：${booking.venueName}\n日期：${booking.createTime}\n时间：${booking.timeSlot}\n状态：${booking.statusName}`,
+      showCancel: false
+    })
+  }
+
+  // 处理报名记录点击
+  const handleEnrollClick = (enroll: EnrollRecord) => {
+    Taro.showModal({
+      title: '报名详情',
+      content: `课程：${enroll.courseName}\n报名日期：${enroll.createTime}\n状态：${enroll.statusName}`,
+      showCancel: false
+    })
+  }
+
+  // 处理设置点击
+  const handleSettingsClick = () => {
+    Taro.showToast({
+      title: '设置功能开发中',
+      icon: 'none'
+    })
+  }
+
+  // 处理编辑资料点击
+  const handleEditProfile = () => {
+    Taro.navigateTo({ url: '/pages/user-profile/user-profile' })
+
+  }
+
+  useEffect(() => {
+    fetchUserInfo()
+  }, [])
+
+  useEffect(() => {
+    if (userInfo?.id) {
+      fetchBookingRecords()
+      fetchEnrollRecords()
+    }
+  }, [userInfo?.id])
+
+  if (loading) {
+    return (
+      <View className='my-component-loading'>
+        <Loading type='spinner' />
+        <Text>加载中...</Text>
+      </View>
+    )
+  }
+
+  return (
+    <View className='my-component'>
+      {/* 用户基础信息 */}
+      <View className='user-info-section'>
+        <View className='user-info-card'>
+          <View className='user-avatar-section'>
+            <Avatar
+              size='large'
+              src={ userInfo?.avatar ? addBaseUrl(userInfo.avatar) : '' }
+              icon={<User />}
+            />
+            <View className='user-basic-info'>
+              <Text className='user-name'>
+                {userInfo?.realName || userInfo?.nickname || userInfo?.username || '未设置昵称'}
+              </Text>
+              <Text className='user-phone'>
+                <Phone size={14} color='#999' />
+                {userInfo?.phoneNumber || userInfo?.phone || '未绑定手机号'}
+              </Text>
+            </View>
+            <View className='edit-btn' onClick={handleEditProfile}>
+              <Edit size={20} color={themeColor} />
+            </View>
+          </View>
+        </View>
+      </View>
+
+      {/* 我的预约 */}
+      <View className='section'>
+        <View className='section-header'>
+          <Text className='section-title'>我的预约</Text>
+          <View
+            className='section-more'
+            onClick={() => Taro.navigateTo({ url: '/pages/venue-list/index' })}
+          >
+            <Text className='more-text'>查看更多</Text>
+            <ArrowRight size={14} color='#999' />
+          </View>
+        </View>
+
+        <CellGroup>
+          {loadingBookings ? (
+            <View className='loading-container'>
+                       <ConfigProvider theme={{
+                nutuiLoadingIconSize: '20px'
+              }}>
+                <Loading type='spinner' />
+                <Text>加载中...</Text>
+              </ConfigProvider>
+            </View>
+          ) : bookingRecords.length > 0 ? (
+            bookingRecords.slice(0, 3).map((booking) => (
+              <Cell
+                key={booking.id}
+                title={booking.venueName}
+                description={`${booking.createTime} `}
+                extra={
+                  <>
+                    <Tag
+
+                      color={PayStatusColor[booking.status]}
+                    >
+                      {PayStatusDesc[booking.status]}
+                    </Tag>
+                    <ArrowRight />
+                  </>
+                }
+
+                onClick={() => handleBookingClick(booking)}
+              />
+            ))
+          ) : (
+            <EmptyPlaceholder type='booking' />
+          )}
+        </CellGroup>
+      </View>
+
+      {/* 我的报名 */}
+      <View className='section'>
+        <View className='section-header'>
+          <Text className='section-title'>我的报名</Text>
+          <View
+            className='section-more'
+            onClick={() => Taro.navigateTo({ url: '/pages/course-list/course-list' })}
+          >
+            <Text className='more-text'>查看更多</Text>
+            <ArrowRight size={14} color='#999' />
+          </View>
+        </View>
+
+        <CellGroup>
+          {loadingEnrolls ? (
+            <View className='loading-container'>
+              <ConfigProvider theme={{
+                nutuiLoadingIconSize: '20px'
+              }}>
+                <Loading type='spinner' />
+                <Text>加载中...</Text>
+              </ConfigProvider>
+            </View>
+          ) : enrollRecords.length > 0 ? (
+            enrollRecords.slice(0, 3).map((enroll) => (
+              <Cell
+                key={enroll.id}
+                title={enroll.courseName}
+                description={`报名日期：${enroll.createTime}`}
+                extra={
+                  <>
+                    <Tag
+
+                      color={PayStatusColor[enroll.status]}
+                    >
+                      {PayStatusDesc[enroll.status]}
+                    </Tag>
+                    <ArrowRight />
+                  </>
+                }
+
+                onClick={() => handleEnrollClick(enroll)}
+              />
+            ))
+          ) : (
+            <EmptyPlaceholder type='enroll' />
+          )}
+        </CellGroup>
+      </View>
+
+      {/* 其他功能 */}
+      {/* <View className='section'>
+        <View className='section-header'>
+          <Text className='section-title'>其他</Text>
+        </View>
+
+        <CellGroup>
+          <Cell
+            title='设置'
+            icon={<Setting />}
+            isLink
+            onClick={handleSettingsClick}
+          />
+        </CellGroup>
+      </View> */}
+    </View>
+  )
+}
+
+export default MyComponent
