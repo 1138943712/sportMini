@@ -79,7 +79,7 @@ const UserProfile: React.FC = () => {
 
   // 开始编辑名称
   const startEditName = () => {
-    setTempName(userInfo?.username || userInfo?.realName || '')
+    setTempName(userInfo?.nickname || '')
     setIsEditingName(true)
   }
 
@@ -97,17 +97,22 @@ const UserProfile: React.FC = () => {
 
     const newUserInfo = {
       ...userInfo,
-      username: tempName.trim(),
-      realName: tempName.trim()
+      nickname: tempName.trim(),
+
     }
     saveUserInfo(newUserInfo)
     // 确保 id 存在再调用更新接口
     if (userInfo?.id) {
       updateUserInfo({
         ...userInfo,
-        username: tempName.trim(),
-        realName: tempName.trim()
+      nickname: tempName.trim(),
+      }).then(() => {
+        fetchUserInfo()
+      }).catch(() => {
+        showToast('名称更新失败')
       })
+
+
     }
     setIsEditingName(false)
     showToast('名称更新成功')
@@ -215,7 +220,8 @@ const UserProfile: React.FC = () => {
                 </View>
               ) : (
                 <View className='name-display' onClick={startEditName}>
-                  <Text className='name-text'>{userInfo?.username || userInfo?.realName || '未设置'}</Text>
+                  <Text className='name-text'>{userInfo?.nickname || '未设置'}</Text>
+
                   <Edit size='16' color='#999' />
                 </View>
               )

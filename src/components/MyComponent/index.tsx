@@ -206,7 +206,7 @@ const MyComponent = () => {
             />
             <View className='user-basic-info'>
               <Text className='user-name'>
-                {userInfo?.realName || userInfo?.nickname || userInfo?.username || '未设置昵称'}
+                {userInfo?.nickname || '未设置昵称'}
               </Text>
               <Text className='user-phone'>
                 <Phone size={14} color='#999' />

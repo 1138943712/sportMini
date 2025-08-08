@@ -6,12 +6,17 @@ export enum PayType {
   ACCOUNT = 5,
 }
 export enum OrderType {
-  /** 业务类型：1-会员充值，2-家长账户充值，3-团体账户充值，4-课程报名,示例值(1) */
-
+  // 业务类型：1-会员充值，2-家长账户充值，3-团体账户充值，4-课程报名，5-场地预订，6-商品订单，7-租赁订单，8-销售订单，9-积分商品兑换
   MEMBER = 1,
   PARENT = 2,
   GROUP = 3,
   COURSE = 4,
+  SPACE = 5,
+  PRODUCT = 6,
+  RENT = 7,
+  SALE = 8,
+  INTEGRAL = 9,
+
 
 
 }
@@ -43,6 +48,12 @@ export const OrderTypeDesc = {
   [OrderType.PARENT]: '家长账户充值',
   [OrderType.GROUP]: '团体账户充值',
   [OrderType.COURSE]: '课程报名',
+  [OrderType.SPACE]: '场地预订',
+  [OrderType.PRODUCT]: '商品订单',
+  [OrderType.RENT]: '租赁订单',
+  [OrderType.SALE]: '销售订单',
+  [OrderType.INTEGRAL]: '积分商品兑换',
+
 }
 // 支付状态的颜色
 export const PayStatusColor = {
