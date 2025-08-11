@@ -68,6 +68,8 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
 
           // 从支付订单中获取业务详情信息
           const businessInfo = paymentData.info || {}
+          // 如果没有业务ID，尝试从支付订单中获取
+          console.log('businessId:', businessId, 'paymentData:', businessInfo)
 
           // 如果 info 中有完整的业务信息，直接使用
           if (businessInfo.title || businessInfo.description) {
@@ -114,7 +116,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
         // 获取课程报名详情
         response = await getCourseEnrollDetail({ id: parseInt(businessId) })
         if (response ) {
-          const courseData = response
+          const courseData = response.enrollment
           orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
@@ -129,15 +131,17 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
           onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.MEMBER) {
+        console.log('获取会员充值订单详情')
         orderData = {
           id: businessId,
           title: response.orderName,
           description: response.remark,
           image: <ToPay />,
           price: response.amount,
-          status: response.status,
+          status: response.paymentStatus,
           transactionId: '',
         }
+        console.log('会员充值订单详情:', orderData)
         setOrderDetail(orderData)
         onOrderDetailChange?.(orderData)
         // 获取会员卡详情

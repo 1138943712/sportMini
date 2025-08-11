@@ -52,6 +52,7 @@ const Pay: React.FC = () => {
 
 
     if (params.orderType) {
+      console.log('订单类型:', params.orderType)
       setOrderType(params.orderType as OrderType)
     }
   }, [router.params])
@@ -106,8 +107,14 @@ const Pay: React.FC = () => {
     console.log('支付参数:', postData)
     createOrder(postData).then(res => {
       console.log('支付参数:', res)
+      console.log('支付参数:', JSON.parse(res.payParams))
+      const payParams = JSON.parse(res.payParams)
       Taro.requestPayment({
-        ...res.payParams,
+        timeStamp: payParams.timeStamp,
+        nonceStr: payParams.nonceStr,
+        package: payParams.packageVal,
+        paySign: payParams.paySign,
+        signType: payParams.signType,
         success: (res) => {
           console.log('支付成功:', res)
           Taro.showToast({

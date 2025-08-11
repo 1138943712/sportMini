@@ -83,12 +83,13 @@ const CourseDetail: React.FC = () => {
 
         status: 0, // 待支付
       }
-
+      console.log('报名数据:', enrollData)
       const response = await enrollCourse(enrollData)
+      console.log('课程报名结果:', response)
 
         Taro.showToast({ title: '报名成功！', icon: 'success' })
         // 可以跳转到支付页面或订单详情页面
-        Taro.navigateTo({ url: `/pages/pay/pay?orderId=${response.id}&type=course` })
+        Taro.navigateTo({ url: `/pages/pay/pay?orderNo=${response.payOrderNo}&type=course` })
 
     } catch (error) {
       console.error('课程报名失败:', error)
