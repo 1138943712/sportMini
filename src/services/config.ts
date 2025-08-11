@@ -7,7 +7,7 @@ interface RequestConfig {
 // 环境配置
 export const config: RequestConfig = {
   baseURL: process.env.NODE_ENV === 'development'
-    ? 'http://182.254.241.218:8227'
+    ? 'https://test.tizhilian.com'
     : 'https://tizhilian.com',
   timeout: 10000,
   header: {
