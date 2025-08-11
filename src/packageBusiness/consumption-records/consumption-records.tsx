@@ -258,7 +258,7 @@ const ConsumptionRecords: React.FC = () => {
 
   const handleRecordClick = (record: ConsumptionRecord) => {
     Taro.navigateTo({
-      url: `/pages/consumption-detail/consumption-detail?id=${record.id}`
+      url: `/packageBusiness/consumption-detail/consumption-detail?id=${record.id}`
     });
   };
 

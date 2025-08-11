@@ -49,7 +49,7 @@ const CourseDetail: React.FC = () => {
       // 检查用户是否登录
       if (!userInfo) {
         Taro.showToast({ title: '请先登录', icon: 'error' })
-        Taro.navigateTo({ url: '/pages/login/login' })
+        Taro.navigateTo({ url: '/packageUser/login/login' })
         return
       }
 
@@ -88,7 +88,7 @@ const CourseDetail: React.FC = () => {
 
         Taro.showToast({ title: '报名成功！', icon: 'success' })
         // 可以跳转到支付页面或订单详情页面
-        Taro.navigateTo({ url: `/pages/pay/pay?orderNo=${response.payOrderNo}&type=course` })
+        Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${response.payOrderNo}&orderType=course` })
 
     } catch (error) {
       console.error('课程报名失败:', error)

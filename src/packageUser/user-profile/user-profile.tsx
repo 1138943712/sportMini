@@ -136,7 +136,7 @@ const UserProfile: React.FC = () => {
           Taro.removeStorageSync('token')
           Taro.removeStorageSync('userInfo')
           Taro.reLaunch({
-            url: '/pages/login/login'
+            url: '/packageUser/login/login'
           })
         } catch (error) {
           console.error('退出登录失败:', error)

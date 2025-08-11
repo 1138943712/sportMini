@@ -4,7 +4,7 @@ import { Empty } from '@nutui/nutui-react-taro'
 import './index.scss'
 
 interface EmptyPlaceholderProps {
-  type?: 'booking' | 'enroll' | 'venue' | 'schedule' | 'custom'
+  type?: 'booking' | 'enroll' | 'venue' | 'schedule' | 'order' | 'custom'
   description?: string
   image?: string
 }
@@ -27,6 +27,8 @@ const EmptyPlaceholder: React.FC<EmptyPlaceholderProps> = ({
         return '暂无场地数据'
       case 'schedule':
         return '当前日期暂无可预订时段'
+      case 'order':
+        return '暂无订单记录'
       default:
         return '暂无数据'
     }

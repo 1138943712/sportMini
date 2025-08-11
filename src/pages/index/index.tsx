@@ -41,7 +41,7 @@ function Index() {
 
   const handleGoToVenueDetail = () => {
     Taro.navigateTo({
-      url: '/pages/venue-detail/venue-detail?id=1'
+      url: '/packageVenue/venue-detail/venue-detail?id=1'
     })
   }
 

@@ -18,6 +18,27 @@
       box-shadow: 0 6rpx 24rpx rgba(0,0,0,0.08);
     }
   }
+  
+  .pay-status-info {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    justify-content: center;
+    text-align: center;
+    padding: 48rpx 32rpx;
+    
+    .pay-status-message {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #6c757d;
+      position: relative;
+      
+      &::before {
+        content: 'ℹ️';
+        margin-right: 12rpx;
+        font-size: 28rpx;
+      }
+    }
+  }
   .pay-order-card {
     flex-direction: row;
     .pay-order-img {

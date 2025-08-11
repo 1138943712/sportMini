@@ -18,7 +18,7 @@ export const endpoints: Endpoint[] = [
     color: '#29B6F6',
     icon: 'user',
     description: '管理会员信息、预约服务',
-    route: '/pages/member/member'
+    route: '/packageMember/member/member'
   },
   // {
   //   id: 2,

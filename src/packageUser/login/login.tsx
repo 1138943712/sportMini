@@ -199,7 +199,7 @@ const Login = () => {
 
       // 登录成功后跳转到场地列表页面
       if (selectedGym) {
-        Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
+        Taro.reLaunch({ url: `/packageVenue/venue-list/index?gymId=${selectedGym.id}` })
       } else if (endpoint) {
         // 如果没有选择体育馆，跳转到默认端点页面
         Taro.reLaunch({ url: endpoint.route })

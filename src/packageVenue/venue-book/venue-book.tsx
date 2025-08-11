@@ -221,7 +221,7 @@ const VenueBook: React.FC = () => {
         success: (res) => {
           if (res.confirm) {
             Taro.navigateTo({
-              url: '/pages/login/login'
+              url: '/packageUser/login/login'
             })
           }
         }
@@ -272,7 +272,7 @@ const VenueBook: React.FC = () => {
 
       // 跳转到支付页面，使用实际的预订ID
       if (firstBookingId) {
-        Taro.navigateTo({ url: `/pages/pay/pay?orderNo=${firstBookingId}&orderType=venue` })
+        Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${firstBookingId}&orderType=venue` })
       } else {
         console.error('未获取到预订ID')
         Taro.showToast({ title: '预订成功，但无法跳转到支付页面', icon: 'none' })
@@ -323,7 +323,7 @@ const VenueBook: React.FC = () => {
   return (
     <View className='venue-book'>
       <View className='venue-book-notice'>
-        提交订单即代表认可并遵守 <Text className='venue-book-link' onClick={() => Taro.navigateTo({ url: '/pages/sports-rules/sports-rules' })}>《运动须知》</Text>
+        提交订单即代表认可并遵守 <Text className='venue-book-link' onClick={() => Taro.navigateTo({ url: '/packageOther/sports-rules/sports-rules' })}>《运动须知》</Text>
       </View>
       <ScrollView scrollX className='venue-book-date-scroll'>
         <View className='venue-book-date-list'>
@@ -386,7 +386,7 @@ const VenueBook: React.FC = () => {
                       className={cellClass}
                       onClick={() => slot && handleSlotClick(slot)}
                     >
-                      {slot && slot.isAvailable ? slot.price.toFixed(2) : ''}
+                      {slot ? (slot.isAvailable ? slot.price.toFixed(2) : `${slot.price.toFixed(2)}`) : '-'}
                     </View>
                   )
                 })}

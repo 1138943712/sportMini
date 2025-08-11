@@ -24,11 +24,15 @@ import { useAppStore } from '@/store/app'
 import useUserStore from '@/store/user'
 import { getVenueBookingList } from '@/api/venue'
 import { getCourseEnrollList } from '@/api/course'
+import { getMyOrderList } from '@/api/pay'
+
 import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import { PayStatusDesc, PayStatus, PayStatusColor } from '@/enums/common.enum'
 
 import './index.scss'
 import { addBaseUrl } from '@/utils/tools'
+import { OrderType } from '@/enums/common.enum'
+import { formatDate } from '@/utils/date'
 
 
 interface BookingRecord {
@@ -39,6 +43,8 @@ interface BookingRecord {
   status: string
   statusName: string
   createTime: string
+  orderNo: string
+
 }
 
 interface EnrollRecord {
@@ -49,6 +55,18 @@ interface EnrollRecord {
   statusName: string
   createTime: string
   endTime: string
+  orderNo: string
+
+}
+
+interface OrderRecord {
+  id: number
+  orderName: string
+  orderNo: string
+  businessType: number
+  paymentStatus: number
+  paymentTime: string
+  createTime: string
 }
 
 const MyComponent = () => {
@@ -58,8 +76,10 @@ const MyComponent = () => {
 
   const [bookingRecords, setBookingRecords] = useState<BookingRecord[]>([])
   const [enrollRecords, setEnrollRecords] = useState<EnrollRecord[]>([])
+  const [orderRecords, setOrderRecords] = useState<OrderRecord[]>([])
   const [loadingBookings, setLoadingBookings] = useState(false)
   const [loadingEnrolls, setLoadingEnrolls] = useState(false)
+  const [loadingOrders, setLoadingOrders] = useState(false)
 
   // 获取用户预约记录
   const fetchBookingRecords = async () => {
@@ -67,23 +87,22 @@ const MyComponent = () => {
 
     setLoadingBookings(true)
     try {
-      const response = await getVenueBookingList({
+      const response = await getMyOrderList({
         pageNum: 1,
         pageSize: 10,
-        keyword: '',
-        userId: userInfo.id
+        businessType: OrderType.SPACE,
       })
 
       if (response?.records) {
         // 转换API返回的数据格式为组件需要的格式
         const bookings: BookingRecord[] = response?.records.map((item: any) => ({
-          id: item.id,
-          venueName: item.venueName || '未知场地',
-          bookingDate: item.bookingDate || '',
-          timeSlot: item.timeSlot || '',
-          status: item.status ,
-          statusName: item.statusName || '未知状态',
-          createTime: item.createTime || ''
+          id: item.businessId,
+          venueName: item.orderName || '未知场地',
+          bookingDate: item.paymentTime || '',
+          status: item.paymentStatus ,
+          createTime: formatDate(item.paymentTime),
+          orderNo: item.orderNo,
+
         }))
         setBookingRecords(bookings)
       } else {
@@ -107,23 +126,21 @@ const MyComponent = () => {
 
     setLoadingEnrolls(true)
     try {
-      const response = await getCourseEnrollList({
-        userId: userInfo.id,
-        userType: 1, // 1-会员，2-子女
+     const response = await getMyOrderList({
         pageNum: 1,
-        pageSize: 10
+        pageSize: 10,
+        businessType: OrderType.COURSE,
       })
 
       if (response && Array.isArray(response.records)) {
         // 转换API返回的数据格式为组件需要的格式
         const enrolls: EnrollRecord[] = response.records.map((item: any) => ({
-          id: item.id,
-          courseName: item.courseName || '未知课程',
-          enrollDate: item.enrollDate || '',
-          status: item.status,
-          statusName: item.statusName || '未知状态',
-          createTime: item.startTime || '',
-          endTime: item.endTime || ''
+          id: item.businessId,
+          courseName: item.orderName || '未知课程',
+          status: item.paymentStatus,
+          createTime: formatDate(item.paymentTime),
+          orderNo: item.orderNo,
+
         }))
         setEnrollRecords(enrolls)
       } else {
@@ -143,20 +160,48 @@ const MyComponent = () => {
 
   // 处理预约记录点击
   const handleBookingClick = (booking: BookingRecord) => {
-    Taro.showModal({
-      title: '预约详情',
-      content: `场地：${booking.venueName}\n日期：${booking.createTime}\n时间：${booking.timeSlot}\n状态：${booking.statusName}`,
-      showCancel: false
-    })
+      Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${booking.orderNo}&orderType=venue` })
+
   }
 
   // 处理报名记录点击
   const handleEnrollClick = (enroll: EnrollRecord) => {
-    Taro.showModal({
-      title: '报名详情',
-      content: `课程：${enroll.courseName}\n报名日期：${enroll.createTime}\n状态：${enroll.statusName}`,
-      showCancel: false
-    })
+    Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${enroll.orderNo}&orderType=course` })
+
+  }
+
+  // 获取所有订单记录
+  const fetchAllOrders = async () => {
+    if (!userInfo?.id) return
+
+    setLoadingOrders(true)
+    try {
+      const response = await getMyOrderList({
+        pageNum: 1,
+        pageSize: 10
+      })
+
+      if (response && Array.isArray(response.records)) {
+        setOrderRecords(response.records)
+      } else {
+        setOrderRecords([])
+      }
+    } catch (error) {
+      console.error('获取订单记录失败:', error)
+      Taro.showToast({
+        title: '获取订单记录失败',
+        icon: 'none'
+      })
+      setOrderRecords([])
+    } finally {
+      setLoadingOrders(false)
+    }
+  }
+
+  // 处理订单记录点击
+  const handleOrderClick = (order: OrderRecord) => {
+    const orderType = order.businessType === OrderType.SPACE ? 'venue' : 'course'
+    Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${order.orderNo}&orderType=${orderType}` })
   }
 
   // 处理设置点击
@@ -169,7 +214,7 @@ const MyComponent = () => {
 
   // 处理编辑资料点击
   const handleEditProfile = () => {
-    Taro.navigateTo({ url: '/pages/user-profile/user-profile' })
+    Taro.navigateTo({ url: '/packageUser/user-profile/user-profile' })
 
   }
 
@@ -181,6 +226,7 @@ const MyComponent = () => {
     if (userInfo?.id) {
       fetchBookingRecords()
       fetchEnrollRecords()
+      fetchAllOrders()
     }
   }, [userInfo?.id])
 
@@ -226,7 +272,7 @@ const MyComponent = () => {
           <Text className='section-title'>我的预约</Text>
           <View
             className='section-more'
-            onClick={() => Taro.navigateTo({ url: '/pages/venue-list/index' })}
+            onClick={() => Taro.navigateTo({ url: '/packageBusiness/order-list/order-list?activeTab=1' })}
           >
             <Text className='more-text'>查看更多</Text>
             <ArrowRight size={14} color='#999' />
@@ -276,7 +322,7 @@ const MyComponent = () => {
           <Text className='section-title'>我的报名</Text>
           <View
             className='section-more'
-            onClick={() => Taro.navigateTo({ url: '/pages/course-list/course-list' })}
+            onClick={() => Taro.navigateTo({ url: '/packageBusiness/order-list/order-list?activeTab=2' })}
           >
             <Text className='more-text'>查看更多</Text>
             <ArrowRight size={14} color='#999' />
@@ -316,6 +362,54 @@ const MyComponent = () => {
             ))
           ) : (
             <EmptyPlaceholder type='enroll' />
+          )}
+        </CellGroup>
+      </View>
+
+      {/* 我的订单 */}
+      <View className='section'>
+        <View className='section-header'>
+          <Text className='section-title'>我的订单</Text>
+          <View
+            className='section-more'
+            onClick={() => Taro.navigateTo({ url: '/packageBusiness/order-list/order-list' })}
+          >
+            <Text className='more-text'>查看更多</Text>
+            <ArrowRight size={14} color='#999' />
+          </View>
+        </View>
+
+        <CellGroup>
+          {loadingOrders ? (
+            <View className='loading-container'>
+              <ConfigProvider theme={{
+                nutuiLoadingIconSize: '20px'
+              }}>
+                <Loading type='spinner' />
+                <Text>加载中...</Text>
+              </ConfigProvider>
+            </View>
+          ) : orderRecords.length > 0 ? (
+            orderRecords.slice(0, 3).map((order) => (
+              <Cell
+                key={order.id}
+                title={order.orderName}
+                description={`订单号：${order.orderNo} | ${formatDate(order.createTime)}`}
+                extra={
+                  <>
+                    <Tag
+                      color={PayStatusColor[order.paymentStatus]}
+                    >
+                      {PayStatusDesc[order.paymentStatus]}
+                    </Tag>
+                    <ArrowRight />
+                  </>
+                }
+                onClick={() => handleOrderClick(order)}
+              />
+            ))
+          ) : (
+            <EmptyPlaceholder type='order' />
           )}
         </CellGroup>
       </View>
