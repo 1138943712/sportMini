@@ -13,7 +13,7 @@ export const memberInfo = async (data: {
 // 会员充值
 export const memberRecharge = async (data: Member.Recharge) => {
   return request({
-    url: '/api/member/card/recharge',
+    url: '/api/member/card/recharge/pay',
     method: 'POST',
     data
   })

@@ -24,6 +24,9 @@ declare namespace Member {
     paymentType: Common.PayType; // 支付方式：1-现金，2-微信，3-支付宝，4-银行卡
     operatorId: number; // 操作员ID
     operatorName: string; // 操作员名称
+    openid: string; // 微信openid
+    clientType: number; // 客户端类型：1-Web端，2-小程序端，3-APP端，4-H5端,示例值(2)
+
   }
     // 会员开卡
   interface OpenCard {

@@ -263,7 +263,7 @@ const VenueBook: React.FC = () => {
       console.log('预订成功', results);
 
       // 获取第一个预订的ID作为主订单ID
-      const firstBookingId = results[0]?.data?.id || results[0]?.id
+      const firstBookingId = results[0]?.data?.payOrderNo || results[0]?.payOrderNo
 
       Taro.showToast({ title: '预订成功', icon: 'success' })
 
@@ -272,7 +272,7 @@ const VenueBook: React.FC = () => {
 
       // 跳转到支付页面，使用实际的预订ID
       if (firstBookingId) {
-        Taro.navigateTo({ url: `/pages/pay/pay?orderId=${firstBookingId}&orderType=venue` })
+        Taro.navigateTo({ url: `/pages/pay/pay?orderNo=${firstBookingId}&orderType=venue` })
       } else {
         console.error('未获取到预订ID')
         Taro.showToast({ title: '预订成功，但无法跳转到支付页面', icon: 'none' })

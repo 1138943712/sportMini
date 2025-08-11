@@ -5,7 +5,8 @@ import Taro from '@tarojs/taro'
 import './member-recharge.scss'
 import { memberInfo, memberRecharge, memberOpenCard } from '@/api/member'
 import useUserStore from '@/store/user'
-import { PayType } from '@/enums/common.enum'
+import { ClientType, OrderType, PayType } from '@/enums/common.enum'
+import { table } from 'console'
 
 
 const rechargeAmounts = [
@@ -164,26 +165,26 @@ const MemberRecharge: React.FC = () => {
     setLoading(true)
     try {
       // 调用充值API
-      await memberRecharge({
+     const res = await memberRecharge({
         cardId: memberCard.id,
         amount: amount,
         paymentType: PayType.WECHAT,
         operatorId: userInfo.id,
-        operatorName: userInfo.username || userInfo.realName || '用户'
+        operatorName: userInfo.username || userInfo.realName || '用户',
+        openid: Taro.getStorageSync('openid'),
+        clientType: ClientType.MINIAPP,
       })
 
-      Taro.showToast({
-        title: '充值成功',
-        icon: 'success'
-      })
+     // 跳转到支付页面
+     Taro.navigateTo({
+      url: '/pages/pay/pay?orderNo=' + res.orderNo + '&orderType=' + OrderType.MEMBER_RECHARGE
+     })
 
       // 重新获取会员卡信息
       await fetchMemberInfo()
 
       // 返回上一页或跳转到会员页面
-      setTimeout(() => {
-        Taro.navigateBack()
-      }, 1500)
+
     } catch (error) {
       console.error('充值失败:', error)
       Taro.showToast({

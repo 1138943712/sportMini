@@ -4,17 +4,21 @@ import Taro from '@tarojs/taro'
 import './index.scss'
 import { getVenueBookingDetail } from '@/api/venue'
 import { getCourseEnrollDetail } from '@/api/course'
+import {getOrderDetail} from '@/api/pay'
+import { ToPay } from '@nutui/icons-react-taro'
+
 
 // 订单类型枚举
 export enum OrderType {
   COURSE = 'course',
-  VENUE = 'venue'
+  VENUE = 'venue',
+  MEMBER = 'member'
 }
 
 // 支付信息接口
 export interface PaymentInfoProps {
   orderType: OrderType
-  orderId: string
+  orderNo?: string // 支付订单号
   onOrderDetailChange?: (orderDetail: OrderDetail | null) => void
   onLoadingChange?: (loading: boolean) => void
   onErrorChange?: (error: string | null) => void
@@ -35,7 +39,7 @@ export interface OrderDetail {
 
 const PaymentInfo: React.FC<PaymentInfoProps> = ({
   orderType,
-  orderId,
+  orderNo,
   onOrderDetailChange,
   onLoadingChange,
   onErrorChange
@@ -52,43 +56,93 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
       onErrorChange?.(null)
 
       let response: any
+      let orderData: any
+      let businessId = '' // 默认使用 orderId
 
+      // 如果有支付订单号，优先使用支付订单详情API获取 businessId
+      if (orderNo) {
+        response = await getOrderDetail({ orderNo })
+        if (response) {
+          const paymentData = response
+          businessId = paymentData.businessId
+
+          // 从支付订单中获取业务详情信息
+          const businessInfo = paymentData.info || {}
+
+          // 如果 info 中有完整的业务信息，直接使用
+          if (businessInfo.title || businessInfo.description) {
+            orderData = {
+              id: paymentData.id || paymentData.businessId,
+              title: businessInfo.title || paymentData.orderTitle || '订单详情',
+              description: businessInfo.description || paymentData.orderDesc || '',
+              image: businessInfo.image || require('@/assets/images/sports.svg'),
+              price: paymentData.payAmount || paymentData.totalAmount || 0,
+              originalPrice: paymentData.originalAmount,
+              status: paymentData.payStatus || paymentData.status,
+              transactionId: paymentData.transactionId || paymentData.payOrderNo,
+              businessId: paymentData.businessId,
+              ...businessInfo,
+              ...paymentData
+            }
+            setOrderDetail(orderData)
+            onOrderDetailChange?.(orderData)
+            return
+          }
+        }
+      }
+
+      // 使用 businessId 获取具体业务详情
       if (orderType === OrderType.VENUE) {
         // 获取场地预约详情
-        response = await getVenueBookingDetail({ id: parseInt(orderId) })
+        response = await getVenueBookingDetail({ id: parseInt(businessId) })
         if (response ) {
           const venueData = response
-          const orderData = {
+          orderData = {
             id: venueData.id,
             title: `${venueData.venueName || '场地预约'}`,
             description: `预约时间：${venueData.reservationDate} ${venueData.startTime}-${venueData.endTime}`,
             image: venueData.venueImage || require('@/assets/images/sports.svg'),
             price: venueData.price || 0,
-            status: venueData.status,
-            transactionId: venueData.transactionId
+            status: response.status,
+            transactionId: '',
+            ...venueData
           }
           setOrderDetail(orderData)
           onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.COURSE) {
         // 获取课程报名详情
-        response = await getCourseEnrollDetail({ id: parseInt(orderId) })
+        response = await getCourseEnrollDetail({ id: parseInt(businessId) })
         if (response ) {
-          const courseData = response.enrollment  
-          const orderData = {
+          const courseData = response
+          orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
             description: `报名时间：${courseData.createTime || ''}`,
             image: courseData.courseImage || require('@/assets/images/sports-course.svg'),
             price: courseData.payAmount || 0,
-            status: courseData.status,
-            transactionId: courseData.transactionId,
-
+            status: response.status,
+            transactionId: '',
+            ...courseData
           }
           setOrderDetail(orderData)
           onOrderDetailChange?.(orderData)
         }
+      } else if (orderType === OrderType.MEMBER) {
+        orderData = {
+          id: businessId,
+          title: response.orderName,
+          description: response.remark,
+          image: <ToPay />,
+          price: response.amount,
+          status: response.status,
+          transactionId: '',
+        }
+        setOrderDetail(orderData)
+        onOrderDetailChange?.(orderData)
+        // 获取会员卡详情
       }
+
     } catch (err) {
       console.error('获取订单详情失败:', err)
       const errorMsg = '获取订单详情失败，请重试'
@@ -106,10 +160,10 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
 
   // 组件挂载时获取数据
   useEffect(() => {
-    if (orderId) {
+    if ( orderNo) {
       fetchOrderDetail()
     }
-  }, [orderId, orderType])
+  }, [ orderNo, orderType])
 
   // 获取订单类型显示文本
   const getOrderTypeText = (type: OrderType) => {

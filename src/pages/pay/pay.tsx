@@ -32,18 +32,25 @@ const Pay: React.FC = () => {
   const [agree, setAgree] = useState(false)
   const [useInsurance, setUseInsurance] = useState(true)
   const [showDetail, setShowDetail] = useState(false)
-  const [orderId, setOrderId] = useState<string>('')
   const [orderType, setOrderType] = useState<OrderType>(OrderType.COURSE)
+  const [orderNo, setOrderNo] = useState<string>('')
+
   const [orderDetail, setOrderDetail] = useState({})
+
 
   const total = (orderDetail as any).price + (useInsurance ? insuranceFee : 0)
 
-  // 从路由参数获取订单信息 
+  // 从路由参数获取订单信息
   useEffect(() => {
     const params = router.params
-    if (params.orderId) {
-      setOrderId(params.orderId as string)
+    const orderNo = params.orderNo as string
+    if (orderNo) {
+      setOrderNo(orderNo)
+
     }
+
+
+
     if (params.orderType) {
       setOrderType(params.orderType as OrderType)
     }
@@ -63,7 +70,7 @@ const Pay: React.FC = () => {
       })
       return
     }
-    
+
     if (!userInfo?.id) {
       Taro.showToast({
         title: '用户信息获取失败，请重试',
@@ -71,9 +78,9 @@ const Pay: React.FC = () => {
       })
       return
     }
-    
+
     console.log('支付信息接口，订单详情', orderDetail)
-    
+
     // 根据订单类型设置业务类型
     const getBusinessType = (orderType: OrderType) => {
       switch (orderType) {
@@ -85,29 +92,47 @@ const Pay: React.FC = () => {
           return 4
       }
     }
-    
+
     const postData = {
-      businessOrderNo: (orderDetail as any)?.transactionId,
-      businessType: getBusinessType(orderType),
-      businessId: (orderDetail as any)?.id,
+
       paymentType: PayType.WECHAT,
-      amount: (orderDetail as any)?.price,
-      userId: userInfo.id,
-      tradeType: 'JSAPI',
-      clientType: 'miniapp',
-      openid: Taro.getStorageSync('openid')
+      clientType: 2,
+      openid: Taro.getStorageSync('openid'),
+      businessType: getBusinessType(orderType),
+      payOrderNo: orderNo,
 
     }
-    
+
     console.log('支付参数:', postData)
-    createOrder(postData)
+    createOrder(postData).then(res => {
+      console.log('支付参数:', res)
+      Taro.requestPayment({
+        ...res.payParams,
+        success: (res) => {
+          console.log('支付成功:', res)
+          Taro.showToast({
+            title: '支付成功',
+            icon: 'success'
+          })
+        },
+        fail: (res) => {
+          console.log('支付失败:', res)
+          Taro.showToast({
+            title: '支付失败',
+            icon: 'none'
+          })
+        }
+      })
+    })
+
     // TODO: 调用支付接口
   }
 
   return (
     <View className='pay-page'>
       {/* 课程/商品信息 */}
-      <PaymentInfo orderId={orderId} orderType={orderType} onOrderDetailChange={setOrderDetail as (orderDetail: any) => void} />
+      <PaymentInfo  orderNo={orderNo} orderType={orderType} onOrderDetailChange={setOrderDetail as (orderDetail: any) => void} />
+
 
 
 
@@ -172,7 +197,7 @@ const Pay: React.FC = () => {
         <View className='pay-detail-popup'>
           <View className='pay-detail-title'>支付明细</View>
           <View className='pay-detail-row'>
-            <Text>课程/商品</Text>  
+            <Text>课程/商品</Text>
             <Text>{(orderDetail as any).title}</Text>
           </View>
           <View className='pay-detail-row'>

@@ -7,9 +7,9 @@ export enum PayType {
 }
 export enum OrderType {
   // 业务类型：1-会员充值，2-家长账户充值，3-团体账户充值，4-课程报名，5-场地预订，6-商品订单，7-租赁订单，8-销售订单，9-积分商品兑换
-  MEMBER = 1,
-  PARENT = 2,
-  GROUP = 3,
+  MEMBER_RECHARGE = 1,
+  PARENT_RECHARGE = 2,
+  GROUP_RECHARGE = 3,
   COURSE = 4,
   SPACE = 5,
   PRODUCT = 6,
@@ -44,9 +44,9 @@ export const PayTypeDesc = {
 }
 // 订单类型的文字描述
 export const OrderTypeDesc = {
-  [OrderType.MEMBER]: '会员充值',
-  [OrderType.PARENT]: '家长账户充值',
-  [OrderType.GROUP]: '团体账户充值',
+  [OrderType.MEMBER_RECHARGE]: '会员充值',
+  [OrderType.PARENT_RECHARGE]: '家长账户充值',
+  [OrderType.GROUP_RECHARGE]: '团体账户充值',
   [OrderType.COURSE]: '课程报名',
   [OrderType.SPACE]: '场地预订',
   [OrderType.PRODUCT]: '商品订单',
@@ -62,6 +62,29 @@ export const PayStatusColor = {
   [PayStatus.CANCEL]: '#ff4d4f',
   [PayStatus.DONE]: '#faad14',
 }
+// 客户端类型
+export enum ClientType {
+  WEB = 1,
+  MINIAPP = 2,
+  APP = 3,
+  H5 = 4,
+}
+// 客户端类型的文字描述
+export const ClientTypeDesc = {
+  [ClientType.WEB]: 'Web端',
+  [ClientType.MINIAPP]: '小程序端',
+  [ClientType.APP]: 'APP端',
+  [ClientType.H5]: 'H5端',
+}
+// 客户端类型的颜色
+export const ClientTypeColor = {
+  [ClientType.WEB]: '#1890ff',
+  [ClientType.MINIAPP]: '#52c41a',
+  [ClientType.APP]: '#ff4d4f',
+  [ClientType.H5]: '#faad14',
+}
+
+
 
 
 
