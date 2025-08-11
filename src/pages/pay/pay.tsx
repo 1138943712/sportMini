@@ -106,8 +106,11 @@ const Pay: React.FC = () => {
     console.log('支付参数:', postData)
     createOrder(postData).then(res => {
       console.log('支付参数:', res)
+      const payParams = JSON.parse(res.payParams) as any
+      payParams.package = payParams.packageVal
+
       Taro.requestPayment({
-        ...res.payParams,
+        ...payParams,
         success: (res) => {
           console.log('支付成功:', res)
           Taro.showToast({

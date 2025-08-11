@@ -114,7 +114,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
         // 获取课程报名详情
         response = await getCourseEnrollDetail({ id: parseInt(businessId) })
         if (response ) {
-          const courseData = response
+          const courseData = response.enrollment
           orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
@@ -135,7 +135,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
           description: response.remark,
           image: <ToPay />,
           price: response.amount,
-          status: response.status,
+          status: response.paymentStatus,
           transactionId: '',
         }
         setOrderDetail(orderData)
