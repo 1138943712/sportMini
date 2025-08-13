@@ -177,7 +177,7 @@ const MemberRecharge: React.FC = () => {
 
      // 跳转到支付页面
      Taro.navigateTo({
-      url: '/pages/pay/pay?orderNo=' + res.payOrderNo + '&orderType=member'
+      url: '/packageBusiness/pay/pay?orderNo=' + res.payOrderNo + '&orderType=member'
      })
 
       // 重新获取会员卡信息

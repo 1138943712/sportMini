@@ -257,6 +257,29 @@
             transform: translateY(-1px);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
           }
+          
+          // 已取消状态的特殊样式
+          &.status-cancelled {
+            color: #ffffff;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border: 1px solid #dc2626;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+            
+            &::before {
+              content: '✕';
+              color: #ffffff;
+              font-size: 12px;
+              font-weight: bold;
+              animation: none;
+            }
+            
+            &:hover {
+              background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+              box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+              transform: translateY(-2px);
+            }
+          }
         }
       }
 
@@ -513,6 +536,28 @@
             &:hover {
               background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
               box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+            
+            // 深色模式下已取消状态的特殊样式
+            &.status-cancelled {
+              color: #ffffff;
+              background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+              border: 1px solid #b91c1c;
+              box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+              
+              &::before {
+                content: '✕';
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: bold;
+                animation: none;
+              }
+              
+              &:hover {
+                background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+                transform: translateY(-2px);
+              }
             }
           }
         }

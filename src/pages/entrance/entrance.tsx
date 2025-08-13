@@ -39,7 +39,7 @@ const Entrance = () => {
     }
 
     Taro.vibrateShort({ type: 'light' });
-    Taro.reLaunch({ url: '/pages/login/login' })
+    Taro.reLaunch({ url: '/packageUser/login/login' })
     Taro.showToast({
       title: `已选择：${selected.name}`,
       icon: 'success',

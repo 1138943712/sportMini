@@ -25,12 +25,12 @@ const MemberPage = () => {
     {
       label: '场地预约',
       icon: <Location size={24} color={themeColor} />,
-      url: '/pages/venue-list/index'
+      url: '/packageVenue/venue-list/index'
     },
     {
       label: '课程预约',
       icon: <Service size={24} color={themeColor} />,
-      url: '/pages/course-list/course-list'
+      url: '/packageCourse/course-list/course-list'
     },
     // {
     //   label: '积分商城',
@@ -40,7 +40,7 @@ const MemberPage = () => {
     {
       label: '会员充值',
       icon: <User size={24} color={themeColor} />,
-      url: '/pages/member-recharge/member-recharge'
+      url: '/packageMember/member-recharge/member-recharge'
 
     }
   ]
@@ -50,7 +50,7 @@ const MemberPage = () => {
 
   const handleCourseMore = () => {
     Taro.navigateTo({
-      url: '/pages/course-list/course-list'
+      url: '/packageCourse/course-list/course-list'
     })
   }
   const getAnnouncementsList = async () => {
@@ -141,7 +141,8 @@ const MemberPage = () => {
               <View className='box-content'>
                 {courses.length > 0 ? (
                   courses.slice(0, 3).map((course, index) => (
-                    <View key={index} className='course-item'>
+                    <View key={index} className='course-item' onClick={() => Taro.navigateTo({ url: `/packageCourse/course-detail/course-detail?id=${course.id}` })}>
+
                       <View className='course-image'>
                           <Image src={require('@/assets/images/sports-course.svg')} mode='aspectFill' />
 

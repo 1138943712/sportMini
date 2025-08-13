@@ -52,7 +52,6 @@ const Pay: React.FC = () => {
 
 
     if (params.orderType) {
-      console.log('订单类型:', params.orderType)
       setOrderType(params.orderType as OrderType)
     }
   }, [router.params])
@@ -107,14 +106,11 @@ const Pay: React.FC = () => {
     console.log('支付参数:', postData)
     createOrder(postData).then(res => {
       console.log('支付参数:', res)
-      console.log('支付参数:', JSON.parse(res.payParams))
-      const payParams = JSON.parse(res.payParams)
+      const payParams = JSON.parse(res.payParams) as any
+      payParams.package = payParams.packageVal
+
       Taro.requestPayment({
-        timeStamp: payParams.timeStamp,
-        nonceStr: payParams.nonceStr,
-        package: payParams.packageVal,
-        paySign: payParams.paySign,
-        signType: payParams.signType,
+        ...payParams,
         success: (res) => {
           console.log('支付成功:', res)
           Taro.showToast({
@@ -144,60 +140,77 @@ const Pay: React.FC = () => {
 
 
 
-      {/* 会员卡信息 */}
-      <View className='pay-card pay-member-card'>
-        <View className='pay-member-info'>
-          <Text className='pay-member-title'>{mockMemberCard.name}</Text>
-          <Text className='pay-member-desc'>{mockMemberCard.desc}</Text>
-        </View>
-        <View className={`pay-member-status${mockMemberCard.usable ? '' : ' disabled'}`}>{mockMemberCard.usable ? '可用' : '不可用'}</View>
-      </View>
-
-      {/* 支付方式 */}
-      <View className='pay-card pay-method-card'>
-        <View className='pay-section-title'>支付方式</View>
-        <View className='pay-method-list'>
-          {payMethods.map(item => (
-            <View
-              className={`pay-method-item${payType === item.key ? ' active' : ''}`}
-              key={item.key}
-              onClick={() => setPayType(item.key)}
-            >
-              {typeof item.icon === 'string' && !item.icon.includes('/') ? (
-                <Text className='pay-method-icon'>{item.icon}</Text>
-              ) : (
-                <Image className='pay-method-icon' src={item.icon} />
-              )}
-              <Text className='pay-method-name'>{item.name}</Text>
-              <View className={`pay-method-radio${payType === item.key ? ' checked' : ''}`}></View>
+      {/* 只有待支付状态才显示支付相关内容 */}
+      {(orderDetail as any).status === 0 && (
+        <>
+          {/* 会员卡信息 */}
+          <View className='pay-card pay-member-card'>
+            <View className='pay-member-info'>
+              <Text className='pay-member-title'>{mockMemberCard.name}</Text>
+              <Text className='pay-member-desc'>{mockMemberCard.desc}</Text>
             </View>
-          ))}
-        </View>
-      </View>
+            <View className={`pay-member-status${mockMemberCard.usable ? '' : ' disabled'}`}>{mockMemberCard.usable ? '可用' : '不可用'}</View>
+          </View>
 
-      {/* 支付协议 */}
-      <View className='pay-agreement-row'>
-        <Checkbox checked={agree} onChange={setAgree} shape='round' />
-        <Text className='pay-agreement-text'>我已阅读并同意</Text>
-        <Text className='pay-link'>《支付协议》</Text>
-        <Text className='pay-link'>《保险说明》</Text>
-      </View>
+          {/* 支付方式 */}
+          <View className='pay-card pay-method-card'>
+            <View className='pay-section-title'>支付方式</View>
+            <View className='pay-method-list'>
+              {payMethods.map(item => (
+                <View
+                  className={`pay-method-item${payType === item.key ? ' active' : ''}`}
+                  key={item.key}
+                  onClick={() => setPayType(item.key)}
+                >
+                  {typeof item.icon === 'string' && !item.icon.includes('/') ? (
+                    <Text className='pay-method-icon'>{item.icon}</Text>
+                  ) : (
+                    <Image className='pay-method-icon' src={item.icon} />
+                  )}
+                  <Text className='pay-method-name'>{item.name}</Text>
+                  <View className={`pay-method-radio${payType === item.key ? ' checked' : ''}`}></View>
+                </View>
+              ))}
+            </View>
+          </View>
 
-      {/* 底部支付栏 */}
-      <View className='pay-bottom-bar'>
-        <View className='pay-bottom-left' onClick={() => setShowDetail(true)}>
-          <Text className='pay-detail-link'>支付明细 &gt;</Text>
+          {/* 支付协议 */}
+          <View className='pay-agreement-row'>
+            <Checkbox checked={agree} onChange={setAgree} shape='round' />
+            <Text className='pay-agreement-text'>我已阅读并同意</Text>
+            <Text className='pay-link'>《支付协议》</Text>
+            <Text className='pay-link'>《保险说明》</Text>
+          </View>
+
+          {/* 底部支付栏 */}
+          <View className='pay-bottom-bar'>
+            <View className='pay-bottom-left' onClick={() => setShowDetail(true)}>
+              <Text className='pay-detail-link'>支付明细 &gt;</Text>
+            </View>
+            <View className='pay-bottom-center'>
+              <View className='pay-amount'>应付金额 <Text className='pay-amount-value'>￥{total}</Text></View>
+            </View>
+            <Button
+              className='pay-btn'
+              type='primary'
+              block
+              onClick={handlePay}
+            >立即支付</Button>
+          </View>
+        </>
+      )}
+
+      {/* 非待支付状态的提示信息 */}
+      {(orderDetail as any).status !== 0 && (
+        <View className='pay-card pay-status-info'>
+          <Text className='pay-status-message'>
+            {(orderDetail as any).status === 1 && '订单已支付完成'}
+            {(orderDetail as any).status === 2 && '订单已取消'}
+            {(orderDetail as any).status === 3 && '订单已完成'}
+            {(orderDetail as any).status > 3 && '订单状态异常'}
+          </Text>
         </View>
-        <View className='pay-bottom-center'>
-          <View className='pay-amount'>应付金额 <Text className='pay-amount-value'>￥{total}</Text></View>
-        </View>
-        <Button
-          className='pay-btn'
-          type='primary'
-          block
-          onClick={handlePay}
-        >立即支付</Button>
-      </View>
+      )}
 
       {/* 支付明细弹窗 */}
       <Popup visible={showDetail} position='bottom' round onClose={() => setShowDetail(false)}>

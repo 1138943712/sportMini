@@ -1,0 +1,500 @@
+.order-list-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  padding-bottom: 160rpx;
+
+  .page-header {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    padding: 48rpx 40rpx 40rpx;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .page-title {
+      font-size: 44rpx;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  .tabs-container {
+    background: #ffffff;
+    margin: 0 24rpx 24rpx;
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+
+    :global {
+      .nut-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+
+        .nut-tabs__titles {
+          background: transparent;
+          padding: 0;
+          display: flex;
+          min-width: max-content;
+
+          .nut-tabs__titles-item {
+            padding: 32rpx 32rpx;
+            font-size: 32rpx;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            flex-shrink: 0;
+            min-width: 160rpx;
+            text-align: center;
+
+            &.nut-tabs__titles-item--active {
+              color: #3b82f6;
+              background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+
+              &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 60rpx;
+                height: 6rpx;
+                background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+                border-radius: 3rpx;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .order-list-container {
+    margin: 0 24rpx;
+
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120rpx 40rpx;
+      gap: 32rpx;
+      color: #64748b;
+      font-size: 30rpx;
+      font-weight: 500;
+
+      .nut-loading {
+        color: #3b82f6;
+      }
+    }
+
+    .error-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120rpx 40rpx;
+      gap: 32rpx;
+      color: #64748b;
+
+      .error-text {
+        font-size: 30rpx;
+        color: #ef4444;
+        margin-bottom: 32rpx;
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .retry-button {
+        padding: 16rpx 32rpx;
+        background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        border-radius: 24rpx;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8rpx 32rpx rgba(59, 130, 246, 0.3);
+
+        &:hover {
+          background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+          transform: translateY(-2rpx);
+          box-shadow: 0 12rpx 40rpx rgba(59, 130, 246, 0.4);
+        }
+
+        &:active {
+          background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+          transform: translateY(0);
+          box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+        }
+
+        .retry-text {
+          color: #ffffff;
+          font-size: 28rpx;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .load-more-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16rpx;
+      padding: 40rpx;
+      margin-top: 24rpx;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 24rpx;
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:active {
+        background: rgba(248, 250, 252, 0.9);
+        transform: scale(0.98);
+      }
+
+      .load-more-text {
+        font-size: 28rpx;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .nut-loading {
+        color: #3b82f6;
+      }
+    }
+
+    .no-more-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40rpx;
+      margin-top: 24rpx;
+
+      .no-more-text {
+        font-size: 28rpx;
+        color: #94a3b8;
+        font-weight: 500;
+      }
+    }
+
+    // NutUI组件样式覆盖
+    :global {
+      .nut-cell-group {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24rpx;
+        overflow: hidden;
+        box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(20rpx);
+        border: 2rpx solid rgba(255, 255, 255, 0.2);
+
+        .nut-cell {
+          padding: 36rpx 40rpx;
+          border-bottom: 2rpx solid rgba(226, 232, 240, 0.6);
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          min-height: 120rpx;
+          overflow: visible !important;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &:hover {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.8) 100%);
+          }
+
+          &:active {
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.9) 0%, rgba(226, 232, 240, 0.9) 100%);
+            transform: scale(0.98);
+          }
+
+          .nut-cell__content {
+            flex: 1 !important;
+            min-width: 0 !important;
+            max-width: calc(100% - 200rpx) !important;
+            margin-right: 24rpx !important;
+            overflow: hidden !important;
+          }
+
+          .nut-cell__title {
+            font-size: 32rpx;
+            font-weight: 600;
+            color: #1e293b;
+            letter-spacing: -0.025em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            .order-title-container {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+
+              .order-name {
+                flex: 1;
+                font-size: 32rpx;
+                font-weight: 600;
+                color: #1e293b;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+
+              .order-type-badge {
+                font-size: 20rpx;
+                padding: 4rpx 12rpx;
+                background: #f1f5f9;
+                color: #64748b;
+                border-radius: 20rpx;
+                margin-left: 16rpx;
+                white-space: nowrap;
+              }
+            }
+          }
+
+          .nut-cell__desc {
+            font-size: 28rpx;
+            color: #64748b;
+            margin-top: 12rpx;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            .order-desc-container {
+              display: flex;
+              flex-direction: column;
+              gap: 8rpx;
+
+              .order-no {
+                font-size: 24rpx;
+                color: #64748b;
+              }
+
+              .order-time {
+                font-size: 24rpx;
+                color: #94a3b8;
+              }
+
+              .order-amount {
+                font-size: 28rpx;
+                color: #ef4444;
+                font-weight: 600;
+                margin-top: 4rpx;
+              }
+            }
+          }
+
+          .nut-cell__extra {
+            min-width: 160rpx !important;
+            max-width: 160rpx !important;
+            flex-shrink: 0 !important;
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            overflow: visible !important;
+            
+            .nut-tag {
+              font-size: 24rpx !important;
+              padding: 8rpx 20rpx !important;
+              border-radius: 32rpx !important;
+              font-weight: 600 !important;
+              box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1) !important;
+              white-space: nowrap !important;
+              overflow: visible !important;
+              text-overflow: unset !important;
+              display: inline-block !important;
+              min-width: max-content !important;
+              margin-right: 12rpx !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 动画效果
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20rpx) rotate(180deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.order-list-page {
+  animation: fadeInUp 0.6s ease-out;
+
+  .tabs-container {
+    animation: fadeInUp 0.6s ease-out;
+    animation-delay: 0.1s;
+    animation-fill-mode: both;
+  }
+
+  .order-list-container {
+    animation: fadeInUp 0.6s ease-out;
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+  }
+}
+
+// 深色模式适配
+@media (prefers-color-scheme: dark) {
+  .order-list-page {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+
+    .page-header {
+      background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+    }
+
+    .tabs-container {
+      background: rgba(30, 41, 59, 0.95);
+      border: 2rpx solid rgba(71, 85, 105, 0.3);
+
+      :global {
+        .nut-tabs {
+          .nut-tabs__titles {
+            .nut-tabs__titles-item {
+              color: #cbd5e1;
+
+              &.nut-tabs__titles-item--active {
+                color: #60a5fa;
+                background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+
+                &::after {
+                  background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .order-list-container {
+      .loading-container {
+        color: #cbd5e1;
+      }
+
+      .error-container {
+        color: #cbd5e1;
+
+        .error-text {
+          color: #f87171;
+        }
+
+        .retry-button {
+          background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+          box-shadow: 0 8rpx 32rpx rgba(30, 64, 175, 0.3);
+
+          &:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+            box-shadow: 0 12rpx 40rpx rgba(30, 64, 175, 0.4);
+          }
+
+          &:active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+            box-shadow: 0 4rpx 16rpx rgba(30, 64, 175, 0.3);
+          }
+        }
+      }
+
+      .load-more-container {
+        background: rgba(30, 41, 59, 0.8);
+
+        &:active {
+          background: rgba(15, 23, 42, 0.9);
+        }
+
+        .load-more-text {
+          color: #cbd5e1;
+        }
+      }
+
+      .no-more-container {
+        .no-more-text {
+          color: #64748b;
+        }
+      }
+
+      :global {
+        .nut-cell-group {
+          background: rgba(30, 41, 59, 0.95);
+          border: 2rpx solid rgba(71, 85, 105, 0.3);
+
+          .nut-cell {
+            border-bottom: 2rpx solid rgba(71, 85, 105, 0.4);
+
+            &:hover {
+              background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+            }
+
+            &:active {
+              background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(71, 85, 105, 0.9) 100%);
+            }
+
+            .nut-cell__title {
+              color: #f8fafc;
+
+              .order-title-container {
+                .order-name {
+                  color: #f8fafc;
+                }
+
+                .order-type-badge {
+                  background: #475569;
+                  color: #cbd5e1;
+                }
+              }
+            }
+
+            .nut-cell__desc {
+              color: #cbd5e1;
+
+              .order-desc-container {
+                .order-no {
+                  color: #cbd5e1;
+                }
+
+                .order-time {
+                  color: #94a3b8;
+                }
+
+                .order-amount {
+                  color: #f87171;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

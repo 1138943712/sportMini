@@ -97,7 +97,7 @@ const VenueList: React.FC = () => {
         success: (res) => {
           if (res.confirm) {
             Taro.navigateTo({
-              url: '/pages/login/login'
+              url: '/packageUser/login/login'
             })
           }
         }
@@ -106,7 +106,7 @@ const VenueList: React.FC = () => {
     }
 
     Taro.navigateTo({
-      url: `/pages/venue-book/venue-book?id=${venue.id}`
+      url: `/packageVenue/venue-book/venue-book?id=${venue.id}`
     })
   }
 
@@ -214,7 +214,7 @@ const VenueList: React.FC = () => {
         {hasMore && (
           <View className='load-more' onClick={loadMore}>
             {loading ? (
-              <Loading type='spinner' size={16} />
+              <Loading type='spinner'  />
             ) : (
               <Text>点击加载更多</Text>
             )}

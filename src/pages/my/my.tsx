@@ -39,7 +39,7 @@ function MyPage() {
         success: (res) => {
           if (res.confirm) {
             Taro.navigateTo({
-              url: '/pages/login/login'
+              url: '/packageUser/login/login'
             })
           }
         }
@@ -48,7 +48,7 @@ function MyPage() {
     }
     
     Taro.navigateTo({
-      url: '/pages/consumption/consumption'
+      url: '/packageBusiness/consumption/consumption'
     })
   }
 
@@ -61,7 +61,7 @@ function MyPage() {
         success: (res) => {
           if (res.confirm) {
             Taro.navigateTo({
-              url: '/pages/login/login'
+              url: '/packageUser/login/login'
             })
           }
         }
@@ -116,7 +116,7 @@ function MyPage() {
               size="small" 
               type="default" 
               style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}
-              onClick={() => Taro.navigateTo({ url: '/pages/login/login' })}
+              onClick={() => Taro.navigateTo({ url: '/packageUser/login/login' })}
             >
               立即登录
             </Button>

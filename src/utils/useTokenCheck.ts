@@ -16,7 +16,7 @@ export const useTokenCheck = () => {
       if (selectedGym && endpoint) {
         // 如果已选择体育馆和身份，跳转到登录页面
         Taro.reLaunch({
-          url: '/pages/login/login'
+          url: '/packageUser/login/login'
         })
       } else {
         // 否则跳转到体育馆选择页面

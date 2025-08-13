@@ -68,8 +68,6 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
 
           // 从支付订单中获取业务详情信息
           const businessInfo = paymentData.info || {}
-          // 如果没有业务ID，尝试从支付订单中获取
-          console.log('businessId:', businessId, 'paymentData:', businessInfo)
 
           // 如果 info 中有完整的业务信息，直接使用
           if (businessInfo.title || businessInfo.description) {
@@ -96,42 +94,42 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
       // 使用 businessId 获取具体业务详情
       if (orderType === OrderType.VENUE) {
         // 获取场地预约详情
-        response = await getVenueBookingDetail({ id: parseInt(businessId) })
         if (response ) {
-          const venueData = response
+          const venueData = response.businessData
+
           orderData = {
             id: venueData.id,
             title: `${venueData.venueName || '场地预约'}`,
             description: `预约时间：${venueData.reservationDate} ${venueData.startTime}-${venueData.endTime}`,
             image: venueData.venueImage || require('@/assets/images/sports.svg'),
             price: venueData.price || 0,
-            status: response.status,
             transactionId: '',
-            ...venueData
+            ...venueData,
+            status: response.paymentStatus,
+
           }
           setOrderDetail(orderData)
           onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.COURSE) {
         // 获取课程报名详情
-        response = await getCourseEnrollDetail({ id: parseInt(businessId) })
         if (response ) {
-          const courseData = response.enrollment
+          const courseData = response.businessData
           orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
             description: `报名时间：${courseData.createTime || ''}`,
             image: courseData.courseImage || require('@/assets/images/sports-course.svg'),
             price: courseData.payAmount || 0,
-            status: response.status,
             transactionId: '',
-            ...courseData
+            ...courseData,
+            status: response.paymentStatus,
+
           }
           setOrderDetail(orderData)
           onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.MEMBER) {
-        console.log('获取会员充值订单详情')
         orderData = {
           id: businessId,
           title: response.orderName,
@@ -141,7 +139,6 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
           status: response.paymentStatus,
           transactionId: '',
         }
-        console.log('会员充值订单详情:', orderData)
         setOrderDetail(orderData)
         onOrderDetailChange?.(orderData)
         // 获取会员卡详情
@@ -257,7 +254,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
 
           {/* 订单状态 */}
           <View className='status-container'>
-            <Text className='status-text'>状态：{getStatusText(orderDetail.status, orderType)}</Text>
+            <Text className={`status-text ${orderDetail.status === 2 ? 'status-cancelled' : ''}`}>状态：{getStatusText(orderDetail.status, orderType)}</Text>
           </View>
 
           {/* 价格信息 */}

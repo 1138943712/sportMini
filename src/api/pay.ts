@@ -30,6 +30,10 @@ export const getOrderDetail = async (data: {
 export const getMyOrderList = async (data: {
   pageNum: number;
   pageSize: number;
+  businessType: number;
+  payStatus?: number;
+  orderName?: string;
+
 }) => {
   return request({
     url: '/api/payment/my/orders',
