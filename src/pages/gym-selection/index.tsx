@@ -67,14 +67,39 @@ const GymSelectionPage = () => {
   const handleSelectGym = (gym: Gym) => {
     // 选择体育馆后保存到本地存储
     Taro.setStorageSync('selectedGym', gym)
+    // 设置从体育馆选择页面跳转的标识，避免触发自动重定向
+    Taro.setStorageSync('fromGymSelection', true)
+    // 清除已进入应用标识，确保下次进入时可以正常重定向
+    Taro.removeStorageSync('hasEnteredApp')
 
     Taro.showToast({
       title: `已选择${gym.deptName}`,
       icon: 'success'
     })
-      Taro.navigateTo({
-        url: '/pages/entrance/entrance'
-      })
+    
+    // 添加超时处理的页面跳转
+    Promise.race([
+      Taro.navigateTo({ url: '/pages/entrance/entrance' }),
+      new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('navigateTo timeout')), 3000)
+      )
+    ]).catch((error) => {
+      console.error('页面跳转失败:', error);
+      // 如果跳转失败，尝试使用 reLaunch
+      Promise.race([
+        Taro.reLaunch({ url: '/pages/entrance/entrance' }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('reLaunch timeout')), 5000)
+        )
+      ]).catch((reLaunchError) => {
+        console.error('重定向失败:', reLaunchError);
+        Taro.showToast({
+          title: '页面跳转失败，请重试',
+          icon: 'error',
+          duration: 2000,
+        });
+      });
+    });
   }
 
   const handleCall = (phone: string) => {

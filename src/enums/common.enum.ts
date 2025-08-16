@@ -84,6 +84,48 @@ export const ClientTypeColor = {
   [ClientType.H5]: '#faad14',
 }
 
+// 课程类别枚举
+export enum CourseCategory {
+  ALL = 'all',
+  BASKETBALL = 'basketball',
+  FOOTBALL = 'football',
+  SWIMMING = 'swimming',
+  TENNIS = 'tennis',
+  BADMINTON = 'badminton',
+  PINGPONG = 'pingpong',
+  FITNESS = 'fitness',
+  YOGA = 'yoga',
+  DANCE = 'dance',
+}
+
+// 课程类别配置
+export const CourseCategoryConfig = [
+  { id: CourseCategory.ALL, name: '全部', icon: '🏃' },
+  { id: CourseCategory.BASKETBALL, name: '篮球', icon: '🏀' },
+  { id: CourseCategory.FOOTBALL, name: '足球', icon: '⚽' },
+  { id: CourseCategory.SWIMMING, name: '游泳', icon: '🏊' },
+  { id: CourseCategory.TENNIS, name: '网球', icon: '🎾' },
+  { id: CourseCategory.BADMINTON, name: '羽毛球', icon: '🏸' },
+  { id: CourseCategory.PINGPONG, name: '乒乓球', icon: '🏓' },
+  { id: CourseCategory.FITNESS, name: '健身', icon: '💪' },
+  { id: CourseCategory.YOGA, name: '瑜伽', icon: '🧘' },
+  { id: CourseCategory.DANCE, name: '舞蹈', icon: '💃' },
+]
+
+// 课程类别描述
+export const CourseCategoryDesc = {
+  [CourseCategory.ALL]: '全部',
+  [CourseCategory.BASKETBALL]: '篮球',
+  [CourseCategory.FOOTBALL]: '足球',
+  [CourseCategory.SWIMMING]: '游泳',
+  [CourseCategory.TENNIS]: '网球',
+  [CourseCategory.BADMINTON]: '羽毛球',
+  [CourseCategory.PINGPONG]: '乒乓球',
+  [CourseCategory.FITNESS]: '健身',
+  [CourseCategory.YOGA]: '瑜伽',
+  [CourseCategory.DANCE]: '舞蹈',
+}
+
 
 
 

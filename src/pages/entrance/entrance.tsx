@@ -19,6 +19,9 @@ const Entrance = () => {
   const handleSelect = (selected: Endpoint) => {
     setEndpoint(selected);
 
+    // 清除从体育馆选择页面跳转的标识
+    Taro.removeStorageSync('fromGymSelection');
+
     Taro.setNavigationBarColor({
       frontColor: '#ffffff',
       backgroundColor: selected.color,
@@ -39,19 +42,53 @@ const Entrance = () => {
     }
 
     Taro.vibrateShort({ type: 'light' });
-    Taro.reLaunch({ url: '/packageUser/login/login' })
-    Taro.showToast({
-      title: `已选择：${selected.name}`,
-      icon: 'success',
-      duration: 1500,
+    
+    // 添加超时处理的页面跳转
+    Promise.race([
+      Taro.reLaunch({ url: '/packageUser/login/login' }),
+      new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('reLaunch timeout')), 5000)
+      )
+    ]).then(() => {
+      Taro.showToast({
+        title: `已选择：${selected.name}`,
+        icon: 'success',
+        duration: 1500,
+      });
+    }).catch((error) => {
+      console.error('页面跳转失败:', error);
+      // 如果跳转失败，尝试使用 navigateTo
+      Promise.race([
+        Taro.navigateTo({ url: '/packageUser/login/login' }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('navigateTo timeout')), 3000)
+        )
+      ]).then(() => {
+        Taro.showToast({
+          title: `已选择：${selected.name}`,
+          icon: 'success',
+          duration: 1500,
+        });
+      }).catch((navError) => {
+        console.error('导航失败:', navError);
+        Taro.showToast({
+          title: '页面跳转失败，请重试',
+          icon: 'error',
+          duration: 2000,
+        });
+      });
     });
-
-    Taro.setStorageSync('lastEndpoint', selected.name);
+    
+    // 保存最后选择的端点名称
+     Taro.setStorageSync('lastEndpoint', selected.name);
     setLastSelected(selected.name);
   };
 
   // 初始化加载
   useEffect(() => {
+    // 清除从体育馆选择页面跳转的标识（页面加载时清除）
+    Taro.removeStorageSync('fromGymSelection');
+    
     let last = ''
     try {
       last = Taro.getStorageSync('lastEndpoint')

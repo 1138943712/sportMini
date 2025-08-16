@@ -3,12 +3,13 @@ import React, {useState,useEffect} from "react";
 import { View, Text } from '@tarojs/components'
 import {Tabs, TabPane, Tabbar, Grid, Image, NoticeBar, ConfigProvider} from '@nutui/nutui-react-taro'
 import { useAppStore } from '@/store/app'
-import { Cart, Message, Home, User, Location, Service } from '@nutui/icons-react-taro'
+import { Cart, Message, Home, User, Location, Service, Star } from '@nutui/icons-react-taro'
 
 import './member.scss'
 import VipBox from "@/components/VipBox";
 import BoxContainer from "@/components/BoxContainer";
 import MyComponent from "@/components/MyComponent";
+import CourseComponent from "@/components/CourseComponent";
 import {getAnnouncements} from "@/api/announcements";
 import {getCourses} from "@/api/course";
 
@@ -171,11 +172,16 @@ const MemberPage = () => {
       )}
 
       {activeTab === '1' && (
+        <CourseComponent />
+      )}
+
+      {activeTab === '2' && (
         <MyComponent />
       )}
 
       <Tabbar fixed value={Number(activeTab)} onSwitch={(value) => setActiveTab(String(value))}>
         <Tabbar.Item title="首页" icon={<Home />} />
+        <Tabbar.Item title="课程" icon={<Star />} />
         <Tabbar.Item title="我的" icon={<User />} />
       </Tabbar>
     </View>

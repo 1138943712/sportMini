@@ -53,3 +53,23 @@ export const getCourseEnrollList = async (data: {
   })
 }
 
+// 高级查询课程
+export const getCourseList = async (data: {
+  pageNum: number;
+  pageSize: number;
+  keyword: string;
+  courseName?: string;
+  courseType?: number;
+  courseCategory?: string;
+  courseLevel?: number;
+  status?: number;
+  coachId?: number;
+  startTime?: string;
+  endTime?: string;
+}) => {
+  return request({
+    url: `/api/course/query`,
+    method: 'GET',
+    data
+  })
+}

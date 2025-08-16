@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, ScrollView } from '@tarojs/components'
-import { Button, Tabs, TabPane, Divider, Loading } from '@nutui/nutui-react-taro'
+import { Button, Tabs, TabPane, Divider, Loading, Card, Tag } from '@nutui/nutui-react-taro'
+import { Location, Clock, User, Star } from '@nutui/icons-react-taro'
 import { getVenueSchedule, addVenueBooking } from '@/api/venue'
 import { useTokenValidation } from '@/utils/useTokenCheck'
 import useUserStore from '@/store/user'
@@ -322,45 +323,97 @@ const VenueBook: React.FC = () => {
 
   return (
     <View className='venue-book'>
-      <View className='venue-book-notice'>
-        提交订单即代表认可并遵守 <Text className='venue-book-link' onClick={() => Taro.navigateTo({ url: '/packageOther/sports-rules/sports-rules' })}>《运动须知》</Text>
-      </View>
-      <ScrollView scrollX className='venue-book-date-scroll'>
-        <View className='venue-book-date-list'>
-          {days.map((item, idx) => (
-            <View
-              key={item.date}
-              className={`venue-book-date-item${selectedDate === idx ? ' active' : ''}`}
-              onClick={() => handleDateChange(idx)}
-            >
-              <Text className='date-label'>{item.label}</Text>
-              <Text className='date-value'>{item.date}</Text>
-            </View>
-          ))}
+      {/* 顶部信息卡片 */}
+      <View className='venue-info-card'>
+        <View className='venue-info-header'>
+          <View className='venue-title'>
+            <Location size={20} color='#ff9900' />
+            <Text className='venue-name'>{venues[selectedVenue]?.name || '场地预约'}</Text>
+          </View>
+          <Tag type='warning' size='small'>热门</Tag>
         </View>
-      </ScrollView>
-      {venues.length > 1 ? (
-         <View className='venue-book-tabs'>
-           {venues.map((item, idx) => (
-             <View
-               key={item.id}
-               className={`venue-book-tab${selectedVenue === idx ? ' active' : ''}`}
-               onClick={() => handleVenueChange(idx)}
-             >
-               {item.name}
-             </View>
-           ))}
-         </View>
-       ) : (
-         <View className='venue-book-header'>
-           <Text className='venue-name'>{venues[0]?.name}</Text>
-         </View>
-       )}
-      <View className='venue-book-table-wrap'>
-        {timeSlots.length === 0 ? (
-          <EmptyPlaceholder description='当前日期暂无可预订时段' />
-        ) : (
-          <View className='venue-book-table'>
+        <View className='venue-info-content'>
+          <View className='info-item'>
+            <Clock size={16} color='#666' />
+            <Text className='info-text'>营业时间：06:00-22:00</Text>
+          </View>
+          <View className='info-item'>
+            <Clock size={16} color='#666' />
+            <Text className='info-text'>提前1小时可预约</Text>
+          </View>
+        </View>
+      </View>
+      
+      <View className='venue-book-notice'>
+        <View className='notice-icon'>📋</View>
+        <Text className='notice-text'>
+          提交订单即代表认可并遵守 
+          <Text className='venue-book-link' onClick={() => Taro.navigateTo({ url: '/packageOther/sports-rules/sports-rules' })}>
+            《运动须知》
+          </Text>
+        </Text>
+      </View>
+      {/* 日期选择器 */}
+      <View className='date-selector-section'>
+        <View className='section-title'>
+          <Clock size={18} color='#ff9900' />
+          <Text className='title-text'>选择日期</Text>
+        </View>
+        <ScrollView scrollX className='venue-book-date-scroll'>
+          <View className='venue-book-date-list'>
+            {days.map((item, idx) => {
+              const isToday = idx === 0
+              const isSelected = selectedDate === idx
+              return (
+                <View
+                  key={item.date}
+                  className={`venue-book-date-item${isSelected ? ' active' : ''}${isToday ? ' today' : ''}`}
+                  onClick={() => handleDateChange(idx)}
+                >
+                  <Text className='date-label'>{item.label}</Text>
+                  <Text className='date-value'>{item.date}</Text>
+                  {isToday && <View className='today-dot'></View>}
+                </View>
+              )
+            })}
+          </View>
+        </ScrollView>
+      </View>
+      {/* 场地类型选择 */}
+      {venues.length > 1 && (
+        <View className='venue-type-section'>
+          <View className='section-title'>
+            <Star size={18} color='#ff9900' />
+            <Text className='title-text'>场地类型</Text>
+          </View>
+          <View className='venue-book-tabs'>
+            {venues.map((item, idx) => (
+              <View
+                key={item.id}
+                className={`venue-book-tab${selectedVenue === idx ? ' active' : ''}`}
+                onClick={() => handleVenueChange(idx)}
+              >
+                <Text className='tab-text'>{item.name}</Text>
+                <Text className='tab-count'>{item.venueNumbers?.length || 0}个场地</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
+      {/* 时间段选择 */}
+      <View className='time-slots-section'>
+        <View className='section-title'>
+          <Clock size={18} color='#ff9900' />
+          <Text className='title-text'>选择时间段</Text>
+          <Text className='subtitle-text'>点击价格进行预约</Text>
+        </View>
+        
+        <View className='venue-book-table-wrap'>
+          {timeSlots.length === 0 ? (
+            <EmptyPlaceholder description='当前日期暂无可预订时段' />
+          ) : (
+            <ScrollView scrollX className='venue-book-table-scroll'>
+              <View className='venue-book-table'>
             <View className='venue-book-table-header'>
               <View className='venue-book-table-cell time-header'></View>
               {venues[selectedVenue]?.venueNumbers.map((venueNumber) => (
@@ -392,29 +445,59 @@ const VenueBook: React.FC = () => {
                 })}
               </View>
             ))}
+              </View>
+            </ScrollView>
+          )}
+      </View>
+        {/* 图例说明 */}
+        <View className='venue-book-legend'>
+          <View className='legend-title'>图例说明：</View>
+          <View className='legend-items'>
+            <View className='legend-group'>
+              <View className='legend-item selected'></View>
+              <Text className='legend-text'>已选择</Text>
+            </View>
+            <View className='legend-group'>
+              <View className='legend-item available'></View>
+              <Text className='legend-text'>可预订</Text>
+            </View>
+            <View className='legend-group'>
+              <View className='legend-item disabled'></View>
+              <Text className='legend-text'>不可选</Text>
+            </View>
           </View>
-        )}
+        </View>
       </View>
-      <View className='venue-book-legend'>
-        <View className='legend-item selected'></View><Text>已选择</Text>
-        <View className='legend-item available'></View><Text>可预订</Text>
-        <View className='legend-item disabled'></View><Text>不可选</Text>
-      </View>
+      {/* 底部预订栏 */}
       <View className='venue-book-footer'>
         <View className='venue-book-total'>
-          <Text className='selected-count'>已选 {selectedSlots.length} 个时段</Text>
-          <Text className='venue-book-total-amount'>合计：￥{total.toFixed(2)}</Text>
+          <View className='total-header'>
+            <User size={16} color='#666' />
+            <Text className='selected-count'>已选 {selectedSlots.length} 个时段</Text>
+          </View>
+          <Text className='venue-book-total-amount'>￥{total.toFixed(2)}</Text>
           {selectedSlots.length > 0 && (
             <View className='selected-details'>
               {selectedSlots.map((slot, index) => (
-                <Text key={index} className='selected-item'>
-                  {getVenueNumberName(slot.venueNumberId)} {slot.startTime}-{slot.endTime}
-                </Text>
+                <View key={index} className='selected-item'>
+                  <View className='item-icon'>🏓</View>
+                  <Text className='item-text'>
+                    {getVenueNumberName(slot.venueNumberId)} {slot.startTime}-{slot.endTime}
+                  </Text>
+                  <Text className='item-price'>￥{slot.price}</Text>
+                </View>
               ))}
             </View>
           )}
         </View>
-        <Button className='venue-book-submit' type='primary' onClick={handleBook}>立即预订</Button>
+        <Button 
+          className={`venue-book-submit ${selectedSlots.length === 0 ? 'disabled' : ''}`}
+          type='primary' 
+          onClick={handleBook}
+          disabled={selectedSlots.length === 0}
+        >
+          {selectedSlots.length === 0 ? '请选择时段' : '立即预订'}
+        </Button>
       </View>
     </View>
   )
