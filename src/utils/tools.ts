@@ -65,7 +65,10 @@ export const formatMoney = (amount: number | string, decimals: number = 2): stri
   return num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 // 将图片加上baseUrl
-export const addBaseUrl = (url: string) => {
+export const addBaseUrl = (url: string | null | undefined) => {
+  if (!url) {
+    return ''
+  }
   if (url.startsWith('http')) {
     return url
   }

@@ -96,7 +96,7 @@ const MemberPage = () => {
           <View className='gym-selector'>
             <View
               className='gym-selector-btn'
-              onClick={() => Taro.navigateTo({ url: '/pages/gym-selection/index' })}
+              onClick={() => Taro.navigateTo({ url: '/pages/gym-list/index' })}
             >
               <Home size={20} color={themeColor} />
               <Text className='gym-selector-text'>选择体育馆</Text>

@@ -1,7 +1,8 @@
 export default defineAppConfig({
   pages: [
     "pages/gym-selection/index",
-    "pages/entrance/entrance"
+    "pages/entrance/entrance",
+    "pages/gym-list/index",
   ],
 
   subPackages: [
