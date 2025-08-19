@@ -28,7 +28,7 @@ const GymSelectionPage = () => {
         const userInfoRes = await getUserInfo()
         console.log('用户信息:', userInfoRes)
 
-        if (userInfoRes && userInfoRes.id) {
+        if (userInfoRes.user.id) {
           // 有用户信息，继续往下走
           setUserInfo(userInfoRes)
 

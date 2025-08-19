@@ -184,12 +184,7 @@ const VenueList: React.FC = () => {
                 )}
 
                 <View className='venue-footer'>
-                  <View className='time-section'>
-                    <Clock size={12} color='#999' />
-                    <Text className='time-text'>
-                      创建时间: {venue.createTime ? new Date(venue.createTime).toLocaleDateString() : '未知'}
-                    </Text>
-                  </View>
+
                   <View className='action-buttons'>
                     <Button
                       size='small'

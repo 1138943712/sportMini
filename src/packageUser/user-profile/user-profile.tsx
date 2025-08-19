@@ -126,6 +126,9 @@ const UserProfile: React.FC = () => {
 
   // 退出登录
   const handleLogout = () => {
+    console.log('退出登录');
+
+
     Dialog.open('confirm', {
       title: '确认退出',
       content: '确定要退出登录吗？',
@@ -157,6 +160,7 @@ const UserProfile: React.FC = () => {
 
   return (
     <View className='user-profile'>
+       <Dialog id="confirm" />
       {/* 头像区域 */}
       <View className='avatar-section'>
         <View className='avatar-container' onClick={handleAvatarUpload}>
