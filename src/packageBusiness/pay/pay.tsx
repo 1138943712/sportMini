@@ -17,10 +17,10 @@ const mockMemberCard = {
 
 const payMethods = [
   { key: 'wechat', name: '微信支付', icon: require('@/assets/images/wechatPay.svg'), checked: true },
-  { key: 'balance', name: '余额支付', icon: '💰', checked: false }
+  // { key: 'balance', name: '余额支付', icon: '💰', checked: false }
 ]
 
-const insuranceFee = 5
+const insuranceFee = 0
 
 // 模拟订单数据
 

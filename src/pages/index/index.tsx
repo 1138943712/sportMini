@@ -48,15 +48,15 @@ function Index() {
   return (
     <View>
       <View style={{ padding: '20rpx' }}>
-        <Button 
-          type='primary' 
+        <Button
+          type='primary'
           onClick={handleGoToVenueDetail}
           style={{ marginBottom: '20rpx' }}
         >
           查看场馆详情
         </Button>
       </View>
-      
+
       <CustomForm
         fields={formFields}
         onSubmit={handleSubmit}
