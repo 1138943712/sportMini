@@ -114,13 +114,13 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
       } else if (orderType === OrderType.COURSE) {
         // 获取课程报名详情
         if (response ) {
-          const courseData = response.businessData
+          const courseData = response.businessData.enrollment
           orderData = {
             id: courseData.id,
             title: courseData.courseName || '课程报名',
             description: `报名时间：${courseData.createTime || ''}`,
             image: courseData.courseImage || require('@/assets/images/sports-course.svg'),
-            price: courseData.payAmount || 0,
+            price: response.amount || 0,
             transactionId: '',
             ...courseData,
             status: response.paymentStatus,
