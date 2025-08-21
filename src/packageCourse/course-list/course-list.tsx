@@ -59,7 +59,7 @@ const CourseList = () => {
 
   const goToCourseDetail = (courseId?: number) => {
     Taro.navigateTo({
-      url: `/pages/course-detail/course-detail?id=${courseId}`
+      url: `/packageCourse/course-detail/course-detail?id=${courseId}`
     })
   }
 

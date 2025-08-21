@@ -6,7 +6,7 @@ import './pay.scss'
 import PaymentInfo, { OrderType } from '@/components/PaymentInfo'
 import { PayType } from '@/enums/common.enum'
 import useUserStore from '@/store/user'
-import { createOrder } from '@/api/pay'
+import { createOrder, queryOrderStatus } from '@/api/pay'
 
 
 const mockMemberCard = {
@@ -34,6 +34,7 @@ const Pay: React.FC = () => {
   const [showDetail, setShowDetail] = useState(false)
   const [orderType, setOrderType] = useState<OrderType>(OrderType.COURSE)
   const [orderNo, setOrderNo] = useState<string>('')
+  const [timeDate, setTimeDate] = useState(new Date())
 
   const [orderDetail, setOrderDetail] = useState({})
 
@@ -92,7 +93,38 @@ const Pay: React.FC = () => {
           return 4
       }
     }
+    useEffect(()=> {
+      if (timeDate){
+        Taro.showLoading({
+          title: '加载中',
+          mask: true
+        })
 
+      const timer = setInterval(() => {
+        queryOrderStatus({
+          payOrderNo: orderNo
+        }).then(res => {
+          if (res.data.paymentStatus === 1) {
+            Taro.hideLoading()
+            Taro.showToast({
+              title: '支付成功',
+              icon: 'success'
+            })
+            // 刷新页面
+            Taro.navigateBack({
+              delta: 1
+            })
+
+          }
+
+        })
+      }, 5000)
+      return () => {
+        clearInterval(timer)
+      }
+    }
+
+    }, [timeDate])
     const postData = {
 
       paymentType: PayType.WECHAT,
@@ -113,10 +145,11 @@ const Pay: React.FC = () => {
         ...payParams,
         success: (res) => {
           console.log('支付成功:', res)
-          Taro.showToast({
-            title: '支付成功',
-            icon: 'success'
-          })
+          setTimeDate(new Date())
+
+
+
+
         },
         fail: (res) => {
           console.log('支付失败:', res)
