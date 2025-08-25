@@ -1,0 +1,166 @@
+.child-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .child-item {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+    
+    &.selected {
+      border-color: var(--nutui-color-primary);
+      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+      
+      .child-content {
+        background: rgba(102, 126, 234, 0.05);
+      }
+    }
+    
+    .child-content {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+      
+      .child-avatar {
+        margin-right: 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      
+      .child-info {
+        flex: 1;
+        
+        .child-name {
+          display: block;
+          font-size: 16px;
+          font-weight: 600;
+          color: #2d3748;
+          margin-bottom: 4px;
+        }
+        
+        .child-details {
+          display: block;
+          font-size: 14px;
+          color: #718096;
+          margin-bottom: 8px;
+        }
+        
+        .course-badge {
+          :global(.nut-badge) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: none;
+          }
+        }
+      }
+      
+      .selected-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: var(--nutui-color-primary);
+        border-radius: 50%;
+        flex-shrink: 0;
+        
+        .check-icon {
+          color: white;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .child-selector {
+    gap: 8px;
+    
+    .child-item {
+      .child-content {
+        padding: 12px;
+        
+        .child-avatar {
+          margin-right: 12px;
+        }
+        
+        .child-info {
+          .child-name {
+            font-size: 15px;
+          }
+          
+          .child-details {
+            font-size: 13px;
+          }
+        }
+        
+        .selected-indicator {
+          width: 28px;
+          height: 28px;
+          
+          .check-icon {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .child-selector {
+    .child-item {
+      .child-content {
+        padding: 10px;
+        
+        .child-avatar {
+          margin-right: 10px;
+        }
+        
+        .child-info {
+          .child-name {
+            font-size: 14px;
+          }
+          
+          .child-details {
+            font-size: 12px;
+          }
+          
+          .course-badge {
+            :global(.nut-badge) {
+              font-size: 11px;
+              padding: 3px 10px;
+            }
+          }
+        }
+        
+        .selected-indicator {
+          width: 24px;
+          height: 24px;
+          
+          .check-icon {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+}
