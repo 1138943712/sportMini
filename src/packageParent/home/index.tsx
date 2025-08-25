@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
 import { Tabs, TabPane, NoticeBar, Card, Button, Calendar, ConfigProvider, Tabbar, TabbarItem } from '@nutui/nutui-react-taro'
-import { Home, Message, User, Calendar as CalendarIcon, Trophy, Notice, ArrowRight, BookOpen } from '@nutui/icons-react-taro'
+import { Home, Message, User, Notice, ArrowRight } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import { getAnnouncements } from '@/api/announcements'
 import './index.scss'
@@ -36,7 +36,7 @@ interface TeachingDynamic {
 const ParentHomePage = () => {
   const { endpoint } = useAppStore()
   const themeColor = endpoint?.color || '#667eea'
-  
+
   const [announcements, setAnnouncements] = useState<Announcement[]>([])
   const [courseEvents, setCourseEvents] = useState<CourseEvent[]>([])
   const [teachingDynamics, setTeachingDynamics] = useState<TeachingDynamic[]>([])
@@ -161,13 +161,7 @@ const ParentHomePage = () => {
           className="content-tabs"
         >
           <TabPane title="首页" value="home">
-            {/* 顶部欢迎区域 */}
-            <View className="welcome-section">
-              <View className="welcome-content">
-                <Text className="welcome-title">家长端</Text>
-                <Text className="welcome-subtitle">关注孩子的运动成长</Text>
-              </View>
-            </View>
+
 
             {/* 场馆公告 */}
             <View className="section">
@@ -204,7 +198,7 @@ const ParentHomePage = () => {
             {/* 子女课程日历 */}
             <View className="section">
               <View className="section-header">
-                <CalendarIcon size="16" color={themeColor} />
+                {/* <CalendarIcon size="16" color={themeColor} /> */}
                 <Text className="section-title">子女课程日历</Text>
                 <Button
                   className="view-calendar-btn"
@@ -242,7 +236,7 @@ const ParentHomePage = () => {
             {/* 教学动态 */}
             <View className="section">
               <View className="section-header">
-                <Trophy size="16" color={themeColor} />
+                {/* <Trophy size="16" color={themeColor} /> */}
                 <Text className="section-title">教学动态</Text>
                 <View className="section-more">
                   <Text className="more-text">更多</Text>
@@ -323,7 +317,6 @@ const ParentHomePage = () => {
           />
           <TabbarItem
             tabTitle="课程管理"
-            icon={<BookOpen />}
             value="course"
           />
           <TabbarItem
