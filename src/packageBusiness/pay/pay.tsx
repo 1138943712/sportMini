@@ -63,31 +63,31 @@ const Pay: React.FC = () => {
       fetchUserInfo()
     }
   }, [userInfo, fetchUserInfo])
-  useEffect(() => {
-    if (!orderNo || !timeDate) return;
+  // useEffect(() => {
+  //   if (!orderNo || !timeDate) return;
 
-    let isFinished = false;
-    Taro.showLoading({ title: '加载中', mask: true });
+  //   let isFinished = false;
+  //   Taro.showLoading({ title: '加载中', mask: true });
 
-    const timer = setInterval(() => {
-      queryOrderStatus({ payOrderNo: orderNo }).then(res => {
-        if (res.data.paymentStatus === 1 && !isFinished) {
-          isFinished = true;
-          Taro.hideLoading();
-          Taro.showToast({ title: '支付成功', icon: 'success' });
-          clearInterval(timer);
-          setTimeout(() => {
-            Taro.navigateBack({ delta: 1 });
-          }, 800); // 延迟跳转，保证 toast 能看到
-        }
-      });
-    }, 5000);
+  //   const timer = setInterval(() => {
+  //     queryOrderStatus({ payOrderNo: orderNo }).then(res => {
+  //       if (res.data.paymentStatus === 1 && !isFinished) {
+  //         isFinished = true;
+  //         Taro.hideLoading();
+  //         Taro.showToast({ title: '支付成功', icon: 'success' });
+  //         clearInterval(timer);
+  //         setTimeout(() => {
+  //           Taro.navigateBack({ delta: 1 });
+  //         }, 800); // 延迟跳转，保证 toast 能看到
+  //       }
+  //     });
+  //   }, 5000);
 
-    return () => {
-      clearInterval(timer);
-      Taro.hideLoading();
-    };
-  }, [orderNo, timeDate]);
+  //   return () => {
+  //     clearInterval(timer);
+  //     Taro.hideLoading();
+  //   };
+  // }, [orderNo, timeDate]);
   const handlePay = () => {
     if(!agree) {
       Taro.showToast({
@@ -139,8 +139,25 @@ const Pay: React.FC = () => {
         ...payParams,
         success: (res) => {
           console.log('支付成功:', res)
-          setTimeDate(new Date())
+          // 支付成功后，查询订单状态
+          queryOrderStatus({ payOrderNo: orderNo }).then(res1 => {
+            console.log('查询订单状态:', res1);
 
+            if (res1?.paymentStatus === 1) {
+              Taro.showToast({
+                title: '支付成功',
+                icon: 'success'
+              })
+              setTimeout(() => {
+                Taro.navigateBack({ delta: 1 });
+              }, 800); // 延迟跳转，保证 toast 能看到
+            } else {
+              Taro.showToast({
+                title: '支付失败',
+                icon: 'none'
+              })
+            }
+          })
 
 
 
