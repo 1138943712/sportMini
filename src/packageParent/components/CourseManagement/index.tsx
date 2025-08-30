@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text } from '@tarojs/components'
 import { Tabs, TabPane, Card, Button, Avatar, Badge, ConfigProvider } from '@nutui/nutui-react-taro'
-import { User, Calendar, Trophy, ArrowRight, Location } from '@nutui/icons-react-taro'
+import { User, ArrowRight, Location } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import './index.scss'
 
@@ -51,7 +51,7 @@ interface Schedule {
 const CourseManagementPage = () => {
   const { endpoint } = useAppStore()
   const themeColor = endpoint?.color || '#667eea'
-  
+
   const [activeTab, setActiveTab] = useState('children')
   const [selectedChild, setSelectedChild] = useState<Child | null>(null)
   const [children, setChildren] = useState<Child[]>([])
@@ -232,7 +232,7 @@ const CourseManagementPage = () => {
       })
       return
     }
-    
+
     Taro.navigateTo({
       url: `/packageParent/course-registration/index?courseId=${course.id}&childId=${selectedChild.id}`
     })
@@ -247,7 +247,7 @@ const CourseManagementPage = () => {
       })
       return
     }
-    
+
     Taro.navigateTo({
       url: `/packageParent/child-schedule/index?childId=${selectedChild.id}`
     })
@@ -286,8 +286,8 @@ const CourseManagementPage = () => {
       <View className="course-management-page">
         <Tabs
           value={activeTab}
-          onChange={setActiveTab}
-          type="smile"
+          // onChange={setActiveTab}
+          // type="smile"
           className="course-tabs"
         >
           <TabPane title="子女选择" value="children">
@@ -333,7 +333,7 @@ const CourseManagementPage = () => {
           <TabPane title="课程分类" value="categories">
             <View className="categories-section">
               <View className="section-title">
-                <Trophy size="16" color={themeColor} />
+                {/* <Trophy size="16" color={themeColor} /> */}
                 <Text className="title-text">课程分类</Text>
               </View>
               <View className="categories-grid">
@@ -361,7 +361,6 @@ const CourseManagementPage = () => {
           <TabPane title="推荐课程" value="courses">
             <View className="courses-section">
               <View className="section-title">
-                <Calendar size="16" color={themeColor} />
                 <Text className="title-text">推荐课程</Text>
               </View>
               <View className="courses-list">
@@ -382,7 +381,7 @@ const CourseManagementPage = () => {
                           已报名 {course.enrolled}/{course.capacity} 人
                         </Text>
                         <View className="course-progress">
-                          <View 
+                          <View
                             className="progress-bar"
                             style={{ width: `${(course.enrolled / course.capacity) * 100}%` }}
                           />
@@ -416,7 +415,6 @@ const CourseManagementPage = () => {
             <View className="schedule-section">
               <View className="section-header">
                 <View className="section-title">
-                  <Calendar size="16" color={themeColor} />
                   <Text className="title-text">
                     {selectedChild ? `${selectedChild.name}的课表` : '请先选择子女'}
                   </Text>
@@ -430,7 +428,7 @@ const CourseManagementPage = () => {
                   完整课表
                 </Button>
               </View>
-              
+
               {selectedChild ? (
                 <View className="schedule-list">
                   {schedules.map((schedule) => (
