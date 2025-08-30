@@ -1,0 +1,293 @@
+.course-calendar-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 16px 16px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .header-right {
+      width: 36px;
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+
+    .loading-text {
+      color: #999;
+      font-size: 14px;
+    }
+  }
+
+  .calendar-container {
+    // background-color: #fff;
+    margin: 0;
+    padding: 16px;
+
+    .calendar-day-with-events {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .day-number {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 2px;
+      }
+
+      .event-dots {
+        display: flex;
+        gap: 2px;
+        align-items: center;
+
+        .event-dot {
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background-color: #007AFF;
+        }
+
+        .more-events {
+          font-size: 8px;
+          color: #999;
+          margin-left: 1px;
+        }
+      }
+    }
+  }
+
+  .selected-date-section {
+    margin-top: 12px;
+    background-color: #fff;
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .course-count {
+        font-size: 12px;
+        color: #999;
+      }
+    }
+
+    .course-list {
+      padding: 0 16px 16px;
+
+      .course-card {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+        border: 1px solid #f0f0f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        &:active {
+          transform: translateY(0);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .course-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 12px;
+
+          .course-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+            margin-right: 12px;
+          }
+        }
+
+        .course-info {
+          margin-bottom: 12px;
+
+          .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .info-text {
+              font-size: 14px;
+              color: #666;
+              margin-left: 6px;
+            }
+          }
+        }
+
+        .course-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .course-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff6b6b;
+          }
+        }
+      }
+
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+
+        .empty-text {
+          font-size: 16px;
+          color: #999;
+          margin-bottom: 8px;
+        }
+
+        .empty-desc {
+          font-size: 14px;
+          color: #ccc;
+        }
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .course-calendar-page {
+    .header {
+      padding: 16px 12px 12px;
+
+      .header-title {
+        font-size: 16px;
+      }
+    }
+
+    .calendar-container {
+      padding: 12px;
+    }
+
+    .selected-date-section {
+      .section-header {
+        padding: 12px;
+
+        .section-title {
+          font-size: 14px;
+        }
+      }
+
+      .course-list {
+        padding: 0 12px 12px;
+
+        .course-card {
+          padding: 12px;
+
+          .course-header {
+            .course-name {
+              font-size: 14px;
+            }
+          }
+
+          .course-info {
+            .info-item {
+              .info-text {
+                font-size: 12px;
+              }
+            }
+          }
+
+          .course-footer {
+            .course-price {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// NutUI 组件样式覆盖
+:global {
+  .nut-calendarcard {
+    border-radius: 0;
+    box-shadow: none;
+
+    .nut-calendarcard-header {
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nut-calendarcard-body {
+      padding: 16px;
+    }
+
+    .nut-calendarcard-day {
+      &.nut-calendarcard-day-active {
+        background-color: var(--nutui-color-primary);
+        color: #fff;
+        border-radius: 8px;
+      }
+
+      &.nut-calendarcard-day-today {
+        color: var(--nutui-color-primary);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .nut-tag {
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 2px 8px;
+  }
+
+  .nut-button {
+    &.nut-button-small {
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+  }
+}

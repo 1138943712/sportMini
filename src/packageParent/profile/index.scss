@@ -9,7 +9,7 @@
     justify-content: center;
     height: 50vh;
     gap: 16px;
-    
+
     .loading-text {
       color: #666;
       font-size: 16px;
@@ -17,58 +17,59 @@
   }
 
   .profile-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
     padding: 24px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     color: white;
-    
+
     .user-info {
       display: flex;
       align-items: center;
       flex: 1;
-      
+
       .user-avatar {
         margin-right: 16px;
         background: rgba(255, 255, 255, 0.2);
         color: white;
         font-weight: 600;
       }
-      
+
       .user-details {
         flex: 1;
-        
+
         .user-name {
           display: block;
           font-size: 20px;
           font-weight: 600;
           margin-bottom: 4px;
         }
-        
+
         .user-phone {
           display: block;
           font-size: 14px;
           opacity: 0.8;
           margin-bottom: 8px;
         }
-        
+
         .user-level {
           display: flex;
           align-items: center;
           gap: 12px;
-          
+
           .level-badge {
-            :global(.nut-badge) {
-              background: rgba(255, 255, 255, 0.2);
-              color: white;
-              border: 1px solid rgba(255, 255, 255, 0.3);
-              font-size: 12px;
-              padding: 2px 8px;
-              border-radius: 12px;
-            }
+          :global(.nut-badge) {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B4513;
+            border: 1px solid #FFC107;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(255, 165, 0, 0.3);
           }
-          
+        }
+
           .points-text {
             font-size: 12px;
             opacity: 0.9;
@@ -76,12 +77,12 @@
         }
       }
     }
-    
+
     button {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 165, 0, 0.2);
+    border: 1px solid rgba(255, 165, 0, 0.3);
       color: white;
-      
+
       &:hover {
         background: rgba(255, 255, 255, 0.3);
       }
@@ -94,18 +95,18 @@
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    
+
     .section-title {
       font-size: 18px;
       font-weight: 600;
-      color: #2d3748;
+      color: #8B4513;
       margin-bottom: 16px;
     }
-    
+
     .order-stats {
       display: flex;
       justify-content: space-between;
-      
+
       .stat-item {
         flex: 1;
         text-align: center;
@@ -113,24 +114,24 @@
         border-radius: 8px;
         transition: all 0.3s ease;
         cursor: pointer;
-        
+
         &:hover {
-          background: #f7fafc;
+          background: #FFF3CD;
           transform: translateY(-2px);
         }
-        
+
         .stat-number {
           display: block;
           font-size: 24px;
           font-weight: 700;
-          color: var(--nutui-color-primary);
+          color: #FFA500;
           margin-bottom: 4px;
         }
-        
+
         .stat-label {
           display: block;
           font-size: 12px;
-          color: #718096;
+          color: #FF8C00;
         }
       }
     }
@@ -138,44 +139,44 @@
 
   .menu-section {
     margin: 16px;
-    
+
     :global(.nut-cell-group) {
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      
+
       .nut-cell {
         padding: 16px;
         transition: all 0.3s ease;
-        
+
         &:hover {
           background: #f7fafc;
         }
-        
+
         .menu-icon {
           margin-right: 12px;
-          color: var(--nutui-color-primary);
+          color: #FFA500;
           font-size: 20px;
         }
-        
+
         :global(.nut-cell-title) {
           font-size: 16px;
           font-weight: 500;
           color: #2d3748;
         }
-        
+
         :global(.nut-cell-description) {
           font-size: 12px;
-          color: #718096;
+          color: #FF8C00;
           margin-top: 2px;
         }
-        
+
         :global(.nut-cell-extra) {
           color: #a0aec0;
         }
       }
     }
-    
+
     & + .menu-section {
       margin-top: 8px;
     }
@@ -184,19 +185,19 @@
   .logout-section {
     margin: 24px 16px;
     padding-bottom: 32px;
-    
+
     button {
       border-radius: 12px;
       height: 48px;
       font-size: 16px;
       font-weight: 500;
-      
+
       &:global(.nut-button--danger) {
-        border-color: #e53e3e;
-        color: #e53e3e;
-        
+        border-color: #FFA500;
+        color: #FFA500;
+
         &:hover {
-          background: #fed7d7;
+          background: #FFF3CD;
         }
       }
     }
@@ -208,12 +209,12 @@
   .profile-page {
     .profile-header {
       padding: 20px 12px;
-      
+
       .user-info {
         .user-avatar {
           margin-right: 12px;
         }
-        
+
         .user-details {
           .user-name {
             font-size: 18px;
@@ -221,26 +222,26 @@
         }
       }
     }
-    
+
     .order-summary,
     .menu-section {
       margin: 12px;
     }
-    
+
     .order-summary {
       padding: 16px;
-      
+
       .order-stats {
         .stat-item {
           padding: 8px 4px;
-          
+
           .stat-number {
             font-size: 20px;
           }
         }
       }
     }
-    
+
     .logout-section {
       margin: 20px 12px;
     }
@@ -253,39 +254,39 @@
       flex-direction: column;
       gap: 16px;
       text-align: center;
-      
+
       .user-info {
         flex-direction: column;
         text-align: center;
-        
+
         .user-avatar {
           margin-right: 0;
           margin-bottom: 12px;
         }
       }
     }
-    
+
     .order-stats {
       flex-wrap: wrap;
       gap: 8px;
-      
+
       .stat-item {
         flex: 0 0 calc(50% - 4px);
       }
     }
-    
+
     .menu-section {
       :global(.nut-cell) {
         padding: 12px;
-        
+
         .menu-icon {
           font-size: 18px;
         }
-        
+
         :global(.nut-cell-title) {
           font-size: 14px;
         }
-        
+
         :global(.nut-cell-description) {
           font-size: 11px;
         }

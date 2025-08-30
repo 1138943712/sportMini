@@ -2,7 +2,7 @@ import Taro from '@tarojs/taro'
 import React, {useState, useEffect} from "react";
 import { View, Text } from '@tarojs/components'
 import { Tabs, TabPane, Tabbar, NoticeBar, ConfigProvider } from '@nutui/nutui-react-taro'
-import { Home, Message, User, Calendar, Trophy } from '@nutui/icons-react-taro'
+import { Home, Message, User } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import { getAnnouncements } from '@/api/announcements'
 import './parent.scss'
@@ -179,7 +179,7 @@ const ParentPage = () => {
                   </View>
 
                   {/* 通知公告 - 使用NoticeBar */}
-            
+
                 </View>
               )}
 
@@ -214,8 +214,8 @@ const ParentPage = () => {
       </View>
 
       {/* 底部导航栏 */}
-      <Tabbar 
-        value={activeTab} 
+      <Tabbar
+        value={activeTab}
         onSwitch={(value) => setActiveTab(value)}
         fixed
       >

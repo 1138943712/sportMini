@@ -1,0 +1,230 @@
+.announcement-list-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  
+  .search-section {
+    padding: 16px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .filter-section {
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+
+    .filter-group {
+      margin-bottom: 16px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .filter-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .filter-btn {
+          min-width: 60px;
+          height: 32px;
+          border-radius: 16px;
+          font-size: 12px;
+          transition: all 0.3s ease;
+
+          &.active {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+  }
+  
+  .announcement-list {
+    padding: 16px;
+    
+    .announcement-card {
+      margin-bottom: 16px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        
+        .title {
+          flex: 1;
+          font-size: 16px;
+          font-weight: 600;
+          color: #333;
+          line-height: 1.4;
+          margin-right: 12px;
+        }
+        
+        .tags {
+          display: flex;
+          gap: 6px;
+          flex-shrink: 0;
+        }
+      }
+      
+      .card-content {
+        margin-bottom: 12px;
+        
+        .content-text {
+          font-size: 14px;
+          color: #666;
+          line-height: 1.5;
+        }
+      }
+      
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #999;
+        
+        .dept-info {
+          .dept-name {
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+          }
+        }
+        
+        .time-info {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+  
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    
+    .empty-text {
+      font-size: 16px;
+      color: #999;
+      margin-top: 16px;
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .announcement-list-page {
+    .announcement-list {
+      padding: 12px;
+      
+      .announcement-card {
+        margin-bottom: 12px;
+        
+        .card-header {
+          .title {
+            font-size: 15px;
+          }
+        }
+        
+        .card-content {
+          .content-text {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 加载状态
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  
+  .loading-text {
+    margin-left: 12px;
+    color: #666;
+  }
+}
+
+// 标签样式优化
+.nutui-tag {
+  &.nutui-tag--default {
+    background-color: #f5f5f5;
+    color: #666;
+  }
+  
+  &.nutui-tag--warning {
+    background-color: #fff7e6;
+    color: #fa8c16;
+  }
+  
+  &.nutui-tag--danger {
+    background-color: #fff2f0;
+    color: #ff4d4f;
+  }
+  
+  &.nutui-tag--success {
+    background-color: #f6ffed;
+    color: #52c41a;
+  }
+}
+
+// 搜索栏样式优化
+.nutui-searchbar {
+  .nutui-searchbar__input {
+    border-radius: 20px;
+  }
+}
+
+// 下拉刷新样式
+.nutui-pulltorefresh {
+  .nutui-pulltorefresh__text {
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+// 无限加载样式
+.nutui-infiniteloading {
+  padding: 20px;
+  text-align: center;
+  
+  .nutui-infiniteloading__text {
+    color: #999;
+    font-size: 14px;
+  }
+}

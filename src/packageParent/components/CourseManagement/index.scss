@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: center;
     height: 50vh;
-    
+
     .loading-text {
       color: #666;
       font-size: 16px;
@@ -16,13 +16,13 @@
 
   .course-tabs {
     background: white;
-    
+
     :global(.nut-tabs-titles) {
       padding: 0 16px;
       background: white;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
-    
+
     :global(.nut-tabs-content) {
       padding: 20px 16px;
     }
@@ -32,7 +32,7 @@
     display: flex;
     align-items: center;
     margin-bottom: 16px;
-    
+
     .title-text {
       font-size: 18px;
       font-weight: 600;
@@ -41,82 +41,195 @@
     }
   }
 
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-  }
 
   // 子女选择样式
   .children-section {
-    .children-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      
-      .child-card {
-        border-radius: 12px;
-        transition: all 0.3s ease;
-        border: 2px solid transparent;
-        
-        &.selected {
-          border-color: var(--nutui-color-primary);
-          box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+    .section-subtitle {
+      margin: 20px 0 12px;
+
+      .subtitle-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2d3748;
+      }
+    }
+
+    // 已选择子女卡片
+    .selected-child-card {
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 2px solid var(--nutui-color-primary, #667eea);
+      background: linear-gradient(135deg, #f0f2ff 0%, #fff 100%);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+      }
+
+      .selected-child-content {
+        display: flex;
+        align-items: center;
+
+        .child-avatar {
+          margin-right: 16px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border: 2px solid #fff;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
-        
-        &:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+        .child-info {
+          flex: 1;
+
+          .child-name {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+          }
+
+          .child-details {
+            display: block;
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 4px;
+          }
+
+          .child-school {
+            display: block;
+            font-size: 13px;
+            color: #999;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
-        
-        .child-content {
+
+        .change-child-btn {
           display: flex;
           align-items: center;
-          padding: 16px;
-          
-          .child-avatar {
-            margin-right: 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          gap: 4px;
+
+          .change-text {
+            font-size: 14px;
+            color: #666;
           }
-          
-          .child-info {
-            flex: 1;
-            
-            .child-name {
-              display: block;
-              font-size: 16px;
-              font-weight: 600;
-              color: #2d3748;
-              margin-bottom: 4px;
+        }
+      }
+    }
+
+    // 未选择子女卡片
+    .no-child-card {
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 2px dashed #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+
+      &:hover {
+        border-color: var(--nutui-color-primary, #667eea);
+        background: #f8f9ff;
+      }
+
+      .no-child-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        .no-child-text {
+          font-size: 14px;
+          color: #999;
+        }
+      }
+    }
+
+    // 已报名课程区域
+    .enrolled-courses-section {
+      margin-top: 24px;
+
+      .section-subtitle {
+        margin-bottom: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .enrolled-courses-list {
+        .enrolled-course-card {
+          margin-bottom: 12px;
+          border-radius: 12px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          background: #fff;
+          padding: 16px;
+
+          .course-content {
+
+            .course-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+
+              .course-name {
+                font-size: 16px;
+                font-weight: 600;
+                color: #333;
+              }
             }
-            
-            .child-grade {
-              display: block;
-              font-size: 14px;
-              color: #718096;
-              margin-bottom: 8px;
-            }
-            
-            .course-badge {
-              .enrolled-text {
-                font-size: 12px;
-                color: #4a5568;
+
+            .course-info {
+              .course-time {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 8px;
+
+                .course-date {
+                  font-size: 14px;
+                  color: #666;
+                  font-weight: 500;
+                }
+
+                .course-period {
+                  font-size: 14px;
+                  color: #999;
+                }
+              }
+
+              .course-details {
+                display: flex;
+                gap: 16px;
+
+                .course-coach,
+                .course-location {
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+
+                  .coach-text,
+                  .location-text {
+                    font-size: 12px;
+                    color: #666;
+                  }
+                }
               }
             }
           }
-          
-          .selected-indicator {
-            .selected-text {
-              background: var(--nutui-color-primary);
-              color: white;
-              padding: 4px 12px;
-              border-radius: 12px;
-              font-size: 12px;
-              font-weight: 500;
-            }
-          }
         }
+      }
+
+      .enrolled-courses-placeholder {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+        font-size: 14px;
       }
     }
   }
@@ -127,27 +240,27 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      
+
       .category-card {
         border-radius: 12px;
         transition: all 0.3s ease;
-        
+
         &:hover {
           transform: translateY(-4px);
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
         }
-        
+
         .category-content {
           padding: 20px 16px;
           text-align: center;
           position: relative;
-          
+
           .category-icon {
             display: block;
             font-size: 32px;
             margin-bottom: 12px;
           }
-          
+
           .category-name {
             display: block;
             font-size: 16px;
@@ -155,7 +268,7 @@
             color: #2d3748;
             margin-bottom: 4px;
           }
-          
+
           .category-count {
             display: block;
             font-size: 12px;
@@ -163,14 +276,14 @@
             margin-bottom: 8px;
             font-weight: 500;
           }
-          
+
           .category-desc {
             display: block;
             font-size: 12px;
             color: #718096;
             line-height: 1.4;
           }
-          
+
           .category-arrow {
             position: absolute;
             top: 16px;
@@ -187,32 +300,32 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      
+
       .course-card {
         border-radius: 12px;
         transition: all 0.3s ease;
-        
+
         &:hover {
           transform: translateY(-2px);
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
         }
-        
+
         .course-content {
           padding: 16px;
-          
+
           .course-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
-            
+
             .course-name {
               font-size: 16px;
               font-weight: 600;
               color: #2d3748;
               flex: 1;
             }
-            
+
             .course-level {
               background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
               color: white;
@@ -222,10 +335,10 @@
               font-weight: 500;
             }
           }
-          
+
           .course-info {
             margin-bottom: 12px;
-            
+
             .course-coach,
             .course-time,
             .course-price {
@@ -234,30 +347,30 @@
               color: #4a5568;
               margin-bottom: 4px;
             }
-            
+
             .course-price {
               color: var(--nutui-color-primary);
               font-weight: 600;
             }
           }
-          
+
           .course-stats {
             margin-bottom: 16px;
-            
+
             .course-capacity {
               display: block;
               font-size: 12px;
               color: #718096;
               margin-bottom: 8px;
             }
-            
+
             .course-progress {
               width: 100%;
               height: 4px;
               background: #e2e8f0;
               border-radius: 2px;
               overflow: hidden;
-              
+
               .progress-bar {
                 height: 100%;
                 background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -265,11 +378,11 @@
               }
             }
           }
-          
+
           .course-actions {
             display: flex;
             gap: 12px;
-            
+
             button {
               flex: 1;
               border-radius: 8px;
@@ -286,25 +399,25 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      
+
       .schedule-card {
         border-radius: 12px;
         transition: all 0.3s ease;
-        
+
         &:hover {
           transform: translateY(-2px);
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
         }
-        
+
         .schedule-content {
           padding: 16px;
-          
+
           .schedule-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
-            
+
             .schedule-course {
               font-size: 16px;
               font-weight: 600;
@@ -312,12 +425,12 @@
               flex: 1;
             }
           }
-          
+
           .schedule-info {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            
+
             .schedule-time {
               .schedule-date {
                 display: block;
@@ -326,24 +439,24 @@
                 font-weight: 500;
                 margin-bottom: 4px;
               }
-              
+
               .schedule-period {
                 display: block;
                 font-size: 12px;
                 color: #718096;
               }
             }
-            
+
             .schedule-details {
               text-align: right;
-              
+
               .schedule-coach,
               .schedule-location {
                 display: flex;
                 align-items: center;
                 gap: 4px;
                 margin-bottom: 4px;
-                
+
                 .coach-text,
                 .location-text {
                   font-size: 12px;
@@ -360,7 +473,7 @@
   .empty-state {
     text-align: center;
     padding: 40px 20px;
-    
+
     .empty-text {
       color: #a0aec0;
       font-size: 14px;
@@ -376,15 +489,15 @@
         padding: 16px 12px;
       }
     }
-    
+
     .categories-grid {
       grid-template-columns: 1fr;
     }
-    
+
     .schedule-info {
       flex-direction: column;
       gap: 12px;
-      
+
       .schedule-details {
         text-align: left;
       }
@@ -399,13 +512,13 @@
         padding: 12px 8px;
       }
     }
-    
+
     .child-content,
     .course-content,
     .schedule-content {
       padding: 12px;
     }
-    
+
     .course-actions {
       flex-direction: column;
     }

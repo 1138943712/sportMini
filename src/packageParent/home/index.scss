@@ -1,14 +1,15 @@
 .parent-home-page {
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding-bottom: 80px; // 为底部导航留出空间
+  padding: 10px 10px 80px 10px;
+  box-sizing: border-box;
 
   .loading-container {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 50vh;
-    
+
     .loading-text {
       color: #666;
       font-size: 16px;
@@ -20,7 +21,7 @@
     padding: 40px 20px 30px;
     color: white;
     position: relative;
-    
+
     &::after {
       content: '';
       position: absolute;
@@ -31,10 +32,10 @@
       background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
       border-radius: 20px 20px 0 0;
     }
-    
+
     .welcome-content {
       text-align: center;
-      
+
       .welcome-title {
         display: block;
         font-size: 28px;
@@ -42,7 +43,7 @@
         margin-bottom: 8px;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
-      
+
       .welcome-subtitle {
         display: block;
         font-size: 16px;
@@ -54,12 +55,12 @@
 
   .section {
     margin: 20px 16px;
-    
+
     .section-header {
       display: flex;
       align-items: center;
       margin-bottom: 16px;
-      
+
       .section-title {
         flex: 1;
         font-size: 18px;
@@ -67,18 +68,18 @@
         color: #2d3748;
         margin-left: 8px;
       }
-      
+
       .section-more {
         display: flex;
         align-items: center;
         gap: 4px;
-        
+
         .more-text {
           font-size: 14px;
-          color: #718096;
+          color: #FF8C00;
         }
       }
-      
+
       .view-calendar-btn {
         border-radius: 20px;
         padding: 6px 16px;
@@ -93,15 +94,17 @@
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       transition: all 0.3s ease;
-      
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+      border: 1px solid #FFC107;
+
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       }
-      
+
       .announcement-content {
         padding: 16px;
-        
+
         .announcement-title {
           display: block;
           font-size: 16px;
@@ -110,7 +113,7 @@
           margin-bottom: 8px;
           line-height: 1.4;
         }
-        
+
         .announcement-time {
           font-size: 12px;
           color: #718096;
@@ -124,22 +127,24 @@
       margin-bottom: 12px;
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      
+      background-color: #f8f9fa;
+      border: 1px solid #e2e8f0;
+
       .event-content {
         padding: 16px;
-        
+
         .event-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
           margin-bottom: 12px;
-          
+
           .event-title {
             font-size: 16px;
             font-weight: 600;
             color: #2d3748;
           }
-          
+
           .event-type {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -149,18 +154,18 @@
             font-weight: 500;
           }
         }
-        
+
         .event-info {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          
+
           .event-child {
             font-size: 14px;
-            color: #4a5568;
+            color: #8B4513;
             font-weight: 500;
           }
-          
+
           .event-time {
             font-size: 12px;
             color: #718096;
@@ -176,34 +181,36 @@
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       transition: all 0.3s ease;
-      
+      background-color: #f8f9fa;
+      border: 1px solid #e2e8f0;
+
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       }
-      
+
       .dynamic-content {
         padding: 16px;
-        
+
         .dynamic-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
           margin-bottom: 12px;
-          
+
           .dynamic-title {
             font-size: 16px;
             font-weight: 600;
             color: #2d3748;
             flex: 1;
           }
-          
+
           .dynamic-time {
             font-size: 12px;
             color: #718096;
           }
         }
-        
+
         .dynamic-text {
           display: block;
           font-size: 14px;
@@ -216,12 +223,12 @@
           -webkit-line-clamp: 2;
           -webkit-box-orient: vertical;
         }
-        
+
         .dynamic-footer {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          
+
           .dynamic-child,
           .dynamic-coach {
             font-size: 12px;
@@ -238,7 +245,7 @@
   .empty-state {
     text-align: center;
     padding: 40px 20px;
-    
+
     .empty-text {
       color: #a0aec0;
       font-size: 14px;
@@ -250,21 +257,21 @@
   .profile-preview {
     padding: 40px 20px;
     text-align: center;
-    
+
     .preview-title {
       font-size: 24px;
       font-weight: 600;
       color: #2d3748;
       margin-bottom: 12px;
     }
-    
+
     .preview-description {
       font-size: 16px;
       color: #718096;
       margin-bottom: 32px;
       line-height: 1.5;
     }
-    
+
     button {
       border-radius: 12px;
       height: 48px;
@@ -279,17 +286,18 @@
       background: white;
       border-top: 1px solid #e2e8f0;
       box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-      
+      z-index: 1000 !important;
+
       .nut-tabbar-item {
         &.nut-tabbar-item--active {
           color: var(--nutui-color-primary);
         }
-        
+
         .nut-tabbar-item__icon {
           font-size: 20px;
           margin-bottom: 4px;
         }
-        
+
         .nut-tabbar-item__title {
           font-size: 12px;
         }
@@ -303,7 +311,7 @@
       .nut-tabs-titles {
         display: none; // 隐藏顶部标签，使用底部导航
       }
-      
+
       .nut-tabs-content {
         padding: 0;
       }
@@ -311,55 +319,4 @@
   }
 }
 
-// 响应式设计
-@media (max-width: 768px) {
-  .parent-home-page {
-    .welcome-section {
-      padding: 30px 16px 20px;
-      
-      .welcome-title {
-        font-size: 24px;
-      }
-      
-      .welcome-subtitle {
-        font-size: 14px;
-      }
-    }
-    
-    .section {
-      margin: 16px 12px;
-      
-      .section-header {
-        .section-title {
-          font-size: 16px;
-        }
-      }
-    }
-  }
-}
 
-@media (max-width: 480px) {
-  .parent-home-page {
-    .welcome-section {
-      padding: 24px 12px 16px;
-      
-      .welcome-title {
-        font-size: 22px;
-      }
-    }
-    
-    .section {
-      margin: 12px 8px;
-    }
-    
-    .announcement-card,
-    .course-event-card,
-    .dynamic-card {
-      .announcement-content,
-      .event-content,
-      .dynamic-content {
-        padding: 12px;
-      }
-    }
-  }
-}

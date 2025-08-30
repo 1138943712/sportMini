@@ -55,7 +55,7 @@ const GymSelection: React.FC<GymSelectionProps> = ({
 
   const getData = () => {
     setLoading(true)
-   
+
 
     getGymList({ deptType: 2 })
       .then(res => {
@@ -122,7 +122,17 @@ const GymSelection: React.FC<GymSelectionProps> = ({
     onSelect?.(gym)
   }
 
-  const handleCall = (phone: string) => {
+  const handleCall = (e: any, phone: string) => {
+    e.stopPropagation()
+    if (!phone) {
+      Taro.showToast({
+        title: '联系电话不存在',
+        icon: 'error',
+        duration: 2000,
+      })
+      return
+    }
+
     Taro.makePhoneCall({
       phoneNumber: phone
     })
@@ -187,9 +197,13 @@ const GymSelection: React.FC<GymSelectionProps> = ({
             <View className="gym-card-content">
               <Image
                 src={addBaseUrl(gym.imageUrl) || require('@/assets/images/default-venue.svg')}
-                className="gym-image"
-                mode="aspectFill"
                 lazyLoad
+                style={{
+                  width: '100%',
+                  height: 200,
+                  objectFit: 'cover',
+                }}
+
               />
 
               <View className="gym-info">
@@ -232,7 +246,7 @@ const GymSelection: React.FC<GymSelectionProps> = ({
                       className="call-button"
                       size="small"
                       fill="outline"
-                      onClick={() => handleCall(gym.phone)}
+                      onClick={(e) => handleCall(e, gym.phone)}
                     >
                       <Phone size={14} />
                       <Text>电话</Text>

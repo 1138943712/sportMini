@@ -1,0 +1,256 @@
+.child-management-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 20px;
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+
+    .loading-text {
+      color: #999;
+      font-size: 14px;
+    }
+  }
+
+  .page-header {
+    background: #fff;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .page-title {
+          font-size: 18px;
+          font-weight: 600;
+          color: #333;
+        }
+      }
+    }
+  }
+
+  .children-list {
+    padding: 0 16px;
+
+    .child-card {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+      .child-content {
+        display: flex;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+
+        .child-avatar {
+          flex-shrink: 0;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: #fff;
+          font-weight: 600;
+        }
+
+        .child-info {
+          flex: 1;
+          min-width: 0;
+
+          .child-basic {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+
+            .child-name {
+              font-size: 16px;
+              font-weight: 600;
+              color: #333;
+            }
+
+            .child-gender {
+              font-size: 12px;
+              color: #666;
+              background: #f0f0f0;
+              padding: 2px 6px;
+              border-radius: 4px;
+            }
+          }
+
+          .child-details {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+
+            .child-age,
+            .child-grade {
+              font-size: 12px;
+              color: #666;
+              background: #f8f9fa;
+              padding: 2px 6px;
+              border-radius: 4px;
+            }
+          }
+
+          .child-school {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 2px;
+            display: block;
+          }
+
+          .child-hobby {
+            font-size: 12px;
+            color: #999;
+            display: block;
+          }
+        }
+
+        .child-actions {
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+
+      .empty-text {
+        font-size: 16px;
+        color: #999;
+        margin: 12px 0 4px;
+      }
+
+      .empty-desc {
+        font-size: 14px;
+        color: #ccc;
+      }
+    }
+  }
+
+  // 对话框样式覆盖
+  :global {
+    .nut-dialog {
+      .nut-dialog-content {
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+
+      .nut-form {
+        .nut-form-item {
+          margin-bottom: 16px;
+
+          .nut-form-item-label {
+            font-weight: 500;
+            color: #333;
+          }
+
+          .nut-input {
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 8px 12px;
+
+            &:focus {
+              border-color: var(--nutui-color-primary);
+            }
+          }
+
+          .picker-display {
+            padding: 8px 12px;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            background: #fff;
+            color: #333;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+
+            &:empty::before {
+              content: '请选择';
+              color: #999;
+            }
+          }
+        }
+      }
+    }
+
+    .nut-picker {
+      .nut-picker-panel {
+        max-height: 300px;
+      }
+    }
+  }
+
+  // 响应式设计
+  @media (max-width: 375px) {
+    .page-header {
+      padding: 12px;
+
+      .header-content {
+        .header-left {
+          .page-title {
+            font-size: 16px;
+          }
+        }
+      }
+    }
+
+    .children-list {
+      padding: 0 12px;
+
+      .child-card {
+        .child-content {
+          padding: 12px;
+          gap: 10px;
+
+          .child-info {
+            .child-basic {
+              .child-name {
+                font-size: 15px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 主题色适配
+.child-management-page {
+  --primary-color: #667eea;
+  --primary-light: #f0f2ff;
+  --primary-dark: #5a67d8;
+
+  .page-header {
+    .header-left {
+      .page-title {
+        color: var(--primary-color);
+      }
+    }
+  }
+
+  .child-card {
+    .child-content {
+      .child-avatar {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+      }
+    }
+  }
+}

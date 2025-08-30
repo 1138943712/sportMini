@@ -19,7 +19,10 @@ import useUserStore from '@/store/user'
 import EmptyPlaceholder from '@/components/EmptyPlaceholder'
 import { PayStatusDesc, PayStatusColor, OrderType, OrderTypeDesc } from '@/enums/common.enum'
 import { formatDate } from '@/utils/date'
+import { useAppStore } from '@/store/app' // 全局状态管理
+
 import './order-list.scss'
+
 
 interface OrderRecord {
   id: number
@@ -42,6 +45,9 @@ const OrderList = () => {
   const [activeTab, setActiveTab] = useState('0')
   const [pageNum, setPageNum] = useState(1)
   const [hasMore, setHasMore] = useState(true)
+  const { endpoint } = useAppStore()
+  console.log('endpoint', endpoint, useAppStore());
+
 
   // 获取URL参数并设置默认tab
   useEffect(() => {
@@ -235,7 +241,11 @@ const OrderList = () => {
       <View className='tabs-container'>
         <Tabs value={activeTab} onChange={handleTabChange}>
           <TabPane title='全部' value='0' />
-          <TabPane title='场地预订' value='1' />
+          {
+            // 家长端没有场地预订
+            endpoint.name !=='家长端' &&
+            <TabPane title='场地预订' value='1' />
+          }
           <TabPane title='课程报名' value='2' />
           <TabPane title='会员充值' value='3' />
           <TabPane title='商品订单' value='4' />

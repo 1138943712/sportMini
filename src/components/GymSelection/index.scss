@@ -5,7 +5,7 @@
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   min-height: 100vh;
   position: relative;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -17,7 +17,7 @@
     border-radius: 0 0 50px 50px;
     z-index: 0;
   }
-  
+
   > * {
     position: relative;
     z-index: 1;
@@ -33,7 +33,7 @@
   min-height: 60vh;
   gap: 20px;
   color: var(--nutui-gray-6);
-  
+
   .loading-text, .empty-text {
     font-size: 16px;
     font-weight: 500;
@@ -43,18 +43,18 @@
 .loading-dots {
   display: flex;
   gap: 8px;
-  
+
   .dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--nutui-primary-color);
     animation: loading-bounce 1.4s ease-in-out infinite both;
-    
+
     &:nth-child(1) {
       animation-delay: -0.32s;
     }
-    
+
     &:nth-child(2) {
       animation-delay: -0.16s;
     }
@@ -76,7 +76,7 @@
   text-align: center;
   margin-bottom: 32px;
   padding: 20px 0;
-  
+
   .header-title {
     font-size: 28px;
     font-weight: 700;
@@ -88,7 +88,7 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   .header-subtitle {
     font-size: 16px;
     color: var(--nutui-gray-6);
@@ -113,7 +113,7 @@
   border: 2px solid transparent;
   position: relative;
   cursor: pointer;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -126,30 +126,30 @@
     transition: opacity 0.3s ease;
     z-index: 0;
   }
-  
+
   &:hover {
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
     transform: translateY(-8px) scale(1.02);
-    
+
     &::before {
       opacity: 1;
     }
   }
-  
+
   &:active {
     transform: translateY(-4px) scale(1.01);
   }
-  
+
   &.gym-card-selected {
     border-color: var(--nutui-primary-color);
     box-shadow: 0 16px 48px rgba(41, 182, 246, 0.25);
     transform: translateY(-4px);
-    
+
     &::before {
       background: linear-gradient(135deg, rgba(41, 182, 246, 0.1) 0%, rgba(74, 144, 226, 0.05) 100%);
       opacity: 1;
     }
-    
+
     &::after {
       content: '✓';
       position: absolute;
@@ -198,37 +198,10 @@
   width: 100px;
   height: 100px;
   border-radius: 20px;
-  flex-shrink: 0;
-  object-fit: cover;
   background: linear-gradient(135deg, var(--nutui-gray-2) 0%, var(--nutui-gray-3) 100%);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border: 3px solid rgba(255, 255, 255, 0.8);
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(41, 182, 246, 0.1) 0%, rgba(74, 144, 226, 0.05) 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 1;
-  }
-  
-  &:hover {
-    transform: scale(1.08) rotate(2deg);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-    border-color: var(--nutui-primary-color);
-    
-    &::before {
-      opacity: 1;
-    }
-  }
 }
 
 .gym-info {
@@ -243,7 +216,7 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 4px;
-  
+
   .gym-name {
     font-size: 20px;
     font-weight: 700;
@@ -252,7 +225,7 @@
     line-height: 1.3;
     margin-right: 12px;
   }
-  
+
   .gym-status {
     .status-text {
       font-size: 12px;
@@ -295,11 +268,11 @@
   background: rgba(41, 182, 246, 0.05);
   border-radius: 12px;
   transition: background 0.3s ease;
-  
+
   &:hover {
     background: rgba(41, 182, 246, 0.1);
   }
-  
+
   .address-text {
     font-size: 14px;
     color: var(--nutui-gray-7);
@@ -313,13 +286,13 @@
   align-items: center;
   gap: 8px;
   padding: 6px 0;
-  
+
   .leader-label {
     font-size: 14px;
     color: var(--nutui-gray-6);
     font-weight: 500;
   }
-  
+
   .leader-text {
     font-size: 14px;
     color: var(--nutui-gray-8);
@@ -343,7 +316,7 @@
   display: flex;
   gap: 16px;
   margin-top: 16px;
-  
+
   .call-button {
     flex: 1;
     display: flex;
@@ -359,7 +332,7 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -370,23 +343,23 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
       transition: left 0.5s;
     }
-    
+
     &:hover {
       border-color: var(--nutui-primary-color);
       color: var(--nutui-primary-color);
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(41, 182, 246, 0.2);
-      
+
       &::before {
         left: 100%;
       }
     }
-    
+
     &:active {
       transform: translateY(0);
     }
   }
-  
+
   .select-button {
     flex: 2;
     height: 44px;
@@ -398,7 +371,7 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -409,25 +382,25 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
       transition: left 0.5s;
     }
-    
+
     &:hover {
       transform: translateY(-3px);
       box-shadow: 0 12px 32px rgba(41, 182, 246, 0.4);
-      
+
       &::before {
         left: 100%;
       }
     }
-    
+
     &:active {
       transform: translateY(-1px);
     }
-    
+
     &:disabled {
       opacity: 0.6;
       transform: none;
       box-shadow: none;
-      
+
       &:hover {
         transform: none;
         box-shadow: none;
@@ -441,52 +414,52 @@
   .gym-selection-container {
     background-color: var(--nutui-gray-9);
   }
-  
+
   .gym-card {
     background: var(--nutui-gray-8);
-    
+
     &.gym-card-selected {
       border-color: var(--nutui-primary-color);
     }
   }
-  
+
   .gym-selection-header {
     .header-title {
       color: var(--nutui-gray-1);
     }
-    
+
     .header-subtitle {
       color: var(--nutui-gray-4);
     }
   }
-  
+
   .gym-info {
     .gym-name {
       color: var(--nutui-gray-1);
     }
-    
+
     .gym-description {
       color: var(--nutui-gray-4);
     }
-    
+
     .address-text {
       color: var(--nutui-gray-3);
     }
-    
+
     .leader-text {
       color: var(--nutui-gray-2);
     }
-    
+
     .email-text {
       color: var(--nutui-gray-4);
     }
   }
-  
+
   .gym-actions {
     .call-button {
       border-color: var(--nutui-gray-6);
       color: var(--nutui-gray-3);
-      
+
       &:hover {
         border-color: var(--nutui-primary-color);
         color: var(--nutui-primary-color);
@@ -499,37 +472,37 @@
 @media (max-width: 480px) {
   .gym-selection-container {
     padding: 16px;
-    
+
     &::before {
       height: 150px;
       border-radius: 0 0 30px 30px;
     }
   }
-  
+
   .gym-selection-header {
     margin-bottom: 24px;
     padding: 16px 0;
-    
+
     .header-title {
       font-size: 24px;
     }
-    
+
     .header-subtitle {
       font-size: 14px;
     }
   }
-  
+
   .gym-list {
     gap: 16px;
   }
-  
+
   .gym-card {
     border-radius: 16px;
-    
+
     &:hover {
       transform: translateY(-4px) scale(1.01);
     }
-    
+
     &.gym-card-selected {
       &::after {
         top: 12px;
@@ -540,70 +513,67 @@
       }
     }
   }
-  
+
   .gym-card-content {
     padding: 16px;
     gap: 16px;
     flex-direction: column;
     text-align: center;
   }
-  
+
   .gym-image {
     width: 120px;
     height: 120px;
     align-self: center;
     border-radius: 16px;
     border-width: 2px;
-    
-    &:hover {
-      transform: scale(1.05) rotate(1deg);
-    }
+
   }
-  
+
   .gym-info {
     gap: 10px;
   }
-  
+
   .gym-header {
     flex-direction: column;
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
-    
+
     .gym-name {
       font-size: 18px;
       margin-right: 0;
       text-align: center;
     }
   }
-  
+
   .gym-description {
     font-size: 14px;
     padding: 10px;
     margin: 6px 0;
   }
-  
+
   .gym-address {
     flex-direction: column;
     gap: 6px;
     padding: 10px;
     text-align: center;
-    
+
     .address-text {
       font-size: 13px;
     }
   }
-  
+
   .gym-leader {
     justify-content: center;
     gap: 6px;
   }
-  
+
   .gym-actions {
     flex-direction: column;
     gap: 12px;
     margin-top: 12px;
-    
+
     .call-button,
     .select-button {
       flex: none;
@@ -611,13 +581,13 @@
       height: 40px;
       border-radius: 12px;
     }
-    
+
     .call-button {
       &:hover {
         transform: translateY(-1px);
       }
     }
-    
+
     .select-button {
       &:hover {
         transform: translateY(-2px);

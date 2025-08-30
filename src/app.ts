@@ -45,14 +45,14 @@ function App(props) {
           const currentPage = pages[pages.length - 1]
           console.log('currentPage', currentPage);
 
-          
+
           const currentRoute = currentPage?.route
-          
+
           // 检查是否是首次进入应用（通过检查是否有hasEnteredApp标识）
           const hasEnteredApp = Taro.getStorageSync('hasEnteredApp')
           // 检查是否是从体育馆选择页面跳转过来的
           const fromGymSelection = Taro.getStorageSync('fromGymSelection')
-          
+
           // 只有在入口页面或登录页面时，且是首次进入应用时，且不是从体育馆选择页面跳转过来的才自动跳转
           if ((currentRoute === 'pages/entrance/entrance' || currentRoute === 'pages/login/login') && !hasEnteredApp && !fromGymSelection) {
             try {
@@ -60,13 +60,13 @@ function App(props) {
               await fetchUserInfo()
               // 设置已进入应用标识
               Taro.setStorageSync('hasEnteredApp', true)
-              
+
               // 验证路由是否有效
               if (currentEndpoint.route && currentEndpoint.route.trim()) {
                 // 跳转到用户选择的端点页面，添加超时处理
                 await Promise.race([
                   Taro.reLaunch({ url: currentEndpoint.route }),
-                  new Promise((_, reject) => 
+                  new Promise((_, reject) =>
                     setTimeout(() => reject(new Error('reLaunch timeout')), 5000)
                   )
                 ])
@@ -81,7 +81,7 @@ function App(props) {
               try {
                 await Promise.race([
                   Taro.navigateTo({ url: currentEndpoint.route }),
-                  new Promise((_, reject) => 
+                  new Promise((_, reject) =>
                     setTimeout(() => reject(new Error('navigateTo timeout')), 3000)
                   )
                 ])
@@ -102,7 +102,7 @@ function App(props) {
         console.error('自动登录失败:', error)
       }
     }
-    
+
     // 延迟执行，确保页面已经加载
     setTimeout(checkAutoLogin, 100)
   }, []) // 移除 endpoint 依赖，避免重复触发

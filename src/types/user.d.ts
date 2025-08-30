@@ -26,7 +26,8 @@ declare namespace User {
   }
 
   interface LoginWxParams {
-   code: string
+   code: string,
+   userType: number; // 0-系统用户，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女
   }
   interface UpdateUserInfo {
     id: number;

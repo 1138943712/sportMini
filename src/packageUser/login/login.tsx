@@ -224,7 +224,8 @@ const Login = () => {
 
       // 调用后端微信登录API
       const result = await wechatLogin({
-        code: loginResult
+        code: loginResult,
+        userType: getUserType()
       })
 
       // 从响应结果中获取openid

@@ -3,24 +3,14 @@
   background-color: #f5f7fa;
   padding-bottom: 100rpx;
 
-  .page-header {
-    padding: 30rpx 32rpx;
-    background-color: #fff;
-    border-bottom: 1rpx solid #e2e8f0;
 
-    .page-title {
-      font-size: @rpx(18);
-      font-weight: 600;
-      color: #2d3748;
-    }
-  }
 
   .form-container {
     margin: 20rpx 32rpx;
     background-color: #fff;
     border-radius: 16rpx;
-    padding: 32rpx;
     box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
   }
 
   .form-item {
@@ -29,7 +19,6 @@
     .form-label {
       display: block;
       margin-bottom: 10rpx;
-      font-size: @rpx(14);
       color: #4a5568;
 
       &.required::after {
@@ -42,7 +31,6 @@
 
   .error-message {
     color: #ff4d4f;
-    font-size: @rpx(12);
     margin: -20rpx 0 20rpx 0;
     text-align: center;
   }
@@ -53,7 +41,6 @@
     .submit-btn {
       width: 100%;
       height: 80rpx;
-      font-size: @rpx(16);
       border-radius: 40rpx;
     }
   }
@@ -66,28 +53,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: @rpx(14);
     color: #718096;
   }
 }
 
-/* 适配Taro UI组件样式 */
-.at-input, .at-select, .at-date-picker, .at-upload {
-  width: 100%;
-}
 
-.at-input__input,
-.at-select__select,
-.at-date-picker__input {
-  height: 70rpx !important;
-  font-size: @rpx(14) !important;
-}
-
-.at-select__option {
-  font-size: @rpx(14) !important;
-}
 
 .at-upload__file {
   width: 160rpx !important;
- height: 16rpx !important;
+ height: 160rpx !important;
 }

@@ -47,7 +47,8 @@ export default defineAppConfig({
         "consumption-detail/consumption-detail",
         "consumption-records/consumption-records",
         "pay/pay",
-        "order-list/order-list"
+        "order-list/order-list",
+        "announcement-list/index"
       ]
     },
     {
@@ -76,19 +77,12 @@ export default defineAppConfig({
       root: "packageParent",
       pages: [
         "home/index",
-        "course-management/index",
-        "profile/index",
-        "announcement-detail/index",
+        "child-bind/index",
         "child-course-calendar/index",
-        "teaching-dynamics/index",
-        "child-selection/index",
-        "course-category/index",
-        "course-detail/index",
-        "course-registration/index",
-        "child-schedule/index",
         "child-management/index",
-        "account-management/index",
-        "my-orders/index"
+        "order-management/index",
+        "enrollment-management/index",
+        "notification-settings/index"
       ]
     }
   ],
