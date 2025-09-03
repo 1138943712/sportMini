@@ -229,23 +229,20 @@ const ParentMyModule = () => {
               title='订单管理'
               description='查看和管理所有订单'
               onClick={handleOrderManagement}
-            >
-              <Order size={20} color={themeColor} />
-            </Cell>
+              extra={<Order size={20} color={themeColor} />}
+            />
             <Cell
               title='身份选择'
               description='切换会员、家长、团体、教练身份'
               onClick={handleIdentitySelection}
-            >
-              <User size={20} color={themeColor} />
-            </Cell>
+              extra={<User size={20} color={themeColor} />}
+            />
             <Cell
               title='通知设置'
               description='管理报名和充值通知'
               onClick={handleNotificationSettings}
-            >
-              <Notice size={20} color={themeColor} />
-            </Cell>
+              extra={<Notice size={20} color={themeColor} />}
+            />
           </CellGroup>
         </View>
 
