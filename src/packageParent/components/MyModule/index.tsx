@@ -73,7 +73,8 @@ const ParentMyModule = () => {
     try {
       const response = await getMyOrderList({
         pageNum: 1,
-        pageSize: 10
+        pageSize: 10,
+        businessType: 0 // 所有类型
       })
 
       if (response && Array.isArray(response.records)) {
@@ -162,6 +163,13 @@ const ParentMyModule = () => {
     Taro.navigateTo({ url: '/packageParent/notification-settings/index' })
   }
 
+  // 处理身份选择点击
+  const handleIdentitySelection = () => {
+    Taro.navigateTo({
+      url: '/packageBusiness/identity-selection/identity-selection'
+    })
+  }
+
   useEffect(() => {
     fetchUserInfo()
   }, [])
@@ -220,24 +228,24 @@ const ParentMyModule = () => {
             <Cell
               title='订单管理'
               description='查看和管理所有订单'
-              icon={<Order size={20} color={themeColor} />}
-              isLink
               onClick={handleOrderManagement}
-            />
-            {/*<Cell*/}
-            {/*  title='我的报名'*/}
-            {/*  description='查看子女课程报名情况'*/}
-            {/*  icon={<Star size={20} color={themeColor} />}*/}
-            {/*  isLink*/}
-            {/*  onClick={handleMyRegistration}*/}
-            {/*/>*/}
+            >
+              <Order size={20} color={themeColor} />
+            </Cell>
+            <Cell
+              title='身份选择'
+              description='切换会员、家长、团体、教练身份'
+              onClick={handleIdentitySelection}
+            >
+              <User size={20} color={themeColor} />
+            </Cell>
             <Cell
               title='通知设置'
               description='管理报名和充值通知'
-              icon={<Notice size={20} color={themeColor} />}
-              isLink
               onClick={handleNotificationSettings}
-            />
+            >
+              <Notice size={20} color={themeColor} />
+            </Cell>
           </CellGroup>
         </View>
 

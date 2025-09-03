@@ -48,7 +48,8 @@ export default defineAppConfig({
         "consumption-records/consumption-records",
         "pay/pay",
         "order-list/order-list",
-        "announcement-list/index"
+        "announcement-list/index",
+        "identity-selection/identity-selection"
       ]
     },
     {

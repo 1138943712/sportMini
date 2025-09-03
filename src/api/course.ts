@@ -69,7 +69,7 @@ export const getCourseList = async (data: {
 }) => {
   return request({
     url: `/api/course/query`,
-    method: 'GET',
+    method: 'POST',
     data
   })
 }

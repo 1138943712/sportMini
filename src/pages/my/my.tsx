@@ -2,7 +2,7 @@ import React from "react";
 import NutList from "@/components/cusList";
 import { View, Text } from "@tarojs/components";
 import { Cell, CellGroup, Button } from '@nutui/nutui-react-taro'
-import { Clock, User, Wallet, Star } from '@nutui/icons-react-taro'
+import { Clock, User, Wallet, Star, Home, ArrowDotLeft, ArrowRight } from '@nutui/icons-react-taro'
 import { useTokenValidation } from '@/utils/useTokenCheck'
 import Taro from '@tarojs/taro'
 
@@ -46,7 +46,7 @@ function MyPage() {
       })
       return
     }
-    
+
     Taro.navigateTo({
       url: '/packageBusiness/consumption/consumption'
     })
@@ -69,26 +69,40 @@ function MyPage() {
     }
   }
 
+  // 身份选择功能
+  const handleIdentitySelection = () => {
+    Taro.navigateTo({
+      url: '/packageBusiness/identity-selection/identity-selection'
+    })
+  }
+
+  // 体育馆选择功能
+  const handleGymSelection = () => {
+    Taro.navigateTo({
+      url: '/pages/gym-selection/index'
+    })
+  }
+
   return (
     <View style={{ padding: '16px', background: '#f5f5f5', minHeight: '100vh' }}>
       {/* 用户信息区域 */}
-      <View style={{ 
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
-        borderRadius: '16px', 
-        padding: '20px', 
+      <View style={{
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        borderRadius: '16px',
+        padding: '20px',
         marginBottom: '16px',
         color: 'white'
       }}>
         {isLoggedIn ? (
           <View style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <View style={{ 
-              width: '60px', 
-              height: '60px', 
-              borderRadius: '50%', 
-              background: 'rgba(255,255,255,0.2)', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center' 
+            <View style={{
+              width: '60px',
+              height: '60px',
+              borderRadius: '50%',
+              background: 'rgba(255,255,255,0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
             }}>
               <User color="white" />
             </View>
@@ -99,22 +113,22 @@ function MyPage() {
           </View>
         ) : (
           <View style={{ textAlign: 'center' }}>
-            <View style={{ 
-              width: '60px', 
-              height: '60px', 
-              borderRadius: '50%', 
-              background: 'rgba(255,255,255,0.2)', 
-              display: 'flex', 
-              alignItems: 'center', 
+            <View style={{
+              width: '60px',
+              height: '60px',
+              borderRadius: '50%',
+              background: 'rgba(255,255,255,0.2)',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 12px'
             }}>
               <User color="white" />
             </View>
             <Text style={{ fontSize: '16px', fontWeight: '600', display: 'block', marginBottom: '8px' }}>您还未登录</Text>
-            <Button 
-              size="small" 
-              type="default" 
+            <Button
+              size="small"
+              type="default"
               style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}
               onClick={() => Taro.navigateTo({ url: '/packageUser/login/login' })}
             >
@@ -126,22 +140,38 @@ function MyPage() {
 
       {/* 功能菜单 */}
       <CellGroup style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '16px' }}>
-        <Cell 
-          title="消费记录" 
+        <Cell
+          title="身份选择"
+          description="切换家长端和商家端"
+          onClick={handleIdentitySelection}
+          style={{ cursor: 'pointer' }}
+        >
+          <ArrowRight />
+        </Cell>
+        <Cell
+          title="体育馆选择"
+          description="选择您要使用的体育馆"
+          onClick={handleGymSelection}
+          style={{ cursor: 'pointer' }}
+        >
+          <Home />
+        </Cell>
+        <Cell
+          title="消费记录"
           onClick={navigateToConsumption}
           style={{ cursor: 'pointer' }}
         >
           <Clock />
         </Cell>
-        <Cell 
-          title="我的钱包" 
+        <Cell
+          title="我的钱包"
           onClick={() => handleLoginRequired('查看钱包')}
           style={{ cursor: 'pointer' }}
         >
           <Wallet />
         </Cell>
-        <Cell 
-          title="我的收藏" 
+        <Cell
+          title="我的收藏"
           onClick={() => handleLoginRequired('查看收藏')}
           style={{ cursor: 'pointer' }}
         >
@@ -154,8 +184,8 @@ function MyPage() {
         <Text style={{ fontSize: '16px', fontWeight: '600', marginBottom: '12px', display: 'block' }}>我的项目</Text>
         <NutList fetchData={fetchData} renderItem={(item: ListItem) => {
           return (
-            <View style={{ 
-              padding: '12px', 
+            <View style={{
+              padding: '12px',
               borderBottom: '1px solid #f0f0f0',
               marginBottom: '8px'
             }}>

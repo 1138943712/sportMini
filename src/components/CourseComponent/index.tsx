@@ -15,7 +15,7 @@ const CourseComponent = () => {
   const { endpoint } = useAppStore()
   const { userInfo, fetchUserInfo } = useUserStore()
   const themeColor = endpoint?.color || '#29B6F6'
-  
+
   const [activeCategory, setActiveCategory] = useState(CourseCategory.ALL)
   const [searchKeyword, setSearchKeyword] = useState('')
   const [courses, setCourses] = useState<Course.Course[]>([])
@@ -31,23 +31,23 @@ const CourseComponent = () => {
     setLoading(true)
     try {
       // 使用getCourseList接口获取数据
-      const res = await getCourses({
+      const res = await getCourseList({
         pageNum: 1,
         pageSize: 50,
         keyword: searchKeyword,
-        courseCategory: activeCategory === CourseCategory.ALL ? undefined : activeCategory
+        courseCategory: activeCategory === CourseCategory.ALL ? '' : activeCategory
       })
-      
+
       let allCourses = []
       if (res?.records && res.records.length > 0) {
         allCourses = res.records
-      } 
-      
+      }
+
       // 如果API支持courseCategory参数，则不需要前端过滤
       // 否则根据选择的类别过滤课程
       let filteredCourses = allCourses
- 
-      
+
+
       setCourses(filteredCourses)
     } catch (error) {
       console.error('获取课程列表失败:', error)
@@ -77,7 +77,7 @@ const CourseComponent = () => {
   // 报名课程
   const handleEnroll = async (course: Course.Course, e: any) => {
     e.stopPropagation()
-    
+
     try {
       // 检查用户是否登录
       if (!userInfo) {
@@ -197,7 +197,7 @@ const CourseComponent = () => {
                     </Tag>
                   )}
                 </View>
-                
+
                 <View className='course-info'>
                   <View className='course-header'>
                     <Text className='course-title'>{course.courseName}</Text>
@@ -205,11 +205,11 @@ const CourseComponent = () => {
                       <Text className='course-price'>¥{course.price}</Text>
                     )}
                   </View>
-                  
+
                   <Text className='course-desc'>
                     {course.description || '精彩课程，等你来体验'}
                   </Text>
-                  
+
                   <View className='course-details'>
                     {course.coachName && (
                       <Text className='detail-item'>👨‍🏫 {course.coachName}</Text>
@@ -221,7 +221,7 @@ const CourseComponent = () => {
                       <Text className='detail-item'>⏰ {course.durationMinutes}分钟</Text>
                     )}
                   </View>
-                  
+
                   <View className='course-footer'>
                     <View className='student-info'>
                       {course.capacity && (
@@ -230,7 +230,7 @@ const CourseComponent = () => {
                         </Text>
                       )}
                     </View>
-                    
+
                     <Button
                       type='primary'
                       size='small'

@@ -178,7 +178,8 @@ const MyComponent = () => {
     try {
       const response = await getMyOrderList({
         pageNum: 1,
-        pageSize: 10
+        pageSize: 10,
+        businessType: 0 // 所有类型
       })
 
       if (response && Array.isArray(response.records)) {
@@ -237,6 +238,11 @@ const MyComponent = () => {
         <Text>加载中...</Text>
       </View>
     )
+  }
+  const handleIdentityClick = () => {
+    Taro.navigateTo({
+      url: '/packageBusiness/identity-selection/identity-selection'
+    })
   }
 
   return (
@@ -429,6 +435,19 @@ const MyComponent = () => {
           />
         </CellGroup>
       </View> */}
+      {/* 身份选择 */}
+      <View className='section'>
+        <View className='section-header'>
+          <Text className='section-title'>身份选择</Text>
+        </View>
+          <CellGroup>
+          <Cell
+            title='身份选择'
+            description='切换会员、家长、团体、教练身份'
+            onClick={handleIdentityClick}
+          />
+        </CellGroup>
+      </View>
     </View>
   )
 }

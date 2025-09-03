@@ -30,6 +30,7 @@ import { sendSmsCodeApi } from '@/api/common'
 const Login = () => {
   const { endpoint } = useAppStore()
   const [showRegister, setShowRegister] = useState(false)
+  const [showPhoneLogin, setShowPhoneLogin] = useState(false)
   const [loading, setLoading] = useState(false)
 
   // 表单数据
@@ -183,6 +184,8 @@ const Login = () => {
       // 从响应结果中获取token并存储
       const token = res?.token || res?.accessToken
       if (token) {
+        // 清除旧token，存储新token
+        Taro.removeStorageSync('token')
         Taro.setStorageSync('token', token)
       }
 
@@ -194,11 +197,15 @@ const Login = () => {
         duration: 2000
       })
 
-      // 获取选择的体育馆信息
+      // 获取选择的体育馆和身份信息
       const selectedGym = Taro.getStorageSync('selectedGym')
+      const selectedIdentity = Taro.getStorageSync('selectedIdentity')
 
-      // 登录成功后跳转到场地列表页面
-      if (selectedGym) {
+      // 登录成功后根据选择的身份跳转到对应页面
+      if (selectedIdentity && selectedIdentity.route) {
+        Taro.reLaunch({ url: selectedIdentity.route })
+      } else if (selectedGym) {
+        // 如果没有身份信息但有体育馆信息，跳转到场地列表页面
         Taro.reLaunch({ url: `/packageVenue/venue-list/index?gymId=${selectedGym.id}` })
       } else if (endpoint) {
         // 如果没有选择体育馆，跳转到默认端点页面
@@ -239,9 +246,11 @@ const Login = () => {
       // 检查是否有用户信息
       const user = result?.user
       if (user) {
-        // 如果有用户信息，从user对象中获取token并存储
+        // 如果有用户信息，从响应结果中获取token并存储
         const token = result?.token || user?.token
         if (token) {
+          // 清除旧token，存储新token
+          Taro.removeStorageSync('token')
           Taro.setStorageSync('token', token)
         }
 
@@ -251,18 +260,20 @@ const Login = () => {
           duration: 2000
         })
 
-        // 获取选择的体育馆信息
+        // 获取选择的体育馆和身份信息
         const selectedGym = Taro.getStorageSync('selectedGym')
+        const selectedIdentity = Taro.getStorageSync('selectedIdentity')
 
-        // 登录成功后跳转到场地列表页面
-        // if (selectedGym) {
-        //   Taro.reLaunch({ url: `/pages/venue-list/index?gymId=${selectedGym.id}` })
-        // } else if (endpoint) {
+        // 登录成功后根据选择的身份跳转到对应页面
+        if (selectedIdentity && selectedIdentity.route) {
+          Taro.reLaunch({ url: selectedIdentity.route })
+        } else if (selectedGym) {
+          // 如果没有身份信息但有体育馆信息，跳转到场地列表页面
+          Taro.reLaunch({ url: `/packageVenue/venue-list/index?gymId=${selectedGym.id}` })
+        } else if (endpoint?.route) {
           // 如果没有选择体育馆，跳转到默认端点页面
-          if(endpoint?.route) {
-            Taro.reLaunch({ url: endpoint.route })
-          }
-        // }
+          Taro.reLaunch({ url: endpoint.route })
+        }
       } else {
         // 如果没有用户信息，提示需要手机验证码登录
         Taro.showToast({
@@ -323,61 +334,8 @@ const Login = () => {
       {/* 登录表单 */}
       {!showRegister ? (
         <View className='login-content'>
-
-
-          {/* 验证码登录 */}
-          <CellGroup>
-            <Cell>
-              <Input
-                placeholder='请输入手机号'
-                value={formData.phone}
-                onChange={(value) => setFormData(prev => ({ ...prev, phone: value }))}
-              />
-            </Cell>
-            <Cell>
-              <Input
-                placeholder='请输入验证码'
-                value={formData.smsCode}
-                onChange={(value) => setFormData(prev => ({ ...prev, smsCode: value }))}
-              />
-              <Button
-                size='small'
-                type='primary'
-                disabled={countdown > 0}
-                onClick={sendSmsCode}
-                style={endpoint ? { backgroundColor: endpoint.color } : {}}
-              >
-                {countdown > 0 ? `${countdown}s` : '获取验证码'}
-              </Button>
-            </Cell>
-          </CellGroup>
-
-          {/* 登录按钮 */}
-          <View className='login-actions'>
-            <Button
-              type='primary'
-              block
-              loading={loading}
-              onClick={handleSmsLogin}
-              style={endpoint ? { backgroundColor: endpoint.color } : {}}
-            >
-              {loading ? '登录中...' : '登录'}
-            </Button>
-
-            {/* 跳过登录按钮 */}
-            <Button
-              type='default'
-              block
-              onClick={handleSkipLogin}
-              style={{ marginTop: '10px' }}
-            >
-              跳过登录，先看看
-            </Button>
-          </View>
-
-          {/* 微信登录 */}
+          {/* 微信登录 - 默认选项 */}
           <View className='wechat-login'>
-            <Divider>或</Divider>
             <Button
               type='default'
               block
@@ -387,24 +345,107 @@ const Login = () => {
               style={{
                 backgroundColor: '#07C160',
                 color: '#fff',
-                border: 'none'
+                border: 'none',
+                marginBottom: '20px'
               }}
             >
               微信登录
             </Button>
           </View>
 
-          {/* 注册链接 */}
-          {/* <View className='register-link'>
-            <Text>还没有账号？</Text>
-            <Text
-              className='link-text'
-              onClick={() => setShowRegister(true)}
-              style={endpoint ? { color: endpoint.color } : {}}
+          {/* 手机号登录选择按钮 */}
+          {!showPhoneLogin && (
+            <View className='phone-login-entry'>
+              <Button
+                type='default'
+                block
+                onClick={() => setShowPhoneLogin(true)}
+                style={{
+                  backgroundColor: '#f5f5f5',
+                  color: '#333',
+                  border: '1px solid #ddd',
+                  marginBottom: '20px'
+                }}
+              >
+                手机号登录
+              </Button>
+            </View>
+          )}
+
+          {/* 手机号登录表单 */}
+          {showPhoneLogin && (
+            <View className='phone-login-form' style={{ marginBottom: '20px' }}>
+              <CellGroup>
+                <Cell>
+                  <Input
+                    placeholder='请输入手机号'
+                    value={formData.phone}
+                    onChange={(value) => setFormData(prev => ({ ...prev, phone: value }))}
+                  />
+                </Cell>
+                <Cell>
+                  <Input
+                    placeholder='请输入验证码'
+                    value={formData.smsCode}
+                    onChange={(value) => setFormData(prev => ({ ...prev, smsCode: value }))}
+                  />
+                  <Button
+                    size='small'
+                    type='primary'
+                    disabled={countdown > 0}
+                    onClick={sendSmsCode}
+                    style={endpoint ? { backgroundColor: endpoint.color } : {}}
+                  >
+                    {countdown > 0 ? `${countdown}s` : '获取验证码'}
+                  </Button>
+                </Cell>
+              </CellGroup>
+              
+              <Button
+                type='primary'
+                block
+                loading={loading}
+                onClick={handleSmsLogin}
+                style={{
+                  marginTop: '15px',
+                  ...(endpoint ? { backgroundColor: endpoint.color } : {})
+                }}
+              >
+                {loading ? '登录中...' : '手机号登录'}
+              </Button>
+              
+              <Button
+                type='default'
+                block
+                onClick={() => setShowPhoneLogin(false)}
+                style={{
+                  marginTop: '10px',
+                  backgroundColor: 'transparent',
+                  color: '#999',
+                  border: 'none'
+                }}
+              >
+                返回微信登录
+              </Button>
+            </View>
+          )}
+
+          {/* 跳过登录按钮 */}
+          <View className='skip-login'>
+            <Button
+              type='default'
+              block
+              onClick={handleSkipLogin}
+              style={{
+                backgroundColor: 'transparent',
+                color: '#999',
+                border: 'none'
+              }}
             >
-              立即注册
-            </Text>
-          </View> */}
+              跳过登录，先看看
+            </Button>
+          </View>
+
         </View>
       ) : (
         /* 注册表单 */
@@ -414,6 +455,8 @@ const Login = () => {
           onBack={() => setShowRegister(false)}
         />
       )}
+
+
     </View>
   )
 }
