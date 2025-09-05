@@ -100,7 +100,7 @@ const MyComponent = () => {
           venueName: item.orderName || '未知场地',
           bookingDate: item.paymentTime || '',
           status: item.paymentStatus ,
-          createTime: formatDate(item.paymentTime),
+          createTime: formatDate(item.createTime),
           orderNo: item.orderNo,
 
         }))
@@ -138,7 +138,7 @@ const MyComponent = () => {
           id: item.businessId,
           courseName: item.orderName || '未知课程',
           status: item.paymentStatus,
-          createTime: formatDate(item.paymentTime),
+          createTime: formatDate(item.createTime),
           orderNo: item.orderNo,
 
         }))
@@ -179,7 +179,7 @@ const MyComponent = () => {
       const response = await getMyOrderList({
         pageNum: 1,
         pageSize: 10,
-        businessType: 0 // 所有类型
+        businessType: '' // 所有类型
       })
 
       if (response && Array.isArray(response.records)) {
@@ -350,7 +350,7 @@ const MyComponent = () => {
               <Cell
                 key={enroll.id}
                 title={enroll.courseName}
-                description={`报名日期：${enroll.createTime}`}
+                description={`报名日期：${enroll?.createTime}`}
                 extra={
                   <>
                     <Tag

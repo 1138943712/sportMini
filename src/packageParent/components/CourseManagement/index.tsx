@@ -4,6 +4,7 @@ import { View, Text } from '@tarojs/components'
 import { Tabs, TabPane, Button, Avatar, Badge, ConfigProvider } from '@nutui/nutui-react-taro'
 import { User, ArrowRight, Location } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
+import useUserStore from '@/store/user'
 import { Children } from '@/types/child'
 import { searchChildApi } from '@/api/child'
 import ChildSelectionPopup from '../ChildSelectionPopup'
@@ -53,6 +54,7 @@ interface Schedule {
 
 const CourseManagementPage = () => {
   const { endpoint } = useAppStore()
+  const { userInfo } = useUserStore()
   const themeColor = endpoint?.color || '#667eea'
 
   const [selectedChild, setSelectedChild] = useState<Children | null>(null)
@@ -234,6 +236,29 @@ const CourseManagementPage = () => {
       case 'cancelled': return '#ff4d4f'
       default: return '#d9d9d9'
     }
+  }
+
+  // 检查登录状态
+  const token = Taro.getStorageSync('token')
+  if (!token || !userInfo) {
+    return (
+      <View className="course-management-page">
+        <View className="login-required-container">
+          <View className="login-prompt">
+            <User size="48" color="#ccc" />
+            <Text className="login-prompt-text">请先登录</Text>
+            <Text className="login-prompt-desc">登录后可以查看课程管理功能</Text>
+            <Button 
+              type="primary" 
+              className="login-btn"
+              onClick={() => Taro.navigateTo({ url: '/packageUser/login/login' })}
+            >
+              立即登录
+            </Button>
+          </View>
+        </View>
+      </View>
+    )
   }
 
   if (loading) {

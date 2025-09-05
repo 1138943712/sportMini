@@ -11,16 +11,16 @@ import { table } from 'console'
 
 const rechargeAmounts = [
   { amount: 100, bonus: 0, desc: '充值100元' },
-  { amount: 200, bonus: 20, desc: '充值200元，赠送20元' },
-  { amount: 500, bonus: 80, desc: '充值500元，赠送80元' },
-  { amount: 1000, bonus: 200, desc: '充值1000元，赠送200元' },
-  { amount: 2000, bonus: 500, desc: '充值2000元，赠送500元' },
-  { amount: 5000, bonus: 1500, desc: '充值5000元，赠送1500元' }
+  { amount: 200, bonus: 20, desc: '充值200元' },
+  { amount: 500, bonus: 80, desc: '充值500元' },
+  { amount: 1000, bonus: 200, desc: '充值1000元' },
+  { amount: 2000, bonus: 500, desc: '充值2000元' },
+  { amount: 5000, bonus: 1500, desc: '充值5000元' }
 ]
 
 const payMethods = [
   { key: 'wechat', name: '微信支付', icon: require('@/assets/images/wechatPay.svg') },
-  { key: 'alipay', name: '支付宝', icon: '💳' }
+  // { key: 'alipay', name: '支付宝', icon: '💳' }
 ]
 
 const MemberRecharge: React.FC = () => {

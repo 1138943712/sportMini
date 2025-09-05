@@ -8,6 +8,8 @@ import { useTokenValidation } from '@/utils/useTokenCheck'
 import { addBaseUrl } from '@/utils/tools'
 import './index.scss'
 import { getGymList } from '@/api/dept'
+import {useAppStore} from "@/store/app";
+
 
 const VenueList: React.FC = () => {
   // 检查token状态（不强制跳转）
@@ -18,6 +20,7 @@ const VenueList: React.FC = () => {
   const [searchValue, setSearchValue] = useState('')
   const [page, setPage] = useState(1)
   const [hasMore, setHasMore] = useState(true)
+  const selectGym = Taro.getStorageSync('selectedGym')
 
   // 获取体育馆列表
   const fetchVenues = async (pageNum = 1, keyword = '', gymId = '') => {
@@ -26,7 +29,9 @@ const VenueList: React.FC = () => {
       const params: any = {
         page: pageNum,
         size: 10,
-        keyword
+        keyword,
+        deptId:selectGym.id
+
       }
 
       // 如果有gymId，添加到参数中
@@ -51,7 +56,8 @@ const VenueList: React.FC = () => {
         createBy: venue.createBy || '',
         createTime: venue.createTime || '',
         updateBy: venue.updateBy || '',
-        updateTime: venue.updateTime || ''
+        updateTime: venue.updateTime || '',
+        address: venue.address || selectGym.deptName
       }))
 
       if (pageNum === 1) {
@@ -174,7 +180,7 @@ const VenueList: React.FC = () => {
 
                 <View className='venue-dept'>
                   <Location size={12} color='#999' />
-                  <Text className='dept-text'>{venue.deptName}</Text>
+                  <Text className='dept-text'>{venue.address}</Text>
                 </View>
 
                 {venue.description && (

@@ -20,14 +20,14 @@ export const endpoints: Endpoint[] = [
     description: '管理会员信息、预约服务',
     route: '/packageMember/member/member'
   },
-  {
-    id: 2,
-    name: '家长端',
-    color: '#FFB74D',
-    icon: 'home',
-    description: '查看孩子课程、消费记录',
-    route: '/packageParent/home/index'
-  },
+  // {
+  //   id: 2,
+  //   name: '家长端',
+  //   color: '#FFB74D',
+  //   icon: 'home',
+  //   description: '查看孩子课程、消费记录',
+  //   route: '/packageParent/home/index'
+  // },
   // {
   //   id: 3,
   //   name: '团体端',

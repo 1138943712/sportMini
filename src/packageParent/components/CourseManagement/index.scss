@@ -14,6 +14,48 @@
     }
   }
 
+  // 登录提示样式
+  .login-required-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+    padding: 20px;
+
+    .login-prompt {
+      text-align: center;
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      max-width: 320px;
+      width: 100%;
+
+      .login-prompt-text {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin: 16px 0 8px;
+      }
+
+      .login-prompt-desc {
+        display: block;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+        margin-bottom: 24px;
+      }
+
+      .login-btn {
+        width: 100%;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+
   .course-tabs {
     background: white;
 

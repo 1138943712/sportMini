@@ -20,9 +20,9 @@ const Entrance = () => {
     // 清除之前的信息
     Taro.removeStorageSync('fromGymSelection');
     Taro.removeStorageSync('selectedIdentity');
-    Taro.removeStorageSync('selectedGym');
+    // Taro.removeStorageSync('selectedGym');
     Taro.removeStorageSync('token');
-    
+
     setEndpoint(selected);
 
     // 保存选择的身份类型
@@ -52,39 +52,39 @@ const Entrance = () => {
     }
 
     Taro.vibrateShort({ type: 'light' });
-    
-    // 跳转到身份选择页面，而不是直接跳转到登录页面
+
     Taro.navigateTo({
-      url: '/packageBusiness/identity-selection/identity-selection'
-    }).then(() => {
-      Taro.showToast({
-        title: `已选择：${selected.name}`,
-        icon: 'success',
-        duration: 1500,
-      });
-      
-      // 延迟跳转到首页并清除当前路由栈
-      setTimeout(() => {
-        // 检查是否有选择的体育馆，如果有则跳转到首页
-        const currentGym = Taro.getStorageSync('selectedGym');
-        if (currentGym) {
-          // 使用 reLaunch 清除所有页面栈，跳转到首页
-          Taro.reLaunch({
-            url: selected.route || '/packageMember/member/member' // 使用身份对应的首页或默认首页
-          }).catch((error) => {
-            console.error('跳转到首页失败:', error);
-          });
-        }
-      }, 1000); // 延迟1秒让用户看到成功提示
-    }).catch((error) => {
-      console.error('页面跳转失败:', error);
-      Taro.showToast({
-        title: '页面跳转失败，请重试',
-        icon: 'error',
-        duration: 2000,
-      });
-    });
-    
+      url: '/packageUser/login/login'
+    })
+    //   .then(() => {
+    //     Taro.showToast({
+    //       title: `已选择：${selected.name}`,
+    //       icon: 'success',
+    //       duration: 1500,
+    //     });
+    //
+    //     // 延迟跳转到首页并清除当前路由栈
+    //     setTimeout(() => {
+    //       // 检查是否有选择的体育馆，如果有则跳转到首页
+    //       const currentGym = Taro.getStorageSync('selectedGym');
+    //       if (currentGym) {
+    //         // 使用 reLaunch 清除所有页面栈，跳转到首页
+    //         Taro.reLaunch({
+    //           url: selected.route || '/packageMember/member/member' // 使用身份对应的首页或默认首页
+    //         }).catch((error) => {
+    //           console.error('跳转到首页失败:', error);
+    //         });
+    //       }
+    //     }, 1000); // 延迟1秒让用户看到成功提示
+    //   }).catch((error) => {
+    //   console.error('页面跳转失败:', error);
+    //   Taro.showToast({
+    //     title: '页面跳转失败，请重试',
+    //     icon: 'error',
+    //     duration: 2000,
+    //   });
+    // });
+
     // 保存最后选择的端点名称
     Taro.setStorageSync('lastEndpoint', selected.name);
     setLastSelected(selected.name);
@@ -95,9 +95,9 @@ const Entrance = () => {
     // 清除之前的信息（页面加载时清除）
     Taro.removeStorageSync('fromGymSelection');
     Taro.removeStorageSync('selectedIdentity');
-    Taro.removeStorageSync('selectedGym');
+    // Taro.removeStorageSync('selectedGym');
     Taro.removeStorageSync('token');
-    
+
     let last = ''
     try {
       last = Taro.getStorageSync('lastEndpoint')
@@ -128,9 +128,10 @@ const Entrance = () => {
     const handlePageShow = () => {
       const currentGym = Taro.getStorageSync('selectedGym');
       const currentIdentity = Taro.getStorageSync('selectedIdentity');
-      
+      const token = Taro.getStorageSync('token');
+
       // 如果有选择的体育馆和身份，跳转到首页
-      if (currentGym && currentIdentity) {
+      if (currentGym && currentIdentity && token) {
         setTimeout(() => {
           Taro.reLaunch({
             url: currentIdentity.route || '/packageMember/member/member'

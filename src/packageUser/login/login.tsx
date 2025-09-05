@@ -10,7 +10,7 @@ import {
   Divider,
   Dialog,
   Form,
-  FormItem
+  FormItem, Image
 } from '@nutui/nutui-react-taro'
 import {
   User,
@@ -22,10 +22,12 @@ import {
   Close,
 } from '@nutui/icons-react-taro'
 import RegisterForm from '@/components/RegisterForm/RegisterForm'
-import { login, wechatLogin } from '@/api/user'
+import { login, wechatLogin, register } from '@/api/user'
+import { sendSmsCodeApi } from '@/api/common'
+import { chooseImage, uploadFile } from '@/utils/upload'
+import { addBaseUrl } from '@/utils/tools'
 
 import './login.scss'
-import { sendSmsCodeApi } from '@/api/common'
 
 const Login = () => {
   const { endpoint } = useAppStore()
@@ -41,6 +43,16 @@ const Login = () => {
 
   // 验证码倒计时
   const [countdown, setCountdown] = useState(0)
+
+  // 注册表单数据
+  const [registerData, setRegisterData] = useState({
+    phone: '',
+    smsCode: '',
+    nickname: '',
+    avatar: ''
+  })
+  const [registerCountdown, setRegisterCountdown] = useState(0)
+  const [registerLoading, setRegisterLoading] = useState(false)
 
   useEffect(() => {
     // 设置导航栏颜色
@@ -120,7 +132,65 @@ const Login = () => {
     }
   }
 
+  // 注册验证码发送
+  const sendRegisterSmsCode = async () => {
+    if (!registerData.phone) {
+      Taro.showToast({ title: '请输入手机号', icon: 'none', duration: 2000 })
+      return
+    }
+    if (!/^1[3-9]\d{9}$/.test(registerData.phone)) {
+      Taro.showToast({ title: '请输入正确的手机号', icon: 'none', duration: 2000 })
+      return
+    }
+    setRegisterLoading(true)
+    try {
+      const res = await sendSmsCodeApi({
+        phone: registerData.phone,
+        type: 'register'
+      })
+      setRegisterCountdown(60)
+      if (process.env.NODE_ENV === 'development') {
+        setRegisterData({ ...registerData, smsCode: res })
+      }
+      const timer = setInterval(() => {
+        setRegisterCountdown(prev => {
+          if (prev <= 1) {
+            clearInterval(timer)
+            return 0
+          }
+          return prev - 1
+        })
+      }, 1000)
+      Taro.showToast({ title: '验证码已发送', icon: 'success', duration: 2000 })
+    } catch {
+      Taro.showToast({ title: '发送失败，请重试', icon: 'none', duration: 2000 })
+    } finally {
+      setRegisterLoading(false)
+    }
+  }
 
+  // 注册头像上传
+  const handleRegisterAvatarUpload = async () => {
+    setRegisterLoading(true)
+    try {
+      const imagePaths = await chooseImage(1)
+      if (imagePaths.length > 0) {
+        // 可根据实际情况上传到服务器
+        // const uploadUrl = await uploadFile({ ... })
+        setRegisterData(prev => ({
+          ...prev,
+          avatar: addBaseUrl(imagePaths[0])
+        }))
+        Taro.showToast({ title: '头像已选择', icon: 'success', duration: 1500 })
+      }
+    } catch {
+      Taro.showToast({ title: '头像选择失败', icon: 'none', duration: 2000 })
+    } finally {
+      setRegisterLoading(false)
+    }
+  }
+
+  // 获取用户类型
   const getUserType = () => {
     if (!endpoint) return 1
     // 根据endpoint.id来判断用户类型
@@ -170,7 +240,6 @@ const Login = () => {
 
     setLoading(true)
     try {
-      // TODO: 调用验证码登录API
       await handleWechatLogin()
       const res = await login({
         phone: formData.phone,
@@ -237,7 +306,6 @@ const Login = () => {
 
       // 从响应结果中获取openid
       const openid = result?.openId || result?.user?.openId
-      console.log('openid', result)
       if (openid) {
         // 可以将openid存储到本地或状态中，供后续使用
         Taro.setStorageSync('openid', openid)
@@ -276,11 +344,11 @@ const Login = () => {
         }
       } else {
         // 如果没有用户信息，提示需要手机验证码登录
-        Taro.showToast({
-          title: '请使用手机验证码登录',
-          icon: 'none',
-          duration: 2000
-        })
+        // Taro.showToast({
+        //   title: '请使用手机验证码登录',
+        //   icon: 'none',
+        //   duration: 2000
+        // })
         // 切换到验证码登录模式
         // setLoginType('sms')
       }
@@ -319,6 +387,32 @@ const Login = () => {
     //   // 默认跳转到体育馆选择页面
     //   Taro.reLaunch({ url: '/pages/gym-selection/index' })
     // }
+  }
+
+  // 注册提交
+  const handleRegister = async () => {
+    const { phone, smsCode, nickname, avatar } = registerData
+    if (!phone || !smsCode || !nickname) {
+      Taro.showToast({ title: '请填写完整信息', icon: 'none', duration: 2000 })
+      return
+    }
+    setRegisterLoading(true)
+    try {
+      handleWechatLogin()
+      await register({
+        phone,
+        code: smsCode,
+        nickname,
+        avatar,
+        userType: getUserType(),
+        openId: Taro.getStorageSync('openid')
+      })
+      handleRegisterSuccess()
+    } catch {
+      Taro.showToast({ title: '注册失败，请重试', icon: 'none', duration: 2000 })
+    } finally {
+      setRegisterLoading(false)
+    }
   }
 
   return (
@@ -400,7 +494,7 @@ const Login = () => {
                   </Button>
                 </Cell>
               </CellGroup>
-              
+
               <Button
                 type='primary'
                 block
@@ -413,7 +507,7 @@ const Login = () => {
               >
                 {loading ? '登录中...' : '手机号登录'}
               </Button>
-              
+
               <Button
                 type='default'
                 block
@@ -446,14 +540,146 @@ const Login = () => {
             </Button>
           </View>
 
+          {/* 注册新账号按钮 */}
+          <Button
+            type='default'
+            block
+            onClick={() => setShowRegister(true)}
+            style={{
+              backgroundColor: '#f5f5f5',
+              color: '#333',
+              border: '1px solid #ddd',
+              marginTop: '20px'
+            }}
+          >
+            注册新账号
+          </Button>
         </View>
       ) : (
-        /* 注册表单 */
-        <RegisterForm
-          endpoint={endpoint}
-          onSuccess={handleRegisterSuccess}
-          onBack={() => setShowRegister(false)}
-        />
+        // 注册表单
+        <View className='register-form'>
+          <CellGroup>
+            <Cell>
+              <Input
+                placeholder='请输入手机号'
+                value={registerData.phone}
+                onChange={value => setRegisterData(prev => ({ ...prev, phone: value }))}
+              />
+            </Cell>
+            <Cell>
+              <Input
+                placeholder='请输入验证码'
+                value={registerData.smsCode}
+                onChange={value => setRegisterData(prev => ({ ...prev, smsCode: value }))}
+              />
+              <Button
+                size='small'
+                type='primary'
+                disabled={registerCountdown > 0}
+                onClick={sendRegisterSmsCode}
+                style={endpoint ? { backgroundColor: endpoint.color } : {}}
+              >
+                {registerCountdown > 0 ? `${registerCountdown}s` : '获取验证码'}
+              </Button>
+            </Cell>
+            <Cell>
+              <Input
+                placeholder='请输入昵称'
+                value={registerData.nickname}
+                onChange={value => setRegisterData(prev => ({ ...prev, nickname: value }))}
+                maxLength={20}
+              />
+            </Cell>
+            <Cell>
+              <View style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+                {registerData.avatar ? (
+                  <View style={{ marginRight: '15px', position: 'relative' }}>
+                    <img
+                      src={registerData.avatar}
+                      style={{
+                        width: 60,
+                        height: 60,
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        border: '1px solid #eaeaea'
+                      }}
+                    />
+                    <View
+                      style={{
+                        position: 'absolute',
+                        bottom: 0,
+                        right: 0,
+                        backgroundColor: '#fff',
+                        borderRadius: '50%',
+                        padding: '2px',
+                        border: '1px solid #eaeaea'
+                      }}
+                      onClick={handleRegisterAvatarUpload}
+                    >
+                      <Image
+                        src={require('@/assets/images/camera.png')}
+                        style={{ width: 20, height: 20 }}
+                      />
+                    </View>
+                  </View>
+                ) : (
+                  <View
+                    style={{
+                      width: 60,
+                      height: 60,
+                      borderRadius: '50%',
+                      backgroundColor: '#f5f5f5',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      marginRight: '15px',
+                      border: '1px dashed #ccc'
+                    }}
+                    onClick={handleRegisterAvatarUpload}
+                  >
+                    <img
+                      src={require('@/assets/images/camera.png')}
+                      style={{ width: 24, height: 24, opacity: 0.6 }}
+                    />
+                  </View>
+                )}
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: '14px', color: '#666' }}>
+                    {registerData.avatar ? '点击头像更换' : '请上传您的头像'}
+                  </Text>
+                  <Text style={{ fontSize: '12px', color: '#999', display: 'block', marginTop: '4px' }}>
+                    支持JPG、PNG格式
+                  </Text>
+                </View>
+              </View>
+            </Cell>
+          </CellGroup>
+          <Button
+            type='primary'
+            block
+            loading={registerLoading}
+            onClick={handleRegister}
+            style={{
+              marginTop: '15px',
+              ...(endpoint ? { backgroundColor: endpoint.color } : {})
+            }}
+          >
+            {registerLoading ? '注册中...' : '注册'}
+          </Button>
+          <Button
+            type='default'
+            block
+            onClick={() => setShowRegister(false)}
+            style={{
+              marginTop: '10px',
+              backgroundColor: 'transparent',
+              color: '#999',
+              border: 'none'
+            }}
+          >
+            返回登录
+          </Button>
+        </View>
       )}
 
 
