@@ -26,3 +26,11 @@ export const memberOpenCard = async (data: Member.OpenCard) => {
     data
   })
 }
+// 会员签到
+export const memberCheckIn = async (data: { userId: number; }) => {
+  return request({
+    url: '/api/member/checkin/doCheckin',
+    method: 'POST',
+    data
+  })
+}

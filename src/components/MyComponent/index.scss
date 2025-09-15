@@ -1,3 +1,8 @@
+:root {
+  .nut-cell-extra {
+    flex: 0.5;
+  }
+}
 .my-component {
   min-height: 100vh;
   padding-bottom: 160rpx;
@@ -32,7 +37,7 @@
 
     .user-info-card {
       background: rgba(255, 255, 255, 0.98);
-      border-radius: 30rpx;
+      border-radius: 16rpx;
       padding: 48rpx;
       box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.12);
       backdrop-filter: blur(20rpx);
@@ -82,7 +87,7 @@
 
         .edit-btn {
           padding: 24rpx;
-          border-radius: 24rpx;
+          border-radius: 16rpx;
           background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
@@ -100,7 +105,7 @@
   .section {
     background: rgba(255, 255, 255, 0.95);
     margin: 16rpx 0;
-    border-radius: 32rpx;
+    border-radius: 16rpx;
     overflow: hidden;
     box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(20rpx);

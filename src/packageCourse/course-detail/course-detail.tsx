@@ -7,6 +7,8 @@ import { getCourseDetail, enrollCourse } from '@/api/course'
 import useUserStore from '@/store/user'
 import './course-detail.scss'
 import {PayType} from '@/enums/common.enum'
+import {signInCourse} from '@/api/course'
+import {formatDate} from "@/utils/date";
 
 
 
@@ -18,6 +20,7 @@ const CourseDetail: React.FC = () => {
   const [enrolling, setEnrolling] = useState(false)
   const [favorite, setFavorite] = useState(false)
   const [followed, setFollowed] = useState(false)
+  const [isBuy,setIsBuy] = useState(false)
 
   // 获取课程详情
   const loadCourseDetail = async () => {
@@ -97,9 +100,32 @@ const CourseDetail: React.FC = () => {
       setEnrolling(false)
     }
   }
+  // 签到
+  const handleCheckoutCourse =  () => {
+    const postData = {
+      id: Number(router.params.checkId),
+      courseId: course?.id || 0,
+      userName:course?.name,
+      userId: Number(userInfo?.id || 0),
+      courseName: course?.courseName,
+      attendanceTime: formatDate(new Date()),
+      attendanceType: 1,
+      userType: 1
+
+    }
+    signInCourse(postData).then(res => {
+      console.log(res)
+    })
+  }
 
   useEffect(() => {
     loadCourseDetail()
+    const checkId = router.params.checkId
+    if (checkId) {
+      setIsBuy(true)
+    }else {
+      setIsBuy(false)
+    }
     // 获取用户信息
     if (!userInfo) {
       fetchUserInfo()
@@ -227,16 +253,27 @@ const CourseDetail: React.FC = () => {
 
       {/* 底部预约按钮 */}
       <View className='cd-bottom-bar'>
-        <Button
-          className='cd-book-btn'
-          type='primary'
-          block
-          loading={enrolling}
-          onClick={handleEnrollCourse}
-        >
-          <User size={18} style={{ marginRight: 8 }} />
-          {enrolling ? '报名中...' : '立即预约'}
-        </Button>
+        {
+          isBuy?<Button
+            className='cd-book-btn'
+            type='primary'
+            block
+            onClick={handleCheckoutCourse}
+          >
+            <User size={18} style={{ marginRight: 8 }} />
+            签到
+
+          </Button> :  <Button
+            className='cd-book-btn'
+            type='primary'
+            block
+            loading={enrolling}
+            onClick={handleEnrollCourse}
+          >
+            <User size={18} style={{ marginRight: 8 }} />
+            {enrolling ? '报名中...' : '立即预约'}
+          </Button>
+        }
       </View>
     </View>
   )

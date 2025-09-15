@@ -13,8 +13,6 @@ import {
 } from '@nutui/nutui-react-taro'
 import {
   User,
-  Location,
-  Service,
   ArrowRight,
   Setting,
   Phone,
@@ -56,6 +54,7 @@ interface EnrollRecord {
   createTime: string
   endTime: string
   orderNo: string
+  checkId?: number
 
 }
 
@@ -126,20 +125,22 @@ const MyComponent = () => {
 
     setLoadingEnrolls(true)
     try {
-     const response = await getMyOrderList({
+     const response = await getCourseEnrollList({
         pageNum: 1,
         pageSize: 10,
-        businessType: OrderType.COURSE,
+        userId: userInfo.id,
+        userType: 1,
+        enrollmentStatus:''
       })
 
       if (response && Array.isArray(response.records)) {
         // 转换API返回的数据格式为组件需要的格式
         const enrolls: EnrollRecord[] = response.records.map((item: any) => ({
-          id: item.businessId,
-          courseName: item.orderName || '未知课程',
+          id: item.courseId,
+          courseName: item.courseName || '未知课程',
           status: item.paymentStatus,
-          createTime: formatDate(item.createTime),
-          orderNo: item.orderNo,
+          createTime: formatDate(item.startTime),
+          checkId: item.id,
 
         }))
         setEnrollRecords(enrolls)
@@ -166,7 +167,9 @@ const MyComponent = () => {
 
   // 处理报名记录点击
   const handleEnrollClick = (enroll: EnrollRecord) => {
-    Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${enroll.orderNo}&orderType=course` })
+    Taro.navigateTo({
+      url: `/packageCourse/course-detail/course-detail?id=${enroll.id}&checkId=${enroll.checkId}`
+    })
 
   }
 
@@ -353,12 +356,6 @@ const MyComponent = () => {
                 description={`报名日期：${enroll?.createTime}`}
                 extra={
                   <>
-                    <Tag
-
-                      color={PayStatusColor[enroll.status]}
-                    >
-                      {PayStatusDesc[enroll.status]}
-                    </Tag>
                     <ArrowRight />
                   </>
                 }

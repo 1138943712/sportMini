@@ -81,7 +81,7 @@
     .course-card {
       display: flex;
       background: #ffffff;
-      border-radius: 24rpx;
+      border-radius: 16rpx;
       margin-bottom: 32rpx;
       padding: 32rpx;
       box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
@@ -249,19 +249,19 @@
               font-size: 24rpx;
               font-weight: 600;
               border-radius: 12rpx;
-              
+
               &.status-0 {
                 // 招生中 - 绿色
               }
-              
+
               &.status-1 {
                 // 进行中 - 蓝色
               }
-              
+
               &.status-2 {
                 // 已结束 - 灰色
               }
-              
+
               &.status-3 {
                 // 已取消 - 红色
               }

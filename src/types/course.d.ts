@@ -66,6 +66,27 @@ declare namespace Course {
     updateTime?: string // 更新时间
     updateBy?: string // 更新者
   }
+  // 签到
+  interface CourseCheckIn {
+
+    id?: number
+    userId: number
+    userName: string
+    courseId: number
+    courseName: string
+    attendanceTime?: string
+    attendanceType: number
+    userType: number
+    operatorId?: number
+    operatorName?: string
+    createBy?: string
+    createTime?: string
+    updateBy?: string
+    updateTime?: string
+    remark?: string
+
+
+  }
 
 
 }

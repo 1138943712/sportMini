@@ -44,6 +44,7 @@ export const getCourseEnrollList = async (data: {
   userType: number;
   pageNum: number;
   pageSize: number;
+  enrollmentStatus: number;
 
 }) => {
   return request({
@@ -69,6 +70,14 @@ export const getCourseList = async (data: {
 }) => {
   return request({
     url: `/api/course/query`,
+    method: 'POST',
+    data
+  })
+}
+// 课程签到
+export const signInCourse = async (data: Course.CourseCheckIn) => {
+  return request({
+    url: `/api/course/attendance`,
     method: 'POST',
     data
   })

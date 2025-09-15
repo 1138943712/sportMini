@@ -139,7 +139,7 @@ const MemberPage = () => {
 
           <View className='box-container'>
             <BoxContainer title='热门课程' onMoreClick={handleCourseMore} contentStyle={{}}>
-              <View className='box-content'>
+              <View >
                 {courses.length > 0 ? (
                   courses.slice(0, 3).map((course, index) => (
                     <View key={index} className='course-item' onClick={() => Taro.navigateTo({ url: `/packageCourse/course-detail/course-detail?id=${course.id}` })}>

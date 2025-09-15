@@ -229,67 +229,106 @@ const Login = () => {
   }
   // 验证码登录
   const handleSmsLogin = async () => {
- if (!formData.phone || !formData.smsCode) {
+  if (!formData.phone || !formData.smsCode) {
+    Taro.showToast({
+      title: '请填写完整信息',
+      icon: 'none',
+      duration: 2000
+    })
+    return
+  }
+
+  setLoading(true)
+  try {
+    await handleWechatLogin()
+    const res = await login({
+      phone: formData.phone,
+      code: formData.smsCode,
+      openId: Taro.getStorageSync('openid'),
+      deptId: 0,
+      // ，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女,示例值(1)
+      userType: getUserType()
+    })
+
+    // 检查登录是否成功
+    if (!res || !res.success) {
+      // 如果返回的结果表示失败，显示错误信息
+      const errorMsg = res?.msg || '验证码错误或已过期'
       Taro.showToast({
-        title: '请填写完整信息',
+        title: errorMsg,
         icon: 'none',
         duration: 2000
       })
       return
     }
 
-    setLoading(true)
-    try {
-      await handleWechatLogin()
-      const res = await login({
-        phone: formData.phone,
-        code: formData.smsCode,
-        openId: Taro.getStorageSync('openid'),
-        deptId: 0,
-        // ，1-会员，2-家长，3-团体，4-教练，5-员工，6-子女,示例值(1)
-        userType: getUserType()
-      })
-
-      // 从响应结果中获取token并存储
-      const token = res?.token || res?.accessToken
-      if (token) {
-        // 清除旧token，存储新token
-        Taro.removeStorageSync('token')
-        Taro.setStorageSync('token', token)
-      }
-
-      console.log(res);
-
+    // 从响应结果中获取token并存储
+    const token = res?.token || res?.accessToken
+    if (token) {
+      // 清除旧token，存储新token
+      Taro.removeStorageSync('token')
+      Taro.setStorageSync('token', token)
+    } else {
+      // 如果没有token，可能是API格式不对
       Taro.showToast({
-        title: '登录成功',
-        icon: 'success',
-        duration: 2000
-      })
-
-      // 获取选择的体育馆和身份信息
-      const selectedGym = Taro.getStorageSync('selectedGym')
-      const selectedIdentity = Taro.getStorageSync('selectedIdentity')
-
-      // 登录成功后根据选择的身份跳转到对应页面
-      if (selectedIdentity && selectedIdentity.route) {
-        Taro.reLaunch({ url: selectedIdentity.route })
-      } else if (selectedGym) {
-        // 如果没有身份信息但有体育馆信息，跳转到场地列表页面
-        Taro.reLaunch({ url: `/packageVenue/venue-list/index?gymId=${selectedGym.id}` })
-      } else if (endpoint) {
-        // 如果没有选择体育馆，跳转到默认端点页面
-        Taro.reLaunch({ url: endpoint.route })
-      }
-    } catch (error) {
-      Taro.showToast({
-        title: '登录失败，请重试',
+        title: '登录信息无效',
         icon: 'none',
         duration: 2000
       })
-    } finally {
-      setLoading(false)
+      return
     }
+
+    Taro.showToast({
+      title: '登录成功',
+      icon: 'success',
+      duration: 2000
+    })
+
+    // 获取选择的体育馆和身份信息
+    const selectedGym = Taro.getStorageSync('selectedGym')
+    const selectedIdentity = Taro.getStorageSync('selectedIdentity')
+
+    // 登录成功后根据选择的身份跳转到对应页面
+    if (selectedIdentity && selectedIdentity.route) {
+      Taro.reLaunch({ url: selectedIdentity.route })
+    } else if (selectedGym) {
+      // 如果没有身份信息但有体育馆信息，跳转到场地列表页面
+      Taro.reLaunch({ url: `/packageVenue/venue-list/index?gymId=${selectedGym.id}` })
+    } else if (endpoint) {
+      // 如果没有选择体育馆，跳转到默认端点页面
+      Taro.reLaunch({ url: endpoint.route })
+    }
+  } catch (error) {
+    // 处理具体的错误类型
+    let errorMsg = '登录失败，请重试'
+
+    // 如果错误对象中包含message或msg字段，使用它作为错误消息
+    if (typeof error === 'object' && error !== null) {
+      if ('message' in error && typeof error.message === 'string') {
+        errorMsg = error.message
+      } else if ('msg' in error && typeof error.msg === 'string') {
+        errorMsg = error.msg
+      } else if ('response' in error && error.response && typeof error.response === 'object') {
+        // 尝试从response中获取错误信息
+        const response = error.response
+        if ('data' in response && typeof response.data === 'object' && response.data !== null) {
+          const data = response.data
+          if ('msg' in data && typeof data.msg === 'string') {
+            errorMsg = data.msg
+          }
+        }
+      }
+    }
+
+    Taro.showToast({
+      title: errorMsg,
+      icon: 'none',
+      duration: 2000
+    })
+  } finally {
+    setLoading(false)
   }
+}
 
   // 微信登录
   const handleWechatLogin = async () => {
@@ -398,8 +437,8 @@ const Login = () => {
     }
     setRegisterLoading(true)
     try {
-      handleWechatLogin()
-      await register({
+      await handleWechatLogin()
+      const res = await register({
         phone,
         code: smsCode,
         nickname,
@@ -407,9 +446,32 @@ const Login = () => {
         userType: getUserType(),
         openId: Taro.getStorageSync('openid')
       })
+
+      // 检查注册是否成功
+      if (!res || !res.success) {
+        const errorMsg = res?.msg || '注册失败，验证码可能错误或已过期'
+        Taro.showToast({
+          title: errorMsg,
+          icon: 'none',
+          duration: 2000
+        })
+        return
+      }
+
       handleRegisterSuccess()
-    } catch {
-      Taro.showToast({ title: '注册失败，请重试', icon: 'none', duration: 2000 })
+    } catch (error) {
+      let errorMsg = '注册失败，请重试'
+
+      // 提取错误信息
+      if (typeof error === 'object' && error !== null) {
+        if ('message' in error && typeof error.message === 'string') {
+          errorMsg = error.message
+        } else if ('msg' in error && typeof error.msg === 'string') {
+          errorMsg = error.msg
+        }
+      }
+
+      Taro.showToast({ title: errorMsg, icon: 'none', duration: 2000 })
     } finally {
       setRegisterLoading(false)
     }
@@ -524,36 +586,40 @@ const Login = () => {
             </View>
           )}
 
-          {/* 跳过登录按钮 */}
-          <View className='skip-login'>
-            <Button
-              type='default'
-              block
-              onClick={handleSkipLogin}
-              style={{
-                backgroundColor: 'transparent',
-                color: '#999',
-                border: 'none'
-              }}
-            >
-              跳过登录，先看看
-            </Button>
-          </View>
+          {/* 底部区域 - 跳过登录和注册新账号 */}
+          <View style={{ position: 'absolute', bottom: 40, left: 0, right: 0, padding: '0 15px' }}>
+            {/* 注册新账号按钮 */}
+            <View style={{ marginBottom: 15 }}>
+              <Button
+                type='default'
+                block
+                onClick={() => setShowRegister(true)}
+                style={{
+                  backgroundColor: '#f5f5f5',
+                  color: '#333',
+                  border: '1px solid #ddd'
+                }}
+              >
+                注册新账号
+              </Button>
+            </View>
 
-          {/* 注册新账号按钮 */}
-          <Button
-            type='default'
-            block
-            onClick={() => setShowRegister(true)}
-            style={{
-              backgroundColor: '#f5f5f5',
-              color: '#333',
-              border: '1px solid #ddd',
-              marginTop: '20px'
-            }}
-          >
-            注册新账号
-          </Button>
+            {/* 跳过登录按钮 */}
+            <View className='skip-login'>
+              <Button
+                type='default'
+                block
+                onClick={handleSkipLogin}
+                style={{
+                  backgroundColor: 'transparent',
+                  color: '#999',
+                  border: 'none'
+                }}
+              >
+                跳过登录，先看看
+              </Button>
+            </View>
+          </View>
         </View>
       ) : (
         // 注册表单
@@ -561,33 +627,11 @@ const Login = () => {
           <CellGroup>
             <Cell>
               <Input
-                placeholder='请输入手机号'
-                value={registerData.phone}
-                onChange={value => setRegisterData(prev => ({ ...prev, phone: value }))}
-              />
-            </Cell>
-            <Cell>
-              <Input
-                placeholder='请输入验证码'
-                value={registerData.smsCode}
-                onChange={value => setRegisterData(prev => ({ ...prev, smsCode: value }))}
-              />
-              <Button
-                size='small'
-                type='primary'
-                disabled={registerCountdown > 0}
-                onClick={sendRegisterSmsCode}
-                style={endpoint ? { backgroundColor: endpoint.color } : {}}
-              >
-                {registerCountdown > 0 ? `${registerCountdown}s` : '获取验证码'}
-              </Button>
-            </Cell>
-            <Cell>
-              <Input
                 placeholder='请输入昵称'
                 value={registerData.nickname}
                 onChange={value => setRegisterData(prev => ({ ...prev, nickname: value }))}
                 maxLength={20}
+                type="nickname"
               />
             </Cell>
             <Cell>
@@ -653,6 +697,30 @@ const Login = () => {
                 </View>
               </View>
             </Cell>
+            <Cell>
+              <Input
+                placeholder='请输入手机号'
+                value={registerData.phone}
+                onChange={value => setRegisterData(prev => ({ ...prev, phone: value }))}
+              />
+            </Cell>
+            <Cell>
+              <Input
+                placeholder='请输入验证码'
+                value={registerData.smsCode}
+                onChange={value => setRegisterData(prev => ({ ...prev, smsCode: value }))}
+              />
+              <Button
+                size='small'
+                type='primary'
+                disabled={registerCountdown > 0}
+                onClick={sendRegisterSmsCode}
+                style={endpoint ? { backgroundColor: endpoint.color } : {}}
+              >
+                {registerCountdown > 0 ? `${registerCountdown}s` : '获取验证码'}
+              </Button>
+            </Cell>
+
           </CellGroup>
           <Button
             type='primary'
