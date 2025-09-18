@@ -34,10 +34,10 @@ export const request = async<T = any>(options: RequestOptions): Promise<T> => {
 
     return result as unknown as T
   } catch (error) {
-    console.error('请求错误：', error)
+    console.log( error)
     // 网络错误或其他异常，显示通用错误提示
     Taro.showToast({
-      title: '网络连接失败，请检查网络设置',
+      title: error || '网络异常，请稍后重试',
       icon: 'none'
     })
     throw error

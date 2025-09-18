@@ -40,7 +40,7 @@ const CourseDetail: React.FC = () => {
 
     } catch (error) {
       console.error('获取课程详情失败:', error)
-      Taro.showToast({ title: '网络错误', icon: 'error' })
+      Taro.showToast({ title: error.msg, icon: 'error' })
     } finally {
       setLoading(false)
     }
@@ -95,7 +95,6 @@ const CourseDetail: React.FC = () => {
 
     } catch (error) {
       console.error('课程报名失败:', error)
-      Taro.showToast({ title: '网络错误，请重试', icon: 'error' })
     } finally {
       setEnrolling(false)
     }
@@ -114,6 +113,7 @@ const CourseDetail: React.FC = () => {
 
     }
     signInCourse(postData).then(res => {
+      Taro.showToast({ title: '签到成功', icon: 'success' })
       console.log(res)
     })
   }

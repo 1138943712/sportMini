@@ -98,14 +98,14 @@ const Login = () => {
 
       setCountdown(60)
       // 在开发环境下，设置验证码为返回data
-      if (process.env.NODE_ENV === 'development') {
-        console.log(res);
-
-        setFormData({
-          ...formData,
-          smsCode: res
-        })
-      }
+      // if (process.env.NODE_ENV === 'development') {
+      //   console.log(res);
+      //
+      //   setFormData({
+      //     ...formData,
+      //     smsCode: res
+      //   })
+      // }
       const timer = setInterval(() => {
         setCountdown(prev => {
           if (prev <= 1) {
@@ -146,12 +146,12 @@ const Login = () => {
     try {
       const res = await sendSmsCodeApi({
         phone: registerData.phone,
-        type: 'register'
+        type: 'verification'
       })
       setRegisterCountdown(60)
-      if (process.env.NODE_ENV === 'development') {
-        setRegisterData({ ...registerData, smsCode: res })
-      }
+      // if (process.env.NODE_ENV === 'development') {
+      //   setRegisterData({ ...registerData, smsCode: res })
+      // }
       const timer = setInterval(() => {
         setRegisterCountdown(prev => {
           if (prev <= 1) {
@@ -342,6 +342,18 @@ const Login = () => {
         code: loginResult,
         userType: getUserType()
       })
+      console.log('result', result)
+      if (result.registered === false) {
+        // 如果用户未注册，提示需要注册
+        Taro.showToast({
+          title: '用户未注册，请先注册',
+          icon: 'none',
+          duration: 1000
+        })
+        // 切换到注册模式
+        setShowRegister(true)
+        return
+      }
 
       // 从响应结果中获取openid
       const openid = result?.openId || result?.user?.openId
@@ -442,7 +454,8 @@ const Login = () => {
         phone,
         code: smsCode,
         nickname,
-        avatar,
+        // 去除头像的baseUrl部分，只保留路径
+        avatar:  avatar ? avatar.replace(/^https?:\/\/[^\/]+/i, '') : '',
         userType: getUserType(),
         openId: Taro.getStorageSync('openid')
       })

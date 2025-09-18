@@ -11,7 +11,7 @@ interface ApiResponse {
   statusCode: number
   data?: {
     code: number
-    message?: string
+    msg?: string
     data?: any
   }
 }
@@ -46,7 +46,7 @@ export const responseInterceptor = function (chain: InterceptorChain) {
 
     if (statusCode !== 200) {
       // 处理错误
-      const errorMessage = data?.message || '请求失败'
+      const errorMessage = data?.msg || '请求失败'
       return Promise.reject(new Error(errorMessage))
     }
 
@@ -57,7 +57,8 @@ export const responseInterceptor = function (chain: InterceptorChain) {
 
     if (data.code !== 200) {
       // 处理业务错误
-      const errorMessage = data.message || '操作失败'
+      const errorMessage = data.msg || '操作失败'
+      console.log('业务错误：', errorMessage)
       Taro.showToast({
         title: errorMessage,
         icon: 'none'
@@ -73,7 +74,7 @@ export const responseInterceptor = function (chain: InterceptorChain) {
     // 只处理非业务错误
     if (!error.isBusinessError) {
       console.error('响应拦截器错误：', error)
-      const errorMessage = error.message || '网络请求失败'
+      const errorMessage = error.msg || '网络请求失败'
       Taro.showToast({
         title: errorMessage,
         icon: 'none'

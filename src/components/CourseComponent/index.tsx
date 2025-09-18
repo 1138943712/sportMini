@@ -106,7 +106,7 @@ const CourseComponent = () => {
 
     } catch (error) {
       console.error('课程报名失败:', error)
-      Taro.showToast({ title: '网络错误，请重试', icon: 'error' })
+      Taro.showToast({ title: error.msg, icon: 'error' })
     }
   }
 

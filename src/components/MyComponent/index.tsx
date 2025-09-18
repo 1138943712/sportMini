@@ -130,7 +130,7 @@ const MyComponent = () => {
         pageSize: 10,
         userId: userInfo.id,
         userType: 1,
-        enrollmentStatus:''
+        enrollmentStatus:1
       })
 
       if (response && Array.isArray(response.records)) {
