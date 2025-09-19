@@ -1,12 +1,10 @@
 import Taro from '@tarojs/taro'
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { View, Text } from '@tarojs/components'
 import {
   Avatar,
   Cell,
   CellGroup,
-  Button,
-  Divider,
   Loading,
   Tag,
   ConfigProvider
@@ -14,18 +12,16 @@ import {
 import {
   User,
   ArrowRight,
-  Setting,
   Phone,
   Edit
 } from '@nutui/icons-react-taro'
 import { useAppStore } from '@/store/app'
 import useUserStore from '@/store/user'
-import { getVenueBookingList } from '@/api/venue'
-import { getCourseEnrollList } from '@/api/course'
+import { getCourseEnrollList, getCourseDetail } from '@/api/course'
 import { getMyOrderList } from '@/api/pay'
 
 import EmptyPlaceholder from '@/components/EmptyPlaceholder'
-import { PayStatusDesc, PayStatus, PayStatusColor } from '@/enums/common.enum'
+import { PayStatusDesc, PayStatusColor } from '@/enums/common.enum'
 
 import './index.scss'
 import { addBaseUrl } from '@/utils/tools'
@@ -167,9 +163,17 @@ const MyComponent = () => {
 
   // 处理报名记录点击
   const handleEnrollClick = (enroll: EnrollRecord) => {
-    Taro.navigateTo({
-      url: `/packageCourse/course-detail/course-detail?id=${enroll.id}&checkId=${enroll.checkId}`
+    getCourseDetail({id: enroll.id}).then(() => {
+      Taro.navigateTo({
+        url: `/packageCourse/course-detail/course-detail?id=${enroll.id}&checkId=${enroll.checkId}`
+      })
+    }).catch(() => {
+      Taro.showToast({
+        title: '课程已删除',
+        icon: 'none'
+      })
     })
+
 
   }
 
@@ -207,15 +211,6 @@ const MyComponent = () => {
     const orderType = order.businessType === OrderType.SPACE ? 'venue' : 'course'
     Taro.navigateTo({ url: `/packageBusiness/pay/pay?orderNo=${order.orderNo}&orderType=${orderType}` })
   }
-
-  // 处理设置点击
-  const handleSettingsClick = () => {
-    Taro.showToast({
-      title: '设置功能开发中',
-      icon: 'none'
-    })
-  }
-
   // 处理编辑资料点击
   const handleEditProfile = () => {
     Taro.navigateTo({ url: '/packageUser/user-profile/user-profile' })

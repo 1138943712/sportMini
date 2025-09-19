@@ -251,7 +251,7 @@ const Pay: React.FC = () => {
             {(orderDetail as any).status === 1 && '订单已支付完成'}
             {(orderDetail as any).status === 2 && '订单已取消'}
             {(orderDetail as any).status === 3 && '订单已完成'}
-            {(orderDetail as any).status > 3 && '订单状态异常'}
+            {((orderDetail as any).status === undefined || (orderDetail as any).status > 3) && '订单状态异常'}
           </Text>
         </View>
       )}

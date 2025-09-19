@@ -8,6 +8,7 @@ declare namespace Course {
   }
 
   interface Course {
+    courseImage?: string;
     id?: number
     courseName: string
     courseType: number

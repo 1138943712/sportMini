@@ -58,7 +58,6 @@ export const responseInterceptor = function (chain: InterceptorChain) {
     if (data.code !== 200) {
       // 处理业务错误
       const errorMessage = data.msg || '操作失败'
-      console.log('业务错误：', errorMessage)
       Taro.showToast({
         title: errorMessage,
         icon: 'none'

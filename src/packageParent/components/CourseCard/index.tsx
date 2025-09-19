@@ -37,7 +37,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
   className = ''
 }) => {
   const enrollmentRate = (course.enrolled / course.capacity) * 100;
-  
+
   const getStatusText = (status: string) => {
     switch (status) {
       case 'available':
@@ -52,7 +52,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
         return '';
     }
   };
-  
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'available':
@@ -67,14 +67,14 @@ const CourseCard: React.FC<CourseCardProps> = ({
         return 'default';
     }
   };
-  
+
   const handleEnroll = (e: any) => {
     e.stopPropagation();
     if (onEnroll && course.status === 'available') {
       onEnroll(course);
     }
   };
-  
+
   const handleViewDetails = () => {
     onViewDetails(course);
   };
@@ -95,7 +95,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
           className="status-badge"
         />
       </View>
-      
+
       <View className="course-info">
         <View className="info-item">
           <User className="info-icon" />
@@ -116,13 +116,13 @@ const CourseCard: React.FC<CourseCardProps> = ({
           </View>
         )}
       </View>
-      
+
       {course.description && (
         <View className="course-description">
           <Text className="description-text">{course.description}</Text>
         </View>
       )}
-      
+
       {course.tags && course.tags.length > 0 && (
         <View className="course-tags">
           {course.tags.map((tag, index) => (
@@ -134,21 +134,21 @@ const CourseCard: React.FC<CourseCardProps> = ({
           ))}
         </View>
       )}
-      
+
       <View className="course-enrollment">
         <View className="enrollment-info">
           <Text className="enrollment-text">
             已报名 {course.enrolled}/{course.capacity} 人
           </Text>
           <Progress
-            percentage={enrollmentRate}
-            strokeWidth={4}
+            percentage={Number(enrollmentRate)}
+            strokeWidth='4'
             showText={false}
             className="enrollment-progress"
           />
         </View>
       </View>
-      
+
       <View className="course-footer">
         <View className="price-info">
           <Text className="current-price">¥{course.price}</Text>
@@ -156,7 +156,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
             <Text className="original-price">¥{course.originalPrice}</Text>
           )}
         </View>
-        
+
         {showEnrollButton && (
           <View className="course-actions">
             <Button

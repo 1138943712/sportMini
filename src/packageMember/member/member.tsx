@@ -12,6 +12,7 @@ import MyComponent from "@/components/MyComponent";
 import CourseComponent from "@/components/CourseComponent";
 import {getAnnouncements} from "@/api/announcements";
 import {getCourses} from "@/api/course";
+import {addBaseUrl} from "@/utils/tools";
 
 const MemberPage = () => {
   const { endpoint } = useAppStore()
@@ -145,7 +146,7 @@ const MemberPage = () => {
                     <View key={index} className='course-item' onClick={() => Taro.navigateTo({ url: `/packageCourse/course-detail/course-detail?id=${course.id}` })}>
 
                       <View className='course-image'>
-                          <Image src={require('@/assets/images/sports-course.svg')} mode='aspectFill' />
+                          <Image src={ course.courseImage? addBaseUrl(course.courseImage): require('@/assets/images/sports-course.svg')} mode='aspectFill' />
 
                       </View>
                       <View className='course-content'>

@@ -126,7 +126,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
             status: response.paymentStatus,
 
           }
-          setOrderDetail(orderData)
+          setOrderDetail(orderData || {})
           onOrderDetailChange?.(orderData)
         }
       } else if (orderType === OrderType.MEMBER) {
@@ -139,19 +139,19 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
           status: response.paymentStatus,
           transactionId: '',
         }
-        setOrderDetail(orderData)
+        setOrderDetail(orderData || {})
         onOrderDetailChange?.(orderData)
         // 获取会员卡详情
       }
 
     } catch (err) {
-      console.error('获取订单详情失败:', err)
-      const errorMsg = '获取订单详情失败，请重试'
+      const error = (err as any)?.message || '获取订单详情失败'
+      const errorMsg = error || '获取订单详情失败'
       setError(errorMsg)
       onErrorChange?.(errorMsg)
       Taro.showToast({
         title: '获取订单详情失败',
-        icon: 'error'
+        icon: 'none'
       })
     } finally {
       setLoading(false)
@@ -221,7 +221,7 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
   }
 
   // 错误状态
-  if (error || !orderDetail) {
+  if (error ) {
     return (
       <View className='payment-info error'>
         <Text>{error || '订单详情不存在'}</Text>
@@ -242,26 +242,26 @@ const PaymentInfo: React.FC<PaymentInfoProps> = ({
         <View className='order-image-container'>
           <Image
             className='order-image'
-            src={orderDetail.image}
+            src={orderDetail?.image}
             mode='aspectFill'
           />
         </View>
 
         {/* 订单详情 */}
         <View className='order-details'>
-          <Text className='order-title'>{orderDetail.title}</Text>
-          <Text className='order-description'>{orderDetail.description}</Text>
+          <Text className='order-title'>{orderDetail?.title}</Text>
+          <Text className='order-description'>{orderDetail?.description}</Text>
 
           {/* 订单状态 */}
           <View className='status-container'>
-            <Text className={`status-text ${orderDetail.status === 2 ? 'status-cancelled' : ''}`}>状态：{getStatusText(orderDetail.status, orderType)}</Text>
+            <Text className={`status-text ${orderDetail?.status === 2 ? 'status-cancelled' : ''}`}>状态：{getStatusText(orderDetail?.status, orderType)}</Text>
           </View>
 
           {/* 价格信息 */}
           <View className='price-container'>
-            <Text className='current-price'>¥{orderDetail.price.toFixed(2)}</Text>
-            {orderDetail.originalPrice && orderDetail.originalPrice > orderDetail.price && (
-              <Text className='original-price'>¥{orderDetail.originalPrice.toFixed(2)}</Text>
+            <Text className='current-price'>¥{orderDetail?.price.toFixed(2)}</Text>
+            {orderDetail?.originalPrice && orderDetail?.originalPrice > orderDetail.price && (
+              <Text className='original-price'>¥{orderDetail?.originalPrice.toFixed(2)}</Text>
             )}
           </View>
         </View>

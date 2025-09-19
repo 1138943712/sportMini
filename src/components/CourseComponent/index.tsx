@@ -8,6 +8,7 @@ import { CourseCategoryConfig, CourseCategory } from '@/enums/common.enum'
 import { PayType } from '@/enums/common.enum'
 import useUserStore from '@/store/user'
 import './index.scss'
+import {addBaseUrl} from "@/utils/tools";
 
 
 
@@ -184,7 +185,7 @@ const CourseComponent = () => {
               <View className='course-card-content'>
                 <View className='course-image'>
                   <Image
-                    src={course.imageUrl || require('@/assets/images/sports-course.svg')}
+                    src={course.courseImage ? addBaseUrl(course.courseImage) :  require('@/assets/images/sports-course.svg')}
                     mode='aspectFill'
                     className='course-img'
                   />
