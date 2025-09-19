@@ -6,25 +6,18 @@ interface InterceptorChain {
   proceed: (params: any) => Promise<any>
 }
 
-// 定义响应数据类型
-interface ApiResponse {
-  statusCode: number
-  data?: {
-    code: number
-    msg?: string
-    data?: any
-  }
-}
+
 
 // 扩展Error类型以支持业务错误标记
 interface BusinessError extends Error {
+  msg: string;
   isBusinessError?: boolean
 }
 
 // 请求拦截
 export const requestInterceptor = function (chain: InterceptorChain) {
   const requestParams = chain.requestParams
-  const { header, data } = requestParams
+  const { header } = requestParams
 
   // 获取token
   const token = Taro.getStorageSync('token')
